@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Subscribe | Marlowby</title>
+  <meta name="description" content="Start your Marlowby subscription: choose a plan, tell us where to send your city box, or give it as a gift.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="Subscribe | Marlowby">
+  <meta property="og:description" content="Start your Marlowby subscription: choose a plan, tell us where to send your city box, or give it as a gift.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="makers.html">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Subscribe</p>
+          <h1 class="title-xl" id="page-title">Save your <em>seat</em> on the route.</h1>
+          <p class="lead">Three quick steps and your first city is on its way. Join by February 15, 2027 to get Box No. 01 from Savannah.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="rotate(-5 180 150)"><rect x="50" y="70" width="260" height="170" fill="#fbf7ee"/><path d="M50 70 180 168 310 70" fill="#efe6d2" stroke="#c9a577" stroke-width="2"/><path d="M50 240 140 152M310 240 220 152" stroke="#c9a577" stroke-width="2"/><circle cx="180" cy="164" r="24" fill="#7a2622"/><circle cx="180" cy="164" r="18" fill="#8e2f2a" stroke="#c46a5c"/><path d="M171 173v-18l9 11 9-11v18" fill="none" stroke="#f0c9bc" stroke-width="3" stroke-linejoin="round"/><path d="M50 70H310V240H50Z" fill="none" stroke="#b8975a" stroke-width="2"/></g><g transform="translate(306 24) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">MAR</text><text y="14" text-anchor="middle" class="art-mono">2027</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="signup-title">
+      <div class="container">
+        <div class="signup" id="signup-area">
+          <form class="signup__form" id="signup" method="post">
+            <h2 class="title-m" id="signup-title">Start your subscription</h2>
+            <p class="notice"><b>This is a demonstration.</b> Marlowby is a fictional company. Nothing you type is sent or saved, and no payment is taken.</p>
+            <noscript><p class="notice notice--alert">The sign-up form needs JavaScript. Please turn it on and reload this page, or <a href="plans.html">look through our plans</a>.</p></noscript>
+            <p class="notice notice--alert" id="form-alert" role="alert" hidden></p>
+
+            <fieldset>
+              <legend>1. Choose your plan</legend>
+              <div class="plan-picks">
+                <label class="plan-pick"><input type="radio" name="plan" id="plan-monthly" value="monthly"><span class="plan-pick__body"><b>Monthly</b><span>$39 a box</span><em>Skip, pause, or cancel anytime</em></span></label>
+                <label class="plan-pick"><input type="radio" name="plan" id="plan-3" value="3"><span class="plan-pick__body"><b>3-Month</b><span>$37 a box</span><em>$111 every 3 months</em></span></label>
+                <label class="plan-pick"><input type="radio" name="plan" id="plan-12" value="12" checked><span class="plan-pick__body"><b>12-Month</b><span>$34 a box</span><em>$408 once. Best value</em></span></label>
+              </div>
+              <label class="check"><input type="checkbox" id="gift" name="gift"><span>This is a gift</span></label>
+              <div class="form-grid" id="gift-fields" hidden>
+                <div class="field"><label for="recipient">Recipient’s name</label><input id="recipient" name="recipient" type="text" autocomplete="off" required aria-describedby="recipient-error"><p class="field__error" id="recipient-error"></p></div>
+                <div class="field"><label for="message">Message for the card <span>(optional)</span></label><input id="message" name="message" type="text" autocomplete="off" maxlength="120"></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Tell us about you</legend>
+              <div class="form-grid">
+                <div class="field"><label for="full-name">Your full name</label><input id="full-name" name="full-name" type="text" autocomplete="name" required aria-describedby="full-name-error"><p class="field__error" id="full-name-error"></p></div>
+                <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="field__error" id="email-error"></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. <span id="address-legend">Where should we send it?</span></legend>
+              <div class="form-grid">
+                <div class="field field--wide"><label for="address">Street address</label><input id="address" name="address" type="text" autocomplete="shipping address-line1" required aria-describedby="address-error"><p class="field__error" id="address-error"></p></div>
+                <div class="field field--wide"><label for="address2">Apartment or unit <span>(optional)</span></label><input id="address2" name="address2" type="text" autocomplete="shipping address-line2"></div>
+                <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="shipping address-level2" required aria-describedby="city-error"><p class="field__error" id="city-error"></p></div>
+                <div class="field"><label for="state">State</label><select id="state" name="state" autocomplete="shipping address-level1" required aria-describedby="state-error"><option value="">Choose a state</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select><p class="field__error" id="state-error"></p></div>
+                <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" type="text" autocomplete="shipping postal-code" required aria-describedby="zip-error" inputmode="numeric" maxlength="10"><p class="field__error" id="zip-error"></p></div>
+              </div>
+              <label class="check"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error"><span>I understand this is a demonstration and no order will be placed.</span></label>
+              <p class="field__error" id="agree-error"></p>
+            </fieldset>
+
+            <!-- Disabled until subscribe.js runs, so the form can never send anything by itself -->
+            <button class="btn btn--pine" id="submit" type="submit" disabled><span class="btn__label">Start my subscription</span></button>
+          </form>
+
+          <aside class="summary" aria-labelledby="summary-title">
+            <h2 class="title-s" id="summary-title">Your order</h2>
+            <dl aria-live="polite">
+              <div><dt>Plan</dt><dd id="sum-plan">12-Month plan</dd></div>
+              <div><dt>Boxes</dt><dd id="sum-boxes">12 boxes</dd></div>
+              <div><dt>Gift</dt><dd id="sum-gift">No</dd></div>
+              <div><dt>Shipping</dt><dd>Free</dd></div>
+              <div><dt>Price</dt><dd id="sum-price">$408 once ($34 per box)</dd></div>
+            </dl>
+            <p>First stop: <b>Savannah, Georgia</b>, shipping March 2027.</p>
+            <a class="link-arrow" href="plans.html">Compare the plans</a>
+          </aside>
+        </div>
+
+        <div class="thanks" id="thanks" hidden>
+          <div class="thanks__card"><div class="postcard postcard--savannah" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><span class="postcard__city">Savannah</span><span class="postcard__state">Georgia</span></div><div class="postcard__glare"></div></div></div></div>
+          <div class="thanks__body">
+            <p class="eyebrow">You’re on the route</p>
+            <h2 class="title-l" id="thanks-name" tabindex="-1">Welcome aboard.</h2>
+            <p class="lead" id="thanks-plan"></p>
+            <p>Because this is a demonstration, nothing you entered was sent or saved. In the real world, your confirmation would be in your inbox by now.</p>
+            <div class="final-cta__actions"><a class="btn btn--pine" href="box.html"><span class="btn__label">Peek inside Box No. 01</span></a><a class="btn btn--ghost" href="makers.html"><span class="btn__label">Meet the makers</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/subscribe.js" defer></script>
+</body>
+</html>
