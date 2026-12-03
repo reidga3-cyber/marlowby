@@ -46,7 +46,7 @@
   &__word {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -67,7 +67,7 @@
     padding-block: 0.4rem;
     color: var(--cream-soft);
     font-size: 0.92rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.02em;
     text-decoration: none;
     transition: color 0.3s;
@@ -151,6 +151,7 @@
       border-bottom: 1px solid var(--line-dark);
       font-family: var(--font-display);
       font-size: var(--step-2);
+      @include sturdy-hairlines;
       color: var(--linen);
       &::after { display: none; }
     }
@@ -167,7 +168,7 @@
 .site-nav__cta { display: none; }
 @include down(lg) {
   .js .site-nav__cta { display: block; margin-top: var(--space-l); }
-  .js .site-nav__cta .btn { width: 100%; }
+  .js .site-nav__cta .btn { width: 100%; color: var(--btn-fg); } // dark text on gold (the nav link color was too pale)
 }
 
 // ---- Search button ----
@@ -186,6 +187,7 @@
   svg { width: 1.05rem; height: 1.05rem; }
   kbd {
     font-family: var(--font-mono);
+    font-weight: 500; // DM Mono's heaviest weight
     font-size: 0.72rem;
     padding: 0.05rem 0.4rem;
     border: 1px solid var(--line-dark);

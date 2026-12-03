@@ -50,7 +50,7 @@ async function start() {
   // Wait for the site fonts so the canvas labels use Bodoni, not a fallback
   if (document.fonts && document.fonts.load) {
     await Promise.race([
-      Promise.all(['500 60px "Bodoni Moda"', 'italic 400 60px "Bodoni Moda"', '500 20px "DM Mono"', '600 20px "Instrument Sans"'].map((f) => document.fonts.load(f))),
+      Promise.all(['600 60px "Bodoni Moda"', 'italic 600 60px "Bodoni Moda"', '500 20px "DM Mono"', '600 20px "Instrument Sans"'].map((f) => document.fonts.load(f))),
       new Promise((r) => setTimeout(r, 2000)),
     ]);
   }
@@ -109,7 +109,7 @@ async function start() {
     x.lineWidth = 1; x.strokeRect(48, 48, w - 96, h - 96);
     x.fillStyle = GOLD_LIGHT;
     x.font = '500 24px "DM Mono"'; spaced(x, 'BOX NO. 01', w * 0.36, h * 0.37, 8);
-    x.font = '500 96px "Bodoni Moda"'; spaced(x, 'MARLOWBY', w * 0.36, h * 0.54, 10);
+    x.font = '600 96px "Bodoni Moda"'; spaced(x, 'MARLOWBY', w * 0.36, h * 0.54, 10);
     x.font = '500 22px "DM Mono"'; spaced(x, 'EXPLORE YOUR CITY', w * 0.36, h * 0.65, 7);
     // Postmark in the corner
     x.strokeStyle = GOLD_LIGHT; ring(x, w * 0.86, h * 0.24, 66, 4); ring(x, w * 0.86, h * 0.24, 52, 1.5);
@@ -124,13 +124,13 @@ async function start() {
     x.fillStyle = '#e6d3ad'; x.fillRect(lx, ly, lw, lh);
     x.strokeStyle = PINE; x.lineWidth = 3; x.strokeRect(lx + 10, ly + 10, lw - 20, lh - 20);
     x.fillStyle = PINE; x.textAlign = 'left';
-    x.font = '500 40px "Bodoni Moda"'; x.fillText('Marlowby Post', lx + 30, ly + 62);
+    x.font = '600 40px "Bodoni Moda"'; x.fillText('Marlowby Post', lx + 30, ly + 62);
     x.font = '500 20px "DM Mono"'; x.fillText('BOX NO. 01 · SAVANNAH, GA', lx + 30, ly + 100);
     for (let i = 0; i < 30; i++) x.fillRect(lx + 30 + i * 9, ly + 122, i % 3 ? 3 : 6, 52);   // barcode
     // Gold postmark on the right, clear of the ribbon (which sits near 76% across)
     x.strokeStyle = GOLD_LIGHT; ring(x, w * 0.9, h * 0.62, 58, 3); ring(x, w * 0.9, h * 0.62, 46, 1.2);
     x.fillStyle = GOLD_LIGHT; x.textAlign = 'center';
-    x.font = '500 30px "Bodoni Moda"'; x.fillText('No. 01', w * 0.9, h * 0.64);
+    x.font = '600 30px "Bodoni Moda"'; x.fillText('No. 01', w * 0.9, h * 0.64);
     x.font = '500 13px "DM Mono"'; x.fillText('SAVANNAH', w * 0.9, h * 0.705);
   });
 
@@ -149,7 +149,7 @@ async function start() {
     x.strokeStyle = 'rgba(31,58,46,0.4)'; x.beginPath(); x.moveTo(w / 2, 44); x.lineTo(w / 2, h - 44); x.stroke();
     for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(w / 2 + 28, 150 + i * 38); x.lineTo(w - 44, 150 + i * 38); x.stroke(); }
     x.fillStyle = PINE; x.textAlign = 'left';
-    x.font = 'italic 500 30px "Bodoni Moda"'; x.fillText('Wish you were here.', 40, 130);
+    x.font = 'italic 600 30px "Bodoni Moda"'; x.fillText('Wish you were here.', 40, 130);
     x.font = '500 15px "DM Mono"'; x.fillText('MARLOWBY POST', 40, h - 48);
   });
 
@@ -163,10 +163,10 @@ async function start() {
       x.strokeStyle = 'rgba(184,151,90,0.8)'; x.lineWidth = 1.5; x.strokeRect(22, 22, w - 44, h - 44);
       x.fillStyle = '#fff'; x.textAlign = 'left';
       x.font = '500 15px "DM Mono"'; x.fillText('GREETINGS FROM', 40, h - 92);
-      x.font = 'italic 500 62px "Bodoni Moda"'; x.fillText(s.name, 36, h - 40);
+      x.font = 'italic 600 62px "Bodoni Moda"'; x.fillText(s.name, 36, h - 40);
       x.fillStyle = LINEN; x.fillRect(w - 100, 34, 62, 74);                    // stamp
       x.strokeStyle = GOLD; x.lineWidth = 2; x.strokeRect(w - 94, 40, 50, 62);
-      x.fillStyle = PINE; x.font = '500 26px "Bodoni Moda"'; x.textAlign = 'center'; x.fillText(s.no, w - 69, 80);
+      x.fillStyle = PINE; x.font = '600 26px "Bodoni Moda"'; x.textAlign = 'center'; x.fillText(s.no, w - 69, 80);
     });
   }
 

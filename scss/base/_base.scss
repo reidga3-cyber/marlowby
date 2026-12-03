@@ -23,6 +23,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-0);
+  font-weight: 500; // one step up from 400 so text is easier to read
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -35,7 +36,8 @@ img { height: auto; }
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
+  @include sturdy-hairlines;
   line-height: 1.05;
   letter-spacing: -0.01em;
   text-wrap: balance;

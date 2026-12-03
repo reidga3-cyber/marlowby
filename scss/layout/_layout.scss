@@ -67,10 +67,10 @@
   }
 }
 
-.title-xl { font-size: var(--step-5); font-weight: 400; line-height: 0.98; }
-.title-l { font-size: var(--step-4); font-weight: 400; }
-.title-m { font-size: var(--step-3); font-weight: 400; }
-.title-s { font-size: var(--step-2); font-weight: 500; }
+.title-xl { font-size: var(--step-5); font-weight: 500; line-height: 0.98; }
+.title-l { font-size: var(--step-4); font-weight: 500; }
+.title-m { font-size: var(--step-3); font-weight: 500; }
+.title-s { font-size: var(--step-2); font-weight: 600; }
 .title-xl em, .title-l em, .title-m em { font-style: italic; color: var(--accent-text, var(--gold-ink)); }
 
 .lead {

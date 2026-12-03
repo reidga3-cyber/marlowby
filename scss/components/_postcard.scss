@@ -87,7 +87,7 @@ $city-scenes: (
     content: '';
     position: absolute;
     inset: 40% 0 0;
-    background: linear-gradient(transparent, rgb(10 20 15 / 0.55));
+    background: linear-gradient(transparent, rgb(10 20 15 / 0.6) 36%, rgb(10 20 15 / 0.66));
   }
 
   &__text {
@@ -99,9 +99,9 @@ $city-scenes: (
     transform: translate(calc(var(--mx) * 8px), calc(var(--my) * 5px));
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
   }
-  &__kicker { @include label; font-size: 0.68rem; opacity: 0.92; }
-  &__city { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 400; font-style: italic; line-height: 1.05; }
-  &__state { font-size: 0.85rem; opacity: 0.92; }
+  &__kicker { @include label; font-size: 0.68rem; }
+  &__city { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 500; font-style: italic; line-height: 1.05; }
+  &__state { font-size: 0.85rem; }
 
   // Postage stamp with perforated edge (radial-gradient mask)
   &__stamp {
