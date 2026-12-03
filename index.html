@@ -7,7 +7,7 @@
   <meta name="description" content="Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.">
   <meta name="theme-color" content="#163027">
   <meta property="og:title" content="Marlowby | Explore Your City, One Box at a Time">
-  <meta property="og:description" content="A curated box of local goods and experiences from a different U.S. city every month.">
+  <meta property="og:description" content="Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- Load the headline font early so the big title appears in Bodoni right away -->
@@ -20,8 +20,8 @@
       var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
       try {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
-        var t = d.createElement('canvas');
-        if (t.getContext('webgl2') || t.getContext('webgl')) c.classList.add('webgl');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
       } catch (e) {}
     })(document);
   </script>
@@ -52,6 +52,40 @@
       <rect x="196" y="152" width="54" height="64" style="fill: var(--trim)"/>
       <rect x="204" y="160" width="38" height="28" style="fill: var(--glass, #c7d6d2)"/>
       <circle cx="242" cy="194" r="2.5" style="fill: #d9bc80"/>
+    </symbol>
+    <!-- Workshop: a gabled barn-style studio -->
+    <symbol id="workshop" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M44 216V84L160 14 276 84V216Z" style="fill: var(--wall)"/>
+      <path d="M28 92 160 10 292 92 284 102 160 26 36 102Z" style="fill: var(--trim)"/>
+      <circle cx="160" cy="54" r="13" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="116" y="122" width="88" height="94" style="fill: var(--awning)"/>
+      <path d="M160 122V216M116 122l44 94M204 122l-44 94" style="fill: none; stroke: var(--awning2, #f6efe1); stroke-width: 3"/>
+      <path d="M60 126h40v42H60ZM220 126h40v42h-40Z" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <path d="M80 126v42M60 147h40M240 126v42M220 147h40" style="stroke: var(--trim); stroke-width: 2"/>
+      <path d="M56 178h48l-5 12H61ZM216 178h48l-5 12h-38Z" style="fill: var(--trim)"/>
+      <path d="M62 178q6-14 12 0q6-14 12 0q6-14 12 0ZM222 178q6-14 12 0q6-14 12 0q6-14 12 0Z" style="fill: #6f8a5c"/>
+    </symbol>
+    <!-- Market stall: a canopy, crates, and string lights -->
+    <symbol id="stall" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M50 110v106M270 110v106" style="stroke: var(--trim); stroke-width: 8"/>
+      <rect x="54" y="112" width="212" height="62" style="fill: var(--wall)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
+      <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      <path d="M54 112q35 18 70 4t72 2 70-6" style="fill: none; stroke: var(--trim); stroke-width: 1.5"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #d9bc80"/>
+      <rect x="40" y="172" width="240" height="44" style="fill: var(--trim)"/>
+      <path d="M52 182h64v26H52ZM128 182h64v26h-64ZM204 182h64v26h-64Z" style="fill: var(--awning)"/>
+      <rect x="70" y="148" width="16" height="24" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="92" y="140" width="18" height="32" rx="3" style="fill: var(--trim)"/>
+      <path d="M140 172a20 18 0 0 1 40 0Z" style="fill: var(--awning)"/>
+      <rect x="208" y="146" width="18" height="26" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="232" y="152" width="22" height="20" rx="3" style="fill: var(--trim)"/>
     </symbol>
   </svg>
 
@@ -109,7 +143,7 @@
                 <a class="btn" href="plans.html" data-magnetic><span class="btn__label">Choose your plan</span></a>
                 <a class="btn btn--ghost" href="box.html" data-magnetic><span class="btn__label">Peek inside Box No. 01</span></a>
               </div>
-              <p class="hero__meta"><span>Free shipping</span><span>Skip or pause anytime</span><span>60% goes to makers</span></p>
+              <p class="hero__meta"><span>Free shipping</span><span>Skip or pause anytime</span><span>21 local makers</span></p>
             </div>
 
             <!-- Hand-drawn SVG box: shown until the 3D box loads, and always shown
@@ -175,7 +209,7 @@
         <div class="intro__stats" data-reveal>
           <p class="intro__stat" data-reveal-item><b>21</b><span>local makers featured so far</span></p>
           <p class="intro__stat" data-reveal-item><b>4</b><span>pilot boxes shipped to 200 founding testers</span></p>
-          <p class="intro__stat" data-reveal-item><b>60%</b><span>of every box price goes straight to makers</span></p>
+          <p class="intro__stat" data-reveal-item><b>6</b><span>cities on the route so far</span></p>
           <p class="intro__stat" data-reveal-item><b>$34</b><span>per box with a 12-month plan</span></p>
         </div>
       </div>
@@ -338,6 +372,29 @@
       </div>
     </section>
 
+    <!-- ============ MAP TEASER ============ -->
+    <section class="section band-dark map-teaser" aria-labelledby="map-teaser-title">
+      <div class="container map-teaser__grid" data-reveal>
+        <div class="gift__copy" data-reveal-item>
+          <p class="eyebrow">The route</p>
+          <h2 class="title-l" id="map-teaser-title">Six cities, <em>one</em> dotted line.</h2>
+          <p class="lead">Follow the route from the Blue Ridge to the Great Lakes, and see where the next box is headed.</p>
+          <a class="btn" href="cities.html#map" data-magnetic><span class="btn__label">Explore the map</span></a>
+        </div>
+        <div data-reveal-item><svg class="map" viewBox="0 0 960 620" role="img" aria-label="Map of the United States with six Marlowby cities joined by a dotted route: Asheville, Tucson, Duluth, Santa Fe, Savannah, and Detroit">
+        <path class="map__grid" d="M3.2 531.9L13.9 490.5L24.6 448.8L35.4 407L46.3 364.9L57.2 322.8L68.1 280.5L79 238.2L89.9 195.9L100.8 153.6L111.7 111.5L122.5 69.5L133.3 27.8L143.9 -13.6M199.9 571.7L206.2 529.4L212.5 486.9L218.8 444.1L225.2 401.2L231.6 358.1L238 314.9L244.4 271.7L250.8 228.5L257.2 185.3L263.6 142.2L270 99.4L276.3 56.8L282.6 14.5M399.7 590.7L401.5 548L403.3 505L405.1 461.8L407 418.4L408.8 374.9L410.6 331.3L412.5 287.7L414.3 244L416.1 200.4L418 156.9L419.8 113.6L421.6 70.6L423.4 27.9M600.4 588.6L597.7 545.9L595 503L592.3 459.9L589.5 416.5L586.8 373.1L584 329.5L581.3 285.9L578.5 242.3L575.8 198.7L573 155.3L570.3 112L567.6 69L564.9 26.4M799.8 565.4L792.6 523.3L785.4 480.9L778.1 438.2L770.9 395.4L763.6 352.5L756.3 309.5L748.9 266.4L741.6 223.3L734.3 180.3L727 137.4L719.7 94.6L712.5 52.2L705.4 10M995.6 521.4L984 480.3L972.4 438.9L960.7 397.2L949 355.4L937.2 313.5L925.4 271.5L913.6 229.4L901.8 187.3L890 145.3L878.3 103.4L866.6 61.7L854.9 20.2L843.4 -21M-105.8 477.8L-48.9 495.4L8.5 511.2L66.4 525.2L124.7 537.3L183.4 547.6L242.4 556L301.6 562.6L360.9 567.3L420.4 570.1L480 571.1L539.6 570.1L599.1 567.3L658.4 562.6L717.6 556L776.6 547.6L835.3 537.3L893.6 525.2L951.5 511.2L1008.9 495.4L1065.8 477.8M-72.4 375.5L-18.7 392.1L35.4 407L90 420.1L145 431.6L200.3 441.3L255.9 449.2L311.8 455.4L367.7 459.9L423.8 462.5L480 463.4L536.2 462.5L592.3 459.9L648.2 455.4L704.1 449.2L759.7 441.3L815 431.6L870 420.1L924.6 407L978.7 392.1L1032.4 375.5M-38.6 272.1L11.8 287.6L62.6 301.6L113.9 314L165.5 324.7L217.4 333.8L269.6 341.3L322 347.1L374.6 351.3L427.3 353.8L480 354.6L532.7 353.8L585.4 351.3L638 347.1L690.4 341.3L742.6 333.8L794.5 324.7L846.1 314L897.4 301.6L948.2 287.6L998.6 272.1M-4.7 168.2L42.4 182.8L89.9 195.9L137.8 207.4L186.1 217.5L234.6 226L283.4 232.9L332.4 238.4L381.5 242.3L430.7 244.6L480 245.4L529.3 244.6L578.5 242.3L627.6 238.4L676.6 232.9L725.4 226L773.9 217.5L822.2 207.4L870.1 195.9L917.6 182.8L964.7 168.2M29.1 64.8L72.9 78.3L117.1 90.4L161.7 101.2L206.5 110.5L251.7 118.5L297.1 124.9L342.7 130L388.4 133.6L434.2 135.8L480 136.5L525.8 135.8L571.6 133.6L617.3 130L662.9 124.9L708.3 118.5L753.5 110.5L798.3 101.2L842.9 90.4L887.1 78.3L930.9 64.8M62.4 -37.4L103 -24.9L143.9 -13.6L185.2 -3.7L226.8 5L268.6 12.3L310.6 18.3L352.8 23L395.1 26.4L437.5 28.4L480 29L522.5 28.4L564.9 26.4L607.2 23L649.4 18.3L691.4 12.3L733.2 5L774.8 -3.7L816.1 -13.6L857 -24.9L897.6 -37.4"/>
+        <path class="map__land" d="M69.7 1.2L91.9 13.1L95.3 33.1L100.5 -3.4L127.3 4.1L154.3 11L181.4 17.3L208.7 23.2L244 29.8L279.5 35.6L315.1 40.4L350.8 44.2L386.1 47.1L421.4 49.1L456.8 50.2L492.2 50.3L492.1 42.2L500.2 56.6L523.4 58.2L547.1 68.7L573.4 68.6L553.9 87L538 97.5L555.6 92.3L563.5 100.1L581 92.9L591.9 80.8L599.1 78.1L592.7 90.9L608.3 98.3L627.3 92.7L643.3 88.8L652.9 93.5L661.7 103.3L649.9 105.8L636.1 105.2L623.1 111L615.9 114.9L608 128.7L602.9 141.1L613 132.6L616.7 123.5L610.9 143.7L608.4 159.2L607.3 174.5L610.2 189.6L616.2 203.3L625.7 200.9L631.2 192L634.4 176.3L628 159.5L629.4 135.3L638.2 123.5L640.6 132L646.7 118.2L649.6 109.8L671.4 119.5L675.5 138.6L668 152.7L681.6 142.8L692.6 164.8L693 173.5L684.6 182.4L680.6 194.6L693.2 197.7L709.1 195.4L732.2 177.3L748.3 159L744.4 150.7L768.2 145.9L786.9 135.9L782.9 124.5L798.6 102.3L824.5 95.5L850.2 88.3L858.4 77.4L862.8 65L862.5 47.1L869.5 28.3L882.7 26.4L891.6 30.3L900.3 58.5L917.3 72.5L903.2 89.4L893.2 99.1L877.6 112.6L872.8 127.5L874.3 136.1L872.9 143.2L881.1 148.9L888.2 144.7L892.6 151.4L881.8 157.7L871.5 162.8L849.2 173L838.2 182.4L864.4 173.7L836.9 191.2L837.6 208.4L828.9 229.4L816.5 219.9L826.3 233.4L828.5 250.8L820 271.7L817.4 255.4L805.8 233.3L807.3 248.6L814.8 276.1L821.6 279.1L835.5 310.8L821.1 327.2L800.8 348L782.1 364.8L770.1 380.1L754.7 398.1L749 421L754.5 444.3L773.4 473L788.8 506.5L790.1 532.4L780 543.8L758.8 529.8L747.1 510.9L733.9 493.2L732.1 473.9L716.6 458.5L702 447.7L680.6 458.6L660.5 445.9L629.1 451.7L604.9 452.5L599.5 456.1L608.6 478.3L589.6 478.4L568.7 476.4L549.6 471.8L521.3 469.4L503.6 477.3L481.9 493.7L458.9 510.8L452.9 523.7L457.4 550.6L436.9 547L419.4 540.1L412.5 516.2L397.9 498.3L385.7 473.9L361.9 462.3L345.5 480.4L320.3 464.9L313.1 441.4L288 414.8L257.2 410.4L255.9 420.1L229.7 416.6L203.6 412.6L172 394.3L141 375.5L99.9 366.1L99.5 353.2L83.5 334.9L83.2 328.6L71.8 323.1L51 311L52.4 295.6L39.8 259.3L35.2 237.6L30.1 224.7L25.4 193.7L23.7 168.1L34.6 146.3L37.1 116.3L55.6 79.9L66.5 49.3L68.7 34.2Z"/>
+        <path class="map__route" d="M713.8 324.9Q461.1 313.4 208.4 393.8Q373.2 199.2 538 96.6Q422.6 167.6 307.2 330.5Q529.1 317.7 751 396.9Q718.1 242.7 685.2 180.5"/>
+        <g class="map__stop map__stop--pilot" transform="translate(713.8 324.9)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P1</text><text class="map__label" paint-order="stroke" x="-10" y="-26" text-anchor="middle">Asheville</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(208.4 393.8)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P2</text><text class="map__label" paint-order="stroke" x="0" y="38" text-anchor="middle">Tucson</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(538 96.6)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P3</text><text class="map__label" paint-order="stroke" x="-18" y="-8" text-anchor="end">Duluth</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(307.2 330.5)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P4</text><text class="map__label" paint-order="stroke" x="-14" y="-18" text-anchor="end">Santa Fe</text></g>
+        <g class="map__stop map__stop--season" transform="translate(751 396.9)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">01</text><text class="map__label" paint-order="stroke" x="-20" y="22" text-anchor="end">Savannah</text></g>
+        <g class="map__stop map__stop--season" transform="translate(685.2 180.5)"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">02</text><text class="map__label" paint-order="stroke" x="20" y="24" text-anchor="start">Detroit</text></g>
+      </svg></div>
+      </div>
+    </section>
+
     <!-- ============ 6. MEET THE MAKERS ============ -->
     <section class="section band-linen" aria-labelledby="makers-title">
       <div class="container">
@@ -396,11 +453,26 @@
           <h2 class="mission__quote" id="mission-title" data-reveal-item>Every box sends a city's small businesses <em>new customers in all fifty states</em>.</h2>
         </div>
         <ul class="mission__list" data-reveal>
-          <li data-reveal-item><b>60%</b><span>of every box price is paid to the makers inside it, at full retail value.</span></li>
+          <li data-reveal-item><b>60%</b><span>of every box price is paid directly to the makers inside it.</span></li>
           <li data-reveal-item><b>100%</b><span>of products keep the maker's own name, label, and story. We never repackage.</span></li>
           <li data-reveal-item><b>1%</b><span>of every box funds a grant for a small business chosen by that month's city.</span></li>
         </ul>
         <p class="next-step" style="border-color: var(--line-dark)"><span>Why we started Marlowby, and how we choose each city.</span><a class="link-arrow" href="about.html">Read our story</a></p>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDING TESTERS (fictional) ============ -->
+    <section class="section band-linen" aria-labelledby="testers-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>From our founding testers</p>
+          <h2 class="title-m" id="testers-title" data-reveal-item>Notes from the first mailboxes</h2>
+        </div>
+        <div class="testers" data-reveal>
+          <figure class="tester" data-reveal-item><blockquote><p>“I opened the Tucson box on a gray Tuesday and had pink pancakes by noon. I have never been to Arizona. Now I am looking at flights.”</p></blockquote><figcaption><b>Renata K.</b><span>Ohio · Pilot P2</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“My dad grew up near Duluth. He put on the hat, smelled the cedar oil, and told us three stories we had never heard.”</p></blockquote><figcaption><b>Jonah and Elise P.</b><span>Oregon · Pilot P3</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“The postcard is the best part. I wrote to the potter in Asheville and she wrote back.”</p></blockquote><figcaption><b>Marguerite D.</b><span>Texas · Pilot P1</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -412,22 +484,44 @@
           <h2 class="title-m" id="plans-title" data-reveal-item>One box a month, three ways to subscribe</h2>
           <p class="lead" data-reveal-item>Every plan includes free shipping, the city postcard, and the maker stories. Prepay to save.</p>
         </div>
-        <div class="plan-teaser" data-reveal>
+<div class="plan-teaser" data-reveal>
           <div class="plan-teaser__card" data-reveal-item>
-            <p class="plan-teaser__name">Monthly</p>
-            <p class="plan-teaser__price"><sup>$</sup>39</p>
-            <p class="plan-teaser__per">per box, billed monthly</p>
+            <h3 class="plan-teaser__name">Monthly</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="39" data-total="39">39</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, billed monthly" data-total="due each month">per box, billed monthly</p>
+            <ul class="plan-teaser__list">
+              <li>5 to 7 local goods</li>
+              <li>One cultural experience</li>
+              <li>City postcard and maker stories</li>
+              <li>Free shipping</li>
+              <li>Skip, pause, or cancel anytime</li>
+            </ul>
+            <a class="btn btn--pine" href="subscribe.html?plan=monthly"><span class="btn__label">Choose Monthly</span></a>
           </div>
           <div class="plan-teaser__card" data-reveal-item>
-            <p class="plan-teaser__name">3-Month</p>
-            <p class="plan-teaser__price"><sup>$</sup>37</p>
-            <p class="plan-teaser__per">per box, $111 every 3 months</p>
+            <h3 class="plan-teaser__name">3-Month</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="37" data-total="111">37</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, $111 every 3 months" data-total="prepaid for 3 boxes, save $6">per box, $111 every 3 months</p>
+            <ul class="plan-teaser__list">
+              <li>Everything in Monthly</li>
+              <li>Three cities, one payment</li>
+              <li>Price locked for all 3 boxes</li>
+              <li>A great length for a gift</li>
+            </ul>
+            <a class="btn btn--pine" href="subscribe.html?plan=3"><span class="btn__label">Choose 3-Month</span></a>
           </div>
           <div class="plan-teaser__card plan-teaser__card--best" data-reveal-item>
             <p class="plan-teaser__flag">Best value · Save $60</p>
-            <p class="plan-teaser__name">12-Month</p>
-            <p class="plan-teaser__price"><sup>$</sup>34</p>
-            <p class="plan-teaser__per">per box, $408 prepaid once</p>
+            <h3 class="plan-teaser__name">12-Month</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="34" data-total="408">34</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, $408 prepaid once" data-total="prepaid for 12 boxes, save $60">per box, $408 prepaid once</p>
+            <ul class="plan-teaser__list">
+              <li>Everything in 3-Month</li>
+              <li>A full year of cities</li>
+              <li>Keepsake postcard album</li>
+              <li>First look at each new city</li>
+            </ul>
+            <a class="btn" href="subscribe.html?plan=12"><span class="btn__label">Choose 12-Month</span></a>
           </div>
         </div>
         <div class="plan-teaser-foot">
@@ -436,7 +530,7 @@
       </div>
     </section>
 
-    <!-- ============ 9. FINAL CALL TO ACTION ============ -->
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
     <section class="section band-dark final-cta" aria-labelledby="cta-title">
       <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
       <div class="container final-cta__inner" data-reveal>
