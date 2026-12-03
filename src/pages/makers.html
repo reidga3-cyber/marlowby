@@ -1,0 +1,80 @@
+---
+title: Meet the Makers | Marlowby
+description: Meet all 21 Marlowby makers: the independent cooks, potters, roasters, printers, and storytellers behind every city box.
+storefronts: yes
+script: makers
+---
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Meet the makers</p>
+          <h1 class="title-xl" id="page-title">Every product has a <em>person</em> behind it.</h1>
+          <p class="lead">Twenty-one independent, locally owned businesses in six cities. Their names and stories stay on everything they make.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="translate(10 20)" style="--wall:#ead9bb;--awning:#5e7a4f;--trim:#163027;--walk:#2c5240"><svg width="340" height="255" viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="3" textLength="160" lengthAdjust="spacingAndGlyphs">MAIN STREET</text></svg></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-linen" aria-labelledby="all-makers-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-reveal-item>All 21 makers</p>
+          <h2 class="title-m" id="all-makers-title" data-reveal-item>Find your new favorites</h2>
+        </div>
+        <div class="toggle toggle--left toggle--wrap js-only" role="group" aria-label="Filter makers by city">
+          <button type="button" data-maker-filter="all" aria-pressed="true">All cities</button>
+          <button type="button" data-maker-filter="savannah" aria-pressed="false">Savannah</button>
+          <button type="button" data-maker-filter="detroit" aria-pressed="false">Detroit</button>
+          <button type="button" data-maker-filter="asheville" aria-pressed="false">Asheville</button>
+          <button type="button" data-maker-filter="tucson" aria-pressed="false">Tucson</button>
+          <button type="button" data-maker-filter="duluth" aria-pressed="false">Duluth</button>
+          <button type="button" data-maker-filter="santa-fe" aria-pressed="false">Santa Fe</button>
+        </div>
+        <p class="sr-only" data-maker-status aria-live="polite"></p>
+        <div class="maker-group" data-maker-city="savannah">
+          <h3 class="maker-group__title"><span>Savannah</span><em>Box No. 01</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers savannah}}
+          </div>
+          <a class="link-arrow" href="cities.html#savannah">Visit Savannah</a>
+        </div>
+        <div class="maker-group" data-maker-city="detroit">
+          <h3 class="maker-group__title"><span>Detroit</span><em>Box No. 02</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers detroit}}
+          </div>
+          <a class="link-arrow" href="cities.html#detroit">Visit Detroit</a>
+        </div>
+        <div class="maker-group" data-maker-city="asheville">
+          <h3 class="maker-group__title"><span>Asheville</span><em>Pilot P1</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers asheville}}
+          </div>
+          <a class="link-arrow" href="cities.html#asheville">Visit Asheville</a>
+        </div>
+        <div class="maker-group" data-maker-city="tucson">
+          <h3 class="maker-group__title"><span>Tucson</span><em>Pilot P2</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers tucson}}
+          </div>
+          <a class="link-arrow" href="cities.html#tucson">Visit Tucson</a>
+        </div>
+        <div class="maker-group" data-maker-city="duluth">
+          <h3 class="maker-group__title"><span>Duluth</span><em>Pilot P3</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers duluth}}
+          </div>
+          <a class="link-arrow" href="cities.html#duluth">Visit Duluth</a>
+        </div>
+        <div class="maker-group" data-maker-city="santa-fe">
+          <h3 class="maker-group__title"><span>Santa Fe</span><em>Pilot P4</em></h3>
+          <div class="maker-cards" data-reveal>
+          {{makers santa-fe}}
+          </div>
+          <a class="link-arrow" href="cities.html#santa-fe">Visit Santa Fe</a>
+        </div>
+        <p class="next-step"><span>How we choose makers, and what we promise them.</span><a class="link-arrow" href="about.html#makers-promise">Read our maker promise</a></p>
+      </div>
+    </section>
+{{> cta}}

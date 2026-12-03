@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meet the Makers | Marlowby</title>
+  <meta name="description" content="Meet all 21 Marlowby makers: the independent cooks, potters, roasters, printers, and storytellers behind every city box.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="Meet the Makers | Marlowby">
+  <meta property="og:description" content="Meet all 21 Marlowby makers: the independent cooks, potters, roasters, printers, and storytellers behind every city box.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reusable storefront drawing for the maker cards (colors come from CSS variables) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="storefront" viewBox="0 0 320 240">
+      <rect x="0" y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <rect x="40" y="24" width="240" height="192" style="fill: var(--wall)"/>
+      <rect x="32" y="16" width="256" height="12" style="fill: var(--trim)"/>
+      <rect x="76" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="200" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="72" y="64" width="52" height="4" style="fill: var(--trim)"/>
+      <rect x="196" y="64" width="52" height="4" style="fill: var(--trim)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a; stroke-width: 1"/>
+      <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
+      <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
+      <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      <rect x="62" y="158" width="116" height="56" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="78" y="190" width="16" height="22" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="100" y="182" width="18" height="30" rx="3" style="fill: var(--trim)"/>
+      <rect x="124" y="192" width="14" height="20" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="144" y="186" width="20" height="26" rx="3" style="fill: var(--trim); opacity: 0.7"/>
+      <rect x="196" y="152" width="54" height="64" style="fill: var(--trim)"/>
+      <rect x="204" y="160" width="38" height="28" style="fill: var(--glass, #c7d6d2)"/>
+      <circle cx="242" cy="194" r="2.5" style="fill: #d9bc80"/>
+    </symbol>
+    <!-- Workshop: a gabled barn-style studio -->
+    <symbol id="workshop" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M44 216V84L160 14 276 84V216Z" style="fill: var(--wall)"/>
+      <path d="M28 92 160 10 292 92 284 102 160 26 36 102Z" style="fill: var(--trim)"/>
+      <circle cx="160" cy="54" r="13" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="116" y="122" width="88" height="94" style="fill: var(--awning)"/>
+      <path d="M160 122V216M116 122l44 94M204 122l-44 94" style="fill: none; stroke: var(--awning2, #f6efe1); stroke-width: 3"/>
+      <path d="M60 126h40v42H60ZM220 126h40v42h-40Z" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <path d="M80 126v42M60 147h40M240 126v42M220 147h40" style="stroke: var(--trim); stroke-width: 2"/>
+      <path d="M56 178h48l-5 12H61ZM216 178h48l-5 12h-38Z" style="fill: var(--trim)"/>
+      <path d="M62 178q6-14 12 0q6-14 12 0q6-14 12 0ZM222 178q6-14 12 0q6-14 12 0q6-14 12 0Z" style="fill: #6f8a5c"/>
+    </symbol>
+    <!-- Market stall: a canopy, crates, and string lights -->
+    <symbol id="stall" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M50 110v106M270 110v106" style="stroke: var(--trim); stroke-width: 8"/>
+      <rect x="54" y="112" width="212" height="62" style="fill: var(--wall)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
+      <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      <path d="M54 112q35 18 70 4t72 2 70-6" style="fill: none; stroke: var(--trim); stroke-width: 1.5"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #d9bc80"/>
+      <rect x="40" y="172" width="240" height="44" style="fill: var(--trim)"/>
+      <path d="M52 182h64v26H52ZM128 182h64v26h-64ZM204 182h64v26h-64Z" style="fill: var(--awning)"/>
+      <rect x="70" y="148" width="16" height="24" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="92" y="140" width="18" height="32" rx="3" style="fill: var(--trim)"/>
+      <path d="M140 172a20 18 0 0 1 40 0Z" style="fill: var(--awning)"/>
+      <rect x="208" y="146" width="18" height="26" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="232" y="152" width="22" height="20" rx="3" style="fill: var(--trim)"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="makers.html" aria-current="page">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Meet the makers</p>
+          <h1 class="title-xl" id="page-title">Every product has a <em>person</em> behind it.</h1>
+          <p class="lead">Twenty-one independent, locally owned businesses in six cities. Their names and stories stay on everything they make.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="translate(10 20)" style="--wall:#ead9bb;--awning:#5e7a4f;--trim:#163027;--walk:#2c5240"><svg width="340" height="255" viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="3" textLength="160" lengthAdjust="spacingAndGlyphs">MAIN STREET</text></svg></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-linen" aria-labelledby="all-makers-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-reveal-item>All 21 makers</p>
+          <h2 class="title-m" id="all-makers-title" data-reveal-item>Find your new favorites</h2>
+        </div>
+        <div class="toggle toggle--left toggle--wrap js-only" role="group" aria-label="Filter makers by city">
+          <button type="button" data-maker-filter="all" aria-pressed="true">All cities</button>
+          <button type="button" data-maker-filter="savannah" aria-pressed="false">Savannah</button>
+          <button type="button" data-maker-filter="detroit" aria-pressed="false">Detroit</button>
+          <button type="button" data-maker-filter="asheville" aria-pressed="false">Asheville</button>
+          <button type="button" data-maker-filter="tucson" aria-pressed="false">Tucson</button>
+          <button type="button" data-maker-filter="duluth" aria-pressed="false">Duluth</button>
+          <button type="button" data-maker-filter="santa-fe" aria-pressed="false">Santa Fe</button>
+        </div>
+        <p class="sr-only" data-maker-status aria-live="polite"></p>
+        <div class="maker-group" data-maker-city="savannah">
+          <h3 class="maker-group__title"><span>Savannah</span><em>Box No. 01</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="whitfield-pantry" data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">WHITFIELD PANTRY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Whitfield Pantry</h4>
+              <p class="maker-card__owner">Mae Whitfield</p>
+              <p class="maker-card__quote">“My grandmother put up peaches every July. Now a jar of hers goes to every state.”</p>
+              <p>Mae is the third Whitfield to run the family kitchen. She still cooks in copper pots, twelve jars at a time, using fruit from two orchards she can name by row. The vanilla was her mother's idea.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="16" width="20" height="24" rx="4"/><rect class="accent" x="13" y="9" width="22" height="7" rx="1"/><path d="M14 25h20M14 33h20"/></svg><span><b>Peach &amp; Vanilla Bean Preserves</b>Box No. 01</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="forsyth-lane-roasters" data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">FORSYTH LANE ROASTERS</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Forsyth Lane Roasters</h4>
+              <p class="maker-card__owner">Desmond Hale</p>
+              <p class="maker-card__quote">“Coffee should taste like the porch you drink it on.”</p>
+              <p>Desmond left a shipping job to roast coffee in a carriage house. His morning blend adds a little chicory for a mellow, almost chocolate finish. Neighbors can smell roast day from three streets away.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 13h20l3 28H11Z"/><path class="accent" d="M14 13l3-5h14l3 5"/><circle cx="24" cy="27" r="5"/></svg><span><b>Chicory Morning Blend Coffee</b>Box No. 01</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="lantern-and-lark" data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LANTERN &amp; LARK</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Lantern &amp; Lark</h4>
+              <p class="maker-card__owner">Priya and Sam Okafor</p>
+              <p class="maker-card__quote">“We wanted to bottle the first warm night in May.”</p>
+              <p>Priya blends the scents and Sam pours the wax, usually with their twins asleep upstairs. Each candle burns for about 40 hours in a tin made to be reused for keys, seeds, or love notes.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="2"/><path d="M12 27h24"/><path class="accent" d="M24 21v-5M24 7c-3 3-3 6 0 8 3-2 3-5 0-8Z"/></svg><span><b>Magnolia &amp; Cedar Candle</b>Box No. 01</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="odalies-sweet-shop" data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ODALIE’S SWEET SHOP</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Odalie's Sweet Shop</h4>
+              <p class="maker-card__owner">Odalie Brooks</p>
+              <p class="maker-card__quote">“Thin as paper, and gone just as fast.”</p>
+              <p>Benne is the Lowcountry word for sesame, and Odalie toasts hers by ear, pulling the pan when the popping slows. Her wafers follow a recipe card so worn that she finally framed it.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="18" rx="14" ry="5"/><path d="M10 18v12c0 3 6 5 14 5s14-2 14-5V18"/><path class="accent" d="M19 17h1M24 16h1M28 18h1"/></svg><span><b>Benne Wafer Cookies</b>Box No. 01</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="tidewater-paper" data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">TIDEWATER PAPER CO.</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Tidewater Paper Co.</h4>
+              <p class="maker-card__owner">June Castellano</p>
+              <p class="maker-card__quote">“Every square has a shape you can feel with your thumb.”</p>
+              <p>June prints on a hand-fed press that weighs as much as a small car. For Box No. 01 she drew the historic squares from memory, then walked them all to check her work. She had missed one bench.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12l10-4 12 4 10-4v28l-10 4-12-4-10 4Z"/><path d="M18 8v28M30 12v28"/><path class="accent" d="M12 25c4-4 8 4 12 0s8-6 12-2"/></svg><span><b>Letterpress Squares Map</b>Box No. 01</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="hollis-walking-tours" data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">HOLLIS WALKING TOURS</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h4 class="maker-card__name">Hollis Walking Tours</h4>
+              <p class="maker-card__owner">Reuben Hollis</p>
+              <p class="maker-card__quote">“History is better at a walking pace.”</p>
+              <p>A retired history teacher, Reuben has led evening walks for nineteen years. His audio walk brings the same stories to your own living room, with rain on the bricks and a ferry horn recorded on site.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32v6a3 3 0 0 0 0 6v6H8v-6a3 3 0 0 0 0-6Z"/><path class="accent" d="M18 22v6M22 20v10M26 23v4M30 21v8"/></svg><span><b>Squares After Dark Audio Walk</b>Box No. 01</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#savannah">Visit Savannah</a>
+        </div>
+        <div class="maker-group" data-maker-city="detroit">
+          <h3 class="maker-group__title"><span>Detroit</span><em>Box No. 02</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="rosalinds-kitchen" data-reveal-item style="--wall: #d9b48c; --awning: #8c9fb3; --trim: #273246; --maker-sky: #f1dcae">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ROSALIND’S KITCHEN</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
+              <h4 class="maker-card__name">Rosalind's Kitchen</h4>
+              <p class="maker-card__owner">Rosalind Pierce</p>
+              <p class="maker-card__quote">“Heat is easy. Flavor takes all weekend.”</p>
+              <p>Rosalind smokes her peppers over cherry wood behind the same brick building where her grandfather ran a lunch counter. She bottles on Mondays and sells out by Thursday.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6h8v9l4 6v19a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V21l4-6Z"/><path d="M16 26h16v9H16"/><path class="accent" d="M20 11h8M24 28v5"/></svg><span><b>Smoked Chili Hot Sauce</b>Box No. 02</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="odell-and-daughters" data-reveal-item style="--wall: #e3cba2; --awning: #b3862f; --trim: #33291c; --maker-sky: #f1dcae">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ODELL &amp; DAUGHTERS</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
+              <h4 class="maker-card__name">Odell &amp; Daughters</h4>
+              <p class="maker-card__owner">Marcus Odell</p>
+              <p class="maker-card__quote">“My girls named it, taste it, and tell me when it is wrong.”</p>
+              <p>Marcus bought a used kettle to pay for one summer camp. Five years later his daughters, Nia and Joy, run the counter on Saturdays and have final say on every new flavor.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 20h22l-3 21H16Z"/><path d="M20 20l1 21M28 20l-1 21"/><path class="accent" d="M13 20c-3-4 1-8 4-6 0-5 6-6 7-2 2-4 8-2 7 2 4-1 6 3 4 6"/></svg><span><b>Coney-Spice Kettle Corn</b>Box No. 02</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="assembly-line-press" data-reveal-item style="--wall: #c9ced2; --awning: #96532f; --trim: #3d4b66; --maker-sky: #ecdcb9">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ASSEMBLY LINE PRESS</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
+              <h4 class="maker-card__name">Assembly Line Press</h4>
+              <p class="maker-card__owner">Tasha Greer</p>
+              <p class="maker-card__quote">“This city knows how to make a thing a thousand times and still care.”</p>
+              <p>Tasha teaches free screen-printing classes on Sunday afternoons, and many of her students now work in the shop. Every tote is printed by hand and signed inside the hem.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h26l2 23H9Z"/><path class="accent" d="M17 22v-7a7 7 0 0 1 14 0v7"/><path d="M17 34v-5l7-4 7 4v5Z"/></svg><span><b>Screen-Printed City Tote</b>Box No. 02</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#detroit">Visit Detroit</a>
+        </div>
+        <div class="maker-group" data-maker-city="asheville">
+          <h3 class="maker-group__title"><span>Asheville</span><em>Pilot P1</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="foggy-hollow-honey" data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">FOGGY HOLLOW HONEY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
+              <h4 class="maker-card__name">Foggy Hollow Honey</h4>
+              <p class="maker-card__owner">Walt and Ellie Moss</p>
+              <p class="maker-card__quote">“Sourwood trees bloom for about six weeks a year. We bottle every drop by hand.”</p>
+              <p>Walt and Ellie keep forty hives on a steep hillside that no tractor can reach. Some summers the bloom is generous and some it is not, so every jar is marked with its year.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14h18v4l3 4v16a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V22l3-4Z"/><path class="accent" d="M24 24l6 3.5v7L24 38l-6-3.5v-7Z"/><path d="M14 9h20v5H14Z"/></svg><span><b>Sourwood Honey</b>Pilot P1</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="two-rivers-pottery" data-reveal-item style="--wall: #d8cfbf; --awning: #4f6d8a; --trim: #3b4a3a; --maker-sky: #e6ead9">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">TWO RIVERS POTTERY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
+              <h4 class="maker-card__name">Two Rivers Pottery</h4>
+              <p class="maker-card__owner">Nadia Ferrell</p>
+              <p class="maker-card__quote">“A mug should fit your hand like it was waiting for you.”</p>
+              <p>Nadia set up her wheel in an old feed warehouse near the water. Her blue glaze, mixed from local clay and wood ash, never comes out the same way twice, and that is the point.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 14h21v22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4Z"/><path class="accent" d="M32 19h3a5 5 0 0 1 0 12h-3"/><path d="M11 22c5 3 9-3 14 0s5 1 7 0"/></svg><span><b>Hand-Thrown Mug</b>Pilot P1</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="ridgeline-apothecary" data-reveal-item style="--wall: #cfd9cc; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #e6ead9">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">RIDGELINE APOTHECARY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
+              <h4 class="maker-card__name">Ridgeline Apothecary</h4>
+              <p class="maker-card__owner">Cal Brightwater</p>
+              <p class="maker-card__quote">“I grow what the mountain already likes to grow.”</p>
+              <p>Cal farms two terraced acres of native herbs and dries them in a converted tobacco barn. The mint is cut at dawn, when the leaves hold the most oil.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V20"/><path d="M24 26C12 26 9 18 9 10c10 0 15 6 15 16Z"/><path class="accent" d="M24 32c9 0 14-5 15-14-9 0-15 5-15 14Z"/></svg><span><b>Mountain Mint Herbal Tea</b>Pilot P1</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#asheville">Visit Asheville</a>
+        </div>
+        <div class="maker-group" data-maker-city="tucson">
+          <h3 class="maker-group__title"><span>Tucson</span><em>Pilot P2</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="desert-bloom-kitchen" data-reveal-item style="--wall: #efc9a2; --awning: #a8456a; --trim: #6a2f3f; --maker-sky: #f9dfbf">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">DESERT BLOOM KITCHEN</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
+              <h4 class="maker-card__name">Desert Bloom Kitchen</h4>
+              <p class="maker-card__owner">Lucia Ramos</p>
+              <p class="maker-card__quote">“People think the desert is empty. I think it is a pantry.”</p>
+              <p>Lucia gathers prickly pear fruit each August with tongs, thick gloves, and her very patient cousins. The syrup is bright pink, a little tart, and wonderful over ice.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42c-8 0-12-6-11-13 1-8 5-14 11-14s10 6 11 14c1 7-3 13-11 13Z"/><path class="accent" d="M24 15V8M20 10l4 5 4-5M20 24h1M27 28h1M20 34h1"/></svg><span><b>Prickly Pear Syrup</b>Pilot P2</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="old-pueblo-mill" data-reveal-item style="--wall: #e8b98e; --awning: #b3862f; --trim: #63391f; --maker-sky: #f9dfbf">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">OLD PUEBLO MILL</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
+              <h4 class="maker-card__name">Old Pueblo Mill</h4>
+              <p class="maker-card__owner">Hector Vance</p>
+              <p class="maker-card__quote">“Mesquite pods were here long before wheat was.”</p>
+              <p>Hector rescued a small stone mill from a barn sale and taught himself to run it. He buys mesquite pods from families around the neighborhood, so on milling day the line goes out the door.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V10"/><path d="M24 18c-5 0-7-3-7-7 5 0 7 3 7 7ZM24 18c5 0 7-3 7-7-5 0-7 3-7 7ZM24 27c-5 0-8-3-8-7 5 0 8 3 8 7ZM24 27c5 0 8-3 8-7-5 0-8 3-8 7Z"/><path class="accent" d="M24 36c-5 0-8-3-8-7 5 0 8 3 8 7ZM24 36c5 0 8-3 8-7-5 0-8 3-8 7Z"/></svg><span><b>Mesquite Pancake Mix</b>Pilot P2</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="barrio-loom" data-reveal-item style="--wall: #f0d5ae; --awning: #2f6f78; --trim: #4f5d3a; --maker-sky: #f7d6b4">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">BARRIO LOOM</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
+              <h4 class="maker-card__name">Barrio Loom</h4>
+              <p class="maker-card__owner">Inés Calder</p>
+              <p class="maker-card__quote">“I weave the sky at 7:15 in July.”</p>
+              <p>Inés learned to weave from an aunt and dyes her cotton with marigold, walnut, and indigo. Each set of four coasters is a different minute of the same sunset.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="2"/><path d="M9 19h10M29 19h10M19 29h10M19 9v10M29 19v10M19 29v10M9 39l4 4M35 39l4 4"/><path class="accent" d="M19 19h10v10H19Z"/></svg><span><b>Hand-Woven Coasters</b>Pilot P2</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#tucson">Visit Tucson</a>
+        </div>
+        <div class="maker-group" data-maker-city="duluth">
+          <h3 class="maker-group__title"><span>Duluth</span><em>Pilot P3</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="lakewalk-wild-rice" data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LAKEWALK WILD RICE</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
+              <h4 class="maker-card__name">Lakewalk Wild Rice Co.</h4>
+              <p class="maker-card__owner">Anna Lindqvist</p>
+              <p class="maker-card__quote">“We harvest by canoe, the slow way. Marlowby lets us tell that story to the whole country.”</p>
+              <p>Anna and her crew pole through the shallows each September and knock ripe grain gently into the boat. Plenty falls back into the water, which is how next year gets planted.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 27c6 8 32 8 38 0-5 3-33 3-38 0Z"/><path class="accent" d="M30 8 18 34M16 32l4 6"/><path d="M6 41c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/></svg><span><b>Hand-Harvested Wild Rice</b>Pilot P3</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="superior-sauna-goods" data-reveal-item style="--wall: #c9a577; --awning: #8a5a36; --trim: #4a3325; --maker-sky: #dcebea">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">SUPERIOR SAUNA GOODS</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
+              <h4 class="maker-card__name">Superior Sauna Goods</h4>
+              <p class="maker-card__owner">Erik Halvorsen</p>
+              <p class="maker-card__quote">“When it is ten below, warmth is a craft.”</p>
+              <p>Erik builds saunas in winter and distills cedar oil from the trimmings, so nothing goes to waste. Three drops in hot water will make any bathroom feel like a cabin.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8h12v6H18ZM16 14h16v24a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3Z"/><path class="accent" d="M24 21c-4 5-4 11 0 11s4-6 0-11Z"/></svg><span><b>Cedar Sauna Oil</b>Pilot P3</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="lift-bridge-wool" data-reveal-item style="--wall: #d4dde0; --awning: #8e2f2a; --trim: #2f4358; --maker-sky: #dcebea">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LIFT BRIDGE WOOL</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
+              <h4 class="maker-card__name">Lift Bridge Wool</h4>
+              <p class="maker-card__owner">Greta Sorensen</p>
+              <p class="maker-card__quote">“If it keeps out the lake wind, it will keep out yours.”</p>
+              <p>Greta knits in a window that faces the harbor and counts ships between rows. The zigzag around each hat follows the steel of the bridge outside.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 32c0-12 4-20 13-20s13 8 13 20"/><rect x="8" y="32" width="32" height="8" rx="3"/><circle class="accent" cx="24" cy="9" r="3"/><path class="accent" d="M16 25l4 4 4-4 4 4 4-4"/></svg><span><b>Merino Knit Hat</b>Pilot P3</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#duluth">Visit Duluth</a>
+        </div>
+        <div class="maker-group" data-maker-city="santa-fe">
+          <h3 class="maker-group__title"><span>Santa Fe</span><em>Pilot P4</em></h3>
+          <div class="maker-cards" data-reveal>
+          <article class="maker-card" id="placita-chile" data-reveal-item style="--wall: #dba67f; --awning: #8e2f2a; --trim: #6a2a22; --maker-sky: #f7dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">PLACITA CHILE CO.</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
+              <h4 class="maker-card__name">Placita Chile Co.</h4>
+              <p class="maker-card__owner">Tomás Archuleta</p>
+              <p class="maker-card__quote">“Red chile is our family tree, ground fine.”</p>
+              <p>Tomás hangs his chile to dry in long strings along the south wall, the way his parents did. He grinds it in small batches so that it tastes of fruit first and fire second.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 14c6 8 2 22-16 27 6-6 7-12 7-20 0-6 5-9 9-7Z"/><path class="accent" d="M29 14c0-4 2-6 5-7M25 14c2-2 6-1 8 2"/></svg><span><b>Red Chile Powder</b>Pilot P4</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="juniper-and-sage" data-reveal-item style="--wall: #e2b694; --awning: #5e7a4f; --trim: #47593a; --maker-sky: #f7dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">JUNIPER &amp; SAGE</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
+              <h4 class="maker-card__name">Juniper &amp; Sage Soapworks</h4>
+              <p class="maker-card__owner">Willa Chee</p>
+              <p class="maker-card__quote">“I want it to smell like rain is about to happen.”</p>
+              <p>Willa cures every bar for six weeks on cedar racks. The speckles are ground juniper berries, collected on walks with her dog, Biscuit, who is listed on the website as Head of Quality.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="18" rx="5"/><path d="M14 26h20"/><circle class="accent" cx="16" cy="12" r="3"/><circle class="accent" cx="26" cy="9" r="2"/><circle class="accent" cx="32" cy="14" r="2.5"/></svg><span><b>Juniper Sage Soap</b>Pilot P4</span></p>
+            </div>
+          </article>
+          <article class="maker-card" id="adobe-hearth" data-reveal-item style="--wall: #d89f78; --awning: #7a4b6b; --trim: #6a3f5d; --maker-sky: #f4d3b9">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ADOBE HEARTH</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
+              <h4 class="maker-card__name">Adobe Hearth Ceramics</h4>
+              <p class="maker-card__owner">Rosa Montaño</p>
+              <p class="maker-card__quote">“One small fire can make anywhere feel like home.”</p>
+              <p>Rosa shapes each burner after the rounded corner fireplace in her grandmother's kitchen. The piñon incense is pressed next door by her brother, who claims he had the idea first.</p>
+              <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40V26a14 14 0 0 1 28 0v14Z"/><path d="M18 40v-8a6 6 0 0 1 12 0v8"/><path class="accent" d="M24 12c-4-3 4-4 0-8M24 37c-2-2-1-4 0-6 1 2 2 4 0 6Z"/></svg><span><b>Piñon Incense &amp; Clay Burner</b>Pilot P4</span></p>
+            </div>
+          </article>
+          </div>
+          <a class="link-arrow" href="cities.html#santa-fe">Visit Santa Fe</a>
+        </div>
+        <p class="next-step"><span>How we choose makers, and what we promise them.</span><a class="link-arrow" href="about.html#makers-promise">Read our maker promise</a></p>
+      </div>
+    </section>
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
+    <section class="section band-dark final-cta" aria-labelledby="cta-title">
+      <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
+      <div class="container final-cta__inner" data-reveal>
+        <p class="eyebrow" data-reveal-item>Your first stop</p>
+        <h2 class="title-l" id="cta-title" data-reveal-item>Savannah is <em>waiting</em>.</h2>
+        <p class="lead" data-reveal-item>Subscribe by February 15, 2027 to get Box No. 01 in the first shipment.</p>
+        <div class="final-cta__actions" data-reveal-item>
+          <a class="btn" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe now</span></a>
+          <a class="btn btn--ghost" href="plans.html" data-magnetic><span class="btn__label">See the plans</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/makers.js" defer></script>
+</body>
+</html>
