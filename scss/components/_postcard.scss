@@ -100,7 +100,7 @@ $city-scenes: (
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
   }
   &__kicker { @include label; font-size: 0.68rem; }
-  &__city { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 500; font-style: italic; line-height: 1.05; }
+  &__city { font-family: var(--font-display); @include sturdy-hairlines; letter-spacing: -0.01em; font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 500; font-style: italic; line-height: 1.05; }
   &__state { font-size: 0.85rem; }
 
   // Postage stamp with perforated edge (radial-gradient mask)

@@ -1,0 +1,12 @@
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>

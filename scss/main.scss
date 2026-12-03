@@ -17,8 +17,10 @@
 @use 'components/search';
 @use 'components/postcard';
 @use 'components/hero';
+@use 'components/shared';
 
 @use 'pages/home';
+@use 'pages/subpages';
 
 // Lenis smooth-scroll helper rules (from the Lenis docs)
 html.lenis, html.lenis body { height: auto; }

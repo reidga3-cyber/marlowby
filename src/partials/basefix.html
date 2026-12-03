@@ -1,0 +1,14 @@
+  <!-- GitHub Pages shows this page for any bad address, even inside made-up folders.
+       There, point relative links back at the site's home folder. -->
+  <script>
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      var home = /github\.io$/.test(location.hostname) ? '/' + parts[0] + '/' : '/';
+      if (location.protocol === 'file:' || location.pathname.slice(home.length).indexOf('/') === -1) return;
+      var base = document.createElement('base');
+      base.href = home;
+      document.head.appendChild(base);
+      // A base address would also move "#main", so keep the skip link on this page
+      document.addEventListener('DOMContentLoaded', function () { document.querySelector('.skip-link').href = location.pathname + '#main'; });
+    })();
+  </script>

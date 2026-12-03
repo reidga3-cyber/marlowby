@@ -168,7 +168,7 @@
 .site-nav__cta { display: none; }
 @include down(lg) {
   .js .site-nav__cta { display: block; margin-top: var(--space-l); }
-  .js .site-nav__cta .btn { width: 100%; color: var(--btn-fg); } // dark text on gold (the nav link color was too pale)
+  .js .site-nav__cta .btn { display: flex; width: 100%; color: var(--btn-fg); font-family: var(--font-body); font-size: var(--step--1); font-variation-settings: normal; letter-spacing: 0.16em; } // undo the menu-link look
 }
 
 // ---- Search button ----
