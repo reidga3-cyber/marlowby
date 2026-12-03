@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cities | Marlowby</title>
+  <meta name="description" content="Explore the Marlowby map: six U.S. cities with fun facts, local makers, and original postcards.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="Cities | Marlowby">
+  <meta property="og:description" content="Explore the Marlowby map: six U.S. cities with fun facts, local makers, and original postcards.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html" aria-current="page">Cities</a></li>
+          <li><a href="makers.html">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Cities</p>
+          <h1 class="title-xl" id="page-title">Six stops, and the road is <em>open</em>.</h1>
+          <p class="lead">Four pilot cities tested the idea in 2026. Savannah and Detroit open our first official season in 2027.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="translate(20 60) rotate(-12)"><rect width="150" height="100" fill="#fbf7ee"/><rect x="7" y="7" width="136" height="86" fill="#e9c39a"/><circle cx="110" cy="32" r="11" fill="#fff2d2"/><path d="M7 64q34-18 68-6t68-8V93H7Z" fill="#93a67c"/><path d="M7 76q40-12 70 0t66-6V93H7Z" fill="#2f4a36"/></g><g transform="translate(170 30) rotate(8)"><rect width="150" height="100" fill="#fbf7ee"/><rect x="7" y="7" width="136" height="86" fill="#b4d3d1"/><circle cx="110" cy="32" r="11" fill="#fff2d2"/><path d="M7 64q34-18 68-6t68-8V93H7Z" fill="#7faeb0"/><path d="M7 76q40-12 70 0t66-6V93H7Z" fill="#24545b"/></g><g transform="translate(96 140) rotate(-3)"><rect width="180" height="118" fill="#fbf7ee"/><rect x="7" y="7" width="166" height="104" fill="#e8b49a"/><circle cx="140" cy="32" r="11" fill="#fff2d2"/><path d="M7 82q34-18 68-6t68-8V111H7Z" fill="#b9798f"/><path d="M7 94q40-12 70 0t66-6V111H7Z" fill="#6a3f5d"/></g><g transform="translate(316 226) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">SIX</text><text y="14" text-anchor="middle" class="art-mono">CITIES</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-linen" id="map" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-reveal-item>The route so far</p>
+          <h2 class="title-m" id="map-title" data-reveal-item>Point at a pin, or pick one to visit</h2>
+        </div>
+        <div class="toggle toggle--left" role="group" aria-label="Show stops on the map">
+          <button type="button" data-map-filter="all" aria-pressed="true">All stops</button>
+          <button type="button" data-map-filter="pilot" aria-pressed="false">2026 pilots</button>
+          <button type="button" data-map-filter="season" aria-pressed="false">Season one</button>
+        </div>
+        <div class="map-layout">
+          <div class="map-frame">
+      <svg class="map" viewBox="0 0 960 620" role="group" aria-label="Map of Marlowby cities">
+        <path class="map__grid" d="M3.2 531.9L13.9 490.5L24.6 448.8L35.4 407L46.3 364.9L57.2 322.8L68.1 280.5L79 238.2L89.9 195.9L100.8 153.6L111.7 111.5L122.5 69.5L133.3 27.8L143.9 -13.6M199.9 571.7L206.2 529.4L212.5 486.9L218.8 444.1L225.2 401.2L231.6 358.1L238 314.9L244.4 271.7L250.8 228.5L257.2 185.3L263.6 142.2L270 99.4L276.3 56.8L282.6 14.5M399.7 590.7L401.5 548L403.3 505L405.1 461.8L407 418.4L408.8 374.9L410.6 331.3L412.5 287.7L414.3 244L416.1 200.4L418 156.9L419.8 113.6L421.6 70.6L423.4 27.9M600.4 588.6L597.7 545.9L595 503L592.3 459.9L589.5 416.5L586.8 373.1L584 329.5L581.3 285.9L578.5 242.3L575.8 198.7L573 155.3L570.3 112L567.6 69L564.9 26.4M799.8 565.4L792.6 523.3L785.4 480.9L778.1 438.2L770.9 395.4L763.6 352.5L756.3 309.5L748.9 266.4L741.6 223.3L734.3 180.3L727 137.4L719.7 94.6L712.5 52.2L705.4 10M995.6 521.4L984 480.3L972.4 438.9L960.7 397.2L949 355.4L937.2 313.5L925.4 271.5L913.6 229.4L901.8 187.3L890 145.3L878.3 103.4L866.6 61.7L854.9 20.2L843.4 -21M-105.8 477.8L-48.9 495.4L8.5 511.2L66.4 525.2L124.7 537.3L183.4 547.6L242.4 556L301.6 562.6L360.9 567.3L420.4 570.1L480 571.1L539.6 570.1L599.1 567.3L658.4 562.6L717.6 556L776.6 547.6L835.3 537.3L893.6 525.2L951.5 511.2L1008.9 495.4L1065.8 477.8M-72.4 375.5L-18.7 392.1L35.4 407L90 420.1L145 431.6L200.3 441.3L255.9 449.2L311.8 455.4L367.7 459.9L423.8 462.5L480 463.4L536.2 462.5L592.3 459.9L648.2 455.4L704.1 449.2L759.7 441.3L815 431.6L870 420.1L924.6 407L978.7 392.1L1032.4 375.5M-38.6 272.1L11.8 287.6L62.6 301.6L113.9 314L165.5 324.7L217.4 333.8L269.6 341.3L322 347.1L374.6 351.3L427.3 353.8L480 354.6L532.7 353.8L585.4 351.3L638 347.1L690.4 341.3L742.6 333.8L794.5 324.7L846.1 314L897.4 301.6L948.2 287.6L998.6 272.1M-4.7 168.2L42.4 182.8L89.9 195.9L137.8 207.4L186.1 217.5L234.6 226L283.4 232.9L332.4 238.4L381.5 242.3L430.7 244.6L480 245.4L529.3 244.6L578.5 242.3L627.6 238.4L676.6 232.9L725.4 226L773.9 217.5L822.2 207.4L870.1 195.9L917.6 182.8L964.7 168.2M29.1 64.8L72.9 78.3L117.1 90.4L161.7 101.2L206.5 110.5L251.7 118.5L297.1 124.9L342.7 130L388.4 133.6L434.2 135.8L480 136.5L525.8 135.8L571.6 133.6L617.3 130L662.9 124.9L708.3 118.5L753.5 110.5L798.3 101.2L842.9 90.4L887.1 78.3L930.9 64.8M62.4 -37.4L103 -24.9L143.9 -13.6L185.2 -3.7L226.8 5L268.6 12.3L310.6 18.3L352.8 23L395.1 26.4L437.5 28.4L480 29L522.5 28.4L564.9 26.4L607.2 23L649.4 18.3L691.4 12.3L733.2 5L774.8 -3.7L816.1 -13.6L857 -24.9L897.6 -37.4"/>
+        <path class="map__land" d="M69.7 1.2L91.9 13.1L95.3 33.1L100.5 -3.4L127.3 4.1L154.3 11L181.4 17.3L208.7 23.2L244 29.8L279.5 35.6L315.1 40.4L350.8 44.2L386.1 47.1L421.4 49.1L456.8 50.2L492.2 50.3L492.1 42.2L500.2 56.6L523.4 58.2L547.1 68.7L573.4 68.6L553.9 87L538 97.5L555.6 92.3L563.5 100.1L581 92.9L591.9 80.8L599.1 78.1L592.7 90.9L608.3 98.3L627.3 92.7L643.3 88.8L652.9 93.5L661.7 103.3L649.9 105.8L636.1 105.2L623.1 111L615.9 114.9L608 128.7L602.9 141.1L613 132.6L616.7 123.5L610.9 143.7L608.4 159.2L607.3 174.5L610.2 189.6L616.2 203.3L625.7 200.9L631.2 192L634.4 176.3L628 159.5L629.4 135.3L638.2 123.5L640.6 132L646.7 118.2L649.6 109.8L671.4 119.5L675.5 138.6L668 152.7L681.6 142.8L692.6 164.8L693 173.5L684.6 182.4L680.6 194.6L693.2 197.7L709.1 195.4L732.2 177.3L748.3 159L744.4 150.7L768.2 145.9L786.9 135.9L782.9 124.5L798.6 102.3L824.5 95.5L850.2 88.3L858.4 77.4L862.8 65L862.5 47.1L869.5 28.3L882.7 26.4L891.6 30.3L900.3 58.5L917.3 72.5L903.2 89.4L893.2 99.1L877.6 112.6L872.8 127.5L874.3 136.1L872.9 143.2L881.1 148.9L888.2 144.7L892.6 151.4L881.8 157.7L871.5 162.8L849.2 173L838.2 182.4L864.4 173.7L836.9 191.2L837.6 208.4L828.9 229.4L816.5 219.9L826.3 233.4L828.5 250.8L820 271.7L817.4 255.4L805.8 233.3L807.3 248.6L814.8 276.1L821.6 279.1L835.5 310.8L821.1 327.2L800.8 348L782.1 364.8L770.1 380.1L754.7 398.1L749 421L754.5 444.3L773.4 473L788.8 506.5L790.1 532.4L780 543.8L758.8 529.8L747.1 510.9L733.9 493.2L732.1 473.9L716.6 458.5L702 447.7L680.6 458.6L660.5 445.9L629.1 451.7L604.9 452.5L599.5 456.1L608.6 478.3L589.6 478.4L568.7 476.4L549.6 471.8L521.3 469.4L503.6 477.3L481.9 493.7L458.9 510.8L452.9 523.7L457.4 550.6L436.9 547L419.4 540.1L412.5 516.2L397.9 498.3L385.7 473.9L361.9 462.3L345.5 480.4L320.3 464.9L313.1 441.4L288 414.8L257.2 410.4L255.9 420.1L229.7 416.6L203.6 412.6L172 394.3L141 375.5L99.9 366.1L99.5 353.2L83.5 334.9L83.2 328.6L71.8 323.1L51 311L52.4 295.6L39.8 259.3L35.2 237.6L30.1 224.7L25.4 193.7L23.7 168.1L34.6 146.3L37.1 116.3L55.6 79.9L66.5 49.3L68.7 34.2Z"/>
+        <path class="map__route" d="M713.8 324.9Q461.1 313.4 208.4 393.8Q373.2 199.2 538 96.6Q422.6 167.6 307.2 330.5Q529.1 317.7 751 396.9Q718.1 242.7 685.2 180.5"/>
+        <a class="map__stop map__stop--pilot" href="#asheville" data-city="asheville" data-season="pilot" transform="translate(713.8 324.9)" aria-label="Asheville, North Carolina"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P1</text><text class="map__label" paint-order="stroke" x="-10" y="-26" text-anchor="middle">Asheville</text></a>
+        <a class="map__stop map__stop--pilot" href="#tucson" data-city="tucson" data-season="pilot" transform="translate(208.4 393.8)" aria-label="Tucson, Arizona"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P2</text><text class="map__label" paint-order="stroke" x="0" y="38" text-anchor="middle">Tucson</text></a>
+        <a class="map__stop map__stop--pilot" href="#duluth" data-city="duluth" data-season="pilot" transform="translate(538 96.6)" aria-label="Duluth, Minnesota"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P3</text><text class="map__label" paint-order="stroke" x="-18" y="-8" text-anchor="end">Duluth</text></a>
+        <a class="map__stop map__stop--pilot" href="#santa-fe" data-city="santa-fe" data-season="pilot" transform="translate(307.2 330.5)" aria-label="Santa Fe, New Mexico"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P4</text><text class="map__label" paint-order="stroke" x="-14" y="-18" text-anchor="end">Santa Fe</text></a>
+        <a class="map__stop map__stop--season" href="#savannah" data-city="savannah" data-season="season" transform="translate(751 396.9)" aria-label="Savannah, Georgia"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">01</text><text class="map__label" paint-order="stroke" x="-20" y="22" text-anchor="end">Savannah</text></a>
+        <a class="map__stop map__stop--season" href="#detroit" data-city="detroit" data-season="season" transform="translate(685.2 180.5)" aria-label="Detroit, Michigan"><circle class="map__hit" r="34"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">02</text><text class="map__label" paint-order="stroke" x="20" y="24" text-anchor="start">Detroit</text></a>
+      </svg>
+          </div>
+          <div class="map-panel" data-map-panel aria-live="polite">
+            <p class="eyebrow" data-map-kicker>Box No. 01 · Ships March 2027</p>
+            <p class="title-s" data-map-name>Savannah, Georgia</p>
+            <p data-map-blurb>Live oaks, moss-draped squares, peach preserves, and a guided walk through the historic district.</p>
+            <a class="link-arrow" href="#savannah" data-map-link>Explore Savannah</a>
+          </div>
+        </div>
+        <nav class="chips" aria-label="Jump to a city"><ul><li><a href="#savannah">Savannah</a></li><li><a href="#detroit">Detroit</a></li><li><a href="#asheville">Asheville</a></li><li><a href="#tucson">Tucson</a></li><li><a href="#duluth">Duluth</a></li><li><a href="#santa-fe">Santa Fe</a></li></ul></nav>
+      </div>
+    </section>
+    <section class="section band-paper city" id="savannah" aria-labelledby="savannah-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--savannah" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><span class="postcard__city">Savannah</span><span class="postcard__state">Georgia</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Box No. 01 · Ships March 2027</p>
+          <h2 class="title-l" id="savannah-title">Savannah, <em>Georgia</em></h2>
+          <p class="city__coords">32.0809° N · 81.0912° W</p>
+          <p class="lead">Savannah does things slowly and well. Morning light comes through the moss, the squares fill with neighbors, and someone on every block is baking. Our first official box follows that pace, from breakfast coffee to an after-dark walk.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>Founded by James Oglethorpe in 1733, Savannah is the oldest city in Georgia.</li>
+            <li>Its street plan, built around a repeating pattern of public squares, is one of the outstanding examples of 18th-century town planning in North America.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Savannah</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#whitfield-pantry">Whitfield Pantry</a></li>
+            <li><a href="makers.html#forsyth-lane-roasters">Forsyth Lane Roasters</a></li>
+            <li><a href="makers.html#lantern-and-lark">Lantern &amp; Lark</a></li>
+            <li><a href="makers.html#odalies-sweet-shop">Odalie's Sweet Shop</a></li>
+            <li><a href="makers.html#tidewater-paper">Tidewater Paper Co.</a></li>
+            <li><a href="makers.html#hollis-walking-tours">Hollis Walking Tours</a></li>
+          </ul>
+          <a class="link-arrow" href="box.html">Unbox Savannah</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band-linen city" id="detroit" aria-labelledby="detroit-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--detroit" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 200V150H30V128H54V146H86V118H120V140H160V124H200V146H240V130H270V150H300V200Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 200V140H24V112H44V128H62V92H72V70H80V92H92V136H112V104H132V120H150V60H158V46H166V60H174V130H196V98H214V118H236V86H254V140H276V120H300V200Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>02</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Box No. 02 · Apr 2027</span><span class="postcard__city">Detroit</span><span class="postcard__state">Michigan</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Box No. 02 · Ships April 2027</p>
+          <h2 class="title-l" id="detroit-title">Detroit, <em>Michigan</em></h2>
+          <p class="city__coords">42.3314° N · 83.0458° W</p>
+          <p class="lead">Detroit makes things, and it makes them to last. Box No. 02 visits a third-generation hot sauce kitchen, a father-and-daughters popcorn shop, and a print studio that still pulls every bag by hand.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>In 1909, Wayne County paved a mile of Woodward Avenue in Detroit that a state historical marker calls the first mile of concrete highway in the world.</li>
+            <li>That famous mile ran between Six Mile and Seven Mile Roads.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Detroit</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#rosalinds-kitchen">Rosalind's Kitchen</a></li>
+            <li><a href="makers.html#odell-and-daughters">Odell &amp; Daughters</a></li>
+            <li><a href="makers.html#assembly-line-press">Assembly Line Press</a></li>
+          </ul>
+          <a class="link-arrow" href="subscribe.html">Reserve Box No. 02</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band-paper city" id="asheville" aria-labelledby="asheville-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--asheville" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><span class="postcard__city">Asheville</span><span class="postcard__state">North Carolina</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Pilot Box P1 · Shipped August 2026</p>
+          <h2 class="title-l" id="asheville-title">Asheville, <em>North Carolina</em></h2>
+          <p class="city__coords">35.5951° N · 82.5515° W</p>
+          <p class="lead">Our very first pilot box went to the Blue Ridge. Testers opened sourwood honey, a mug thrown in a riverside studio, and a mountain mint tea that filled the whole kitchen.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>The French Broad River, which runs through Asheville, is one of the few major rivers in the country that flow north.</li>
+            <li>It is also thought to be one of the oldest rivers in the world, although nobody knows exactly where it ranks.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Asheville</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#foggy-hollow-honey">Foggy Hollow Honey</a></li>
+            <li><a href="makers.html#two-rivers-pottery">Two Rivers Pottery</a></li>
+            <li><a href="makers.html#ridgeline-apothecary">Ridgeline Apothecary</a></li>
+          </ul>
+          <a class="link-arrow" href="#map">Back to the map</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band-linen city" id="tucson" aria-labelledby="tucson-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--tucson" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 128 50 100 90 116 150 82 210 110 260 92 300 108V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M120 182V96Q120 86 130 86Q140 86 140 96V182Z"/><path class="near" d="M120 148H106Q98 148 98 140V116Q98 108 105 108Q112 108 112 116V136H120Z"/><path class="near" d="M140 130H152V108Q152 100 159 100Q166 100 166 108V134Q166 144 156 144H140Z"/><path class="near" d="M228 182V128Q228 122 234 122Q240 122 240 128V182Z"/><path class="near" d="M240 150H248V138Q248 133 252 133Q256 133 256 138V152Q256 158 250 158H240Z"/><path class="near" d="M0 180Q150 170 300 180V200H0Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>P2</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Pilot P2 · Sep 2026</span><span class="postcard__city">Tucson</span><span class="postcard__state">Arizona</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Pilot Box P2 · Shipped September 2026</p>
+          <h2 class="title-l" id="tucson-title">Tucson, <em>Arizona</em></h2>
+          <p class="city__coords">32.2226° N · 110.9747° W</p>
+          <p class="lead">The desert turned out to be the sweetest box of the pilot season. Prickly pear syrup, mesquite pancakes, and coasters woven in the colors of a monsoon sunset.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>In 2015, Tucson became the first city in the United States to be named a UNESCO City of Gastronomy.</li>
+            <li>The saguaro cactus usually waits until it is at least 50 to 70 years old to grow its first arm.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Tucson</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#desert-bloom-kitchen">Desert Bloom Kitchen</a></li>
+            <li><a href="makers.html#old-pueblo-mill">Old Pueblo Mill</a></li>
+            <li><a href="makers.html#barrio-loom">Barrio Loom</a></li>
+          </ul>
+          <a class="link-arrow" href="#map">Back to the map</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band-paper city" id="duluth" aria-labelledby="duluth-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--duluth" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><span class="postcard__city">Duluth</span><span class="postcard__state">Minnesota</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Pilot Box P3 · Shipped October 2026</p>
+          <h2 class="title-l" id="duluth-title">Duluth, <em>Minnesota</em></h2>
+          <p class="city__coords">46.7867° N · 92.1005° W</p>
+          <p class="lead">Box P3 was packed for cold mornings: wild rice harvested by canoe, cedar oil for the sauna, and a knit hat made to face the wind off Lake Superior.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>Duluth's Aerial Lift Bridge was completed in 1905, when it carried people across the canal in a hanging gondola.</li>
+            <li>It was rebuilt in 1929 with a roadway that lifts to let ships pass underneath.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Duluth</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#lakewalk-wild-rice">Lakewalk Wild Rice Co.</a></li>
+            <li><a href="makers.html#superior-sauna-goods">Superior Sauna Goods</a></li>
+            <li><a href="makers.html#lift-bridge-wool">Lift Bridge Wool</a></li>
+          </ul>
+          <a class="link-arrow" href="#map">Back to the map</a>
+        </div>
+      </div>
+    </section>
+    <section class="section band-linen city" id="santa-fe" aria-labelledby="santa-fe-title">
+      <div class="container city__grid" data-reveal>
+        <div class="city__card" data-reveal-item><div class="postcard postcard--santa-fe" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
+                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+              </div>
+              <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><span class="postcard__city">Santa Fe</span><span class="postcard__state">New Mexico</span></div><div class="postcard__glare"></div></div></div></div>
+        <div class="city__body" data-reveal-item>
+          <p class="eyebrow">Pilot Box P4 · Shipped November 2026</p>
+          <h2 class="title-l" id="santa-fe-title">Santa Fe, <em>New Mexico</em></h2>
+          <p class="city__coords">35.6870° N · 105.9378° W</p>
+          <p class="lead">The last pilot smelled the best. Red chile from a family farm, juniper soap, and piñon incense with a small clay burner shaped like an adobe hearth.</p>
+          <h3 class="label-heading">Fun facts</h3>
+          <ul class="facts">
+            <li>Founded in 1610, Santa Fe is the oldest state capital in the United States.</li>
+            <li>The city sits about 7,000 feet above sea level.</li>
+          </ul>
+          <h3 class="label-heading">Makers from Santa Fe</h3>
+          <ul class="tag-list">
+            <li><a href="makers.html#placita-chile">Placita Chile Co.</a></li>
+            <li><a href="makers.html#juniper-and-sage">Juniper &amp; Sage Soapworks</a></li>
+            <li><a href="makers.html#adobe-hearth">Adobe Hearth Ceramics</a></li>
+          </ul>
+          <a class="link-arrow" href="#map">Back to the map</a>
+        </div>
+      </div>
+    </section>
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
+    <section class="section band-dark final-cta" aria-labelledby="cta-title">
+      <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
+      <div class="container final-cta__inner" data-reveal>
+        <p class="eyebrow" data-reveal-item>Your first stop</p>
+        <h2 class="title-l" id="cta-title" data-reveal-item>Savannah is <em>waiting</em>.</h2>
+        <p class="lead" data-reveal-item>Subscribe by February 15, 2027 to get Box No. 01 in the first shipment.</p>
+        <div class="final-cta__actions" data-reveal-item>
+          <a class="btn" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe now</span></a>
+          <a class="btn btn--ghost" href="plans.html" data-magnetic><span class="btn__label">See the plans</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cities.js" defer></script>
+</body>
+</html>
