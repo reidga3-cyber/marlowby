@@ -226,3 +226,35 @@
   background: radial-gradient(ellipse 50% 70% at 74% 50%, rgb(58 96 77 / 0.6), transparent 70%), var(--pine-950);
   &__links { margin-top: var(--space-s); }
 }
+
+// ---------- AI usage log (built from AI-USAGE-LOG.md) ----------
+.ai-log {
+  display: grid;
+  gap: var(--space-xl);
+  &__summary { @include label; color: var(--gold-ink); b { color: var(--ink); } }
+  &__day { display: grid; gap: var(--space-m); }
+  // The date sits on a gold rule like a postmark line
+  &__date {
+    display: flex; align-items: center; gap: var(--space-s);
+    font-size: var(--step-2);
+    &::after { content: ''; flex: 1; height: 1px; background: var(--gold); }
+  }
+  &__entries { list-style: none; display: grid; gap: var(--space-m); }
+}
+.ai-entry {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  background: var(--linen);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  &__topic { font-size: var(--step-1); }
+  &__split {
+    display: grid; gap: var(--space-s);
+    @include up(md) { grid-template-columns: 2fr 1fr; gap: var(--space-m); }
+    dt { @include label; font-size: 0.7rem; color: var(--gold-ink); margin-bottom: 0.3rem; }
+    dd { margin: 0; color: var(--ink-soft); }
+  }
+  &__tool { @include label; font-size: 0.7rem; color: var(--ink-soft); }
+  code { font-family: var(--font-mono); font-size: 0.9em; }
+}

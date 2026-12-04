@@ -12,11 +12,13 @@
 //   src/content/*.mjs    the cities, makers, and U.S. map
 //   {{makers detroit}}   prints the maker cards for one city
 //   {{map}}              prints the U.S. map
+//   {{ailog}}            prints AI-USAGE-LOG.md as a styled logbook
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { makerCards } from './../src/content/makers.mjs';
 import { mapSvg } from './../src/content/map.mjs';
 import { citySection } from './../src/content/cities.mjs';
+import { aiLog } from './../src/content/ailog.mjs';
 
 const partial = (name) => readFileSync(`src/partials/${name}.html`, 'utf8').trimEnd();
 
@@ -27,6 +29,7 @@ function fill(text) {
     if (name === 'makers') return makerCards(arg);
     if (name === 'map') return mapSvg(arg);
     if (name === 'city') return fill(citySection(arg));
+    if (name === 'ailog') return aiLog();
     throw new Error(`Unknown tag: ${name}`);
   });
 }
