@@ -136,12 +136,33 @@
         </div>
 
         <div class="thanks" id="thanks" hidden>
-          <div class="thanks__card"><div class="postcard postcard--savannah" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
+          <!-- The postcard gets a rubber-stamp "WELCOME ABOARD". The ink is part of the page;
+               js/fx/stamp.js adds the 3D stamp that drops onto the card to leave it. -->
+          <div class="thanks__card stamp-scene" data-stamp>
+            <div class="postcard postcard--savannah" data-tilt><div class="postcard__link"><div class="postcard__art" aria-hidden="true">
                 <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
                 <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
               </div>
               <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
-              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><span class="postcard__city">Savannah</span><span class="postcard__state">Georgia</span></div><div class="postcard__glare"></div></div></div></div>
+              <div class="postcard__text" aria-hidden="true"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><span class="postcard__city">Savannah</span><span class="postcard__state">Georgia</span></div><div class="postcard__glare"></div></div></div>
+            <svg class="ink" viewBox="0 0 240 132" aria-hidden="true">
+              <defs>
+                <!-- Rough, uneven ink: random noise (feTurbulence) knocks small holes in the print -->
+                <filter id="ink-rough" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+                  <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="speckle"/>
+                  <feComposite in="SourceGraphic" in2="speckle" operator="in"/>
+                </filter>
+              </defs>
+              <g filter="url(#ink-rough)">
+                <rect class="ink__line" x="6" y="6" width="228" height="120" rx="12" stroke-width="5"/>
+                <rect class="ink__line" x="15" y="15" width="210" height="102" rx="7" stroke-width="1.6"/>
+                <text class="ink__big" x="120" y="60">WELCOME</text>
+                <text class="ink__big" x="120" y="93">ABOARD</text>
+                <text class="ink__small" x="120" y="110">MARLOWBY · BOX NO. 01</text>
+              </g>
+            </svg>
+          </div>
           <div class="thanks__body">
             <p class="eyebrow">You’re on the route</p>
             <h2 class="title-l" id="thanks-name" tabindex="-1">Welcome aboard.</h2>
@@ -224,5 +245,6 @@
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/subscribe.js" defer></script>
+  <script src="js/fx/stamp.js" defer></script>
 </body>
 </html>

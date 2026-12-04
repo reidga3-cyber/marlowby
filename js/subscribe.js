@@ -93,5 +93,7 @@
     form.reset();
     $('thanks').scrollIntoView();
     $('thanks-name').focus({ preventScroll: true });
+    // Tell js/fx/stamp.js the welcome card is showing, so it can stamp it
+    document.dispatchEvent(new CustomEvent('marlowby:welcome'));
   });
 })();

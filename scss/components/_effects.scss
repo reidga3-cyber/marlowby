@@ -102,3 +102,88 @@
     &::after { content: ''; position: absolute; right: 10%; bottom: 14%; width: 26%; height: 22%; background: #e6d3ad; }
   }
 }
+
+// ---------- 3. Rubber stamp on the welcome postcard (js/fx/stamp.js) ----------
+.stamp-scene {
+  // Where the ink lands on the card (the stamp lines up with it)
+  --ink-top: 9%;
+  --ink-right: 19%;
+  --ink-w: 44%;
+  position: relative;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  .postcard { position: relative; }
+}
+// The ink mark: always printed on the card (the finished state)
+.ink {
+  position: absolute;
+  z-index: 2;
+  right: var(--ink-right);
+  top: var(--ink-top);
+  width: var(--ink-w);
+  transform: rotate(-9deg);
+  opacity: 0.88;        // (no blend modes here: they would flatten the 3D scene)
+  pointer-events: none;
+  &__line { fill: none; stroke: #8e2f2a; }
+  &__big { fill: #8e2f2a; font: 600 30px var(--font-display); letter-spacing: 0.08em; text-anchor: middle; }
+  &__small { fill: #8e2f2a; font: 500 9px var(--font-mono); letter-spacing: 0.14em; text-anchor: middle; }
+}
+
+// The 3D rubber stamp. The postcard is the "table": x and y run
+// across it, z points up out of it. Each block is six faces folded
+// up from its footprint with rotateX/rotateY, like a paper box.
+.rstamp {
+  --w: 9rem;   // block width
+  --d: 4.6rem; // block depth
+  --h: 1.4rem; // block height
+  position: absolute;
+  z-index: 3;
+  // Centered over the ink. The ink is 240 x 132 on a 3:2 card, so its
+  // height is 0.825 of its width, measured as a share of the card height.
+  right: calc(var(--ink-right) + var(--ink-w) / 2 - var(--w) / 2);
+  top: calc(var(--ink-top) + var(--ink-w) * 0.4125 - var(--d) / 2);
+  width: var(--w);
+  height: var(--d);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  * { position: absolute; transform-style: preserve-3d; }
+}
+.rblock {
+  inset: 0;
+  > span { background: #9a6337; outline: 1px solid rgb(0 0 0 / 0.08); }
+  &__bottom { inset: 0; background: #8e2f2a !important; }                 // the red rubber
+  &__top    { inset: 0; transform: translateZ(var(--h)); background: #b47a47 !important; }
+  &__front, &__back { left: 0; width: 100%; height: var(--h); transform-origin: top; transform: rotateX(90deg); }
+  &__front  { top: 100%; background: #7d4d29 !important; }
+  &__back   { top: 0; }
+  &__left, &__right { top: 0; width: var(--h); height: 100%; transform-origin: left; transform: rotateY(-90deg); background: #8a5631 !important; }
+  &__left   { left: 0; }
+  &__right  { left: 100%; }
+}
+// The neck: a smaller block standing on top of the big one
+.rneck {
+  --nw: 1.9rem;
+  --nh: 2.6rem;
+  left: calc(50% - var(--nw) / 2);
+  top: calc(50% - var(--nw) / 2);
+  width: var(--nw);
+  height: var(--nw);
+  transform: translateZ(var(--h));
+  > span { background: #4a2c17; }
+  &__front, &__back { left: 0; width: 100%; height: var(--nh); transform-origin: top; transform: rotateX(90deg); }
+  &__front { top: 100%; background: #3c2312 !important; }
+  &__back  { top: 0; }
+  &__left, &__right { top: 0; width: var(--nh); height: 100%; transform-origin: left; transform: rotateY(-90deg); }
+  &__left  { left: 0; }
+  &__right { left: 100%; }
+}
+// The knob: a round "ball" that always turns to face the viewer
+.rknob {
+  left: calc(50% - 1.7rem);
+  top: calc(50% - 1.7rem);
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #d9a47a, #8e2f2a 45%, #4d1512);
+  transform: translateZ(calc(var(--h) + 2.6rem + 1.4rem)) rotateX(-55deg);
+}
