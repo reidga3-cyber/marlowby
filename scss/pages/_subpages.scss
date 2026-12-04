@@ -225,6 +225,12 @@
   padding-block: var(--space-xl);
   background: radial-gradient(ellipse 50% 70% at 74% 50%, rgb(58 96 77 / 0.6), transparent 70%), var(--pine-950);
   &__links { margin-top: var(--space-s); }
+  // Phones: picture first and everything top-aligned, so nothing moves
+  // when the web fonts finish loading (keeps layout shift near zero)
+  @include down(lg) {
+    align-items: start;
+    .page-hero__art { order: -1; }
+  }
 }
 
 // ---------- AI usage log (built from AI-USAGE-LOG.md) ----------
