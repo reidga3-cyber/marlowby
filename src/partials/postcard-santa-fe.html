@@ -1,11 +1,24 @@
-          <article class="postcard postcard--santa-fe" data-tilt>
+          <article class="postcard postcard--santa-fe postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#santa-fe">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Founded in 1610, Santa Fe is the oldest state capital in the United States.</p><span class="postcard__visit">Visit Santa Fe</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P4</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">SANTA FE</text><text x="38" y="45">NOV 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>

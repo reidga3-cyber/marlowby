@@ -1,11 +1,24 @@
-          <article class="postcard postcard--duluth" data-tilt>
+          <article class="postcard postcard--duluth postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#duluth">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Duluth’s Aerial Lift Bridge raises its whole roadway to let ships pass underneath.</p><span class="postcard__visit">Visit Duluth</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P3</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">DULUTH</text><text x="38" y="45">OCT 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>

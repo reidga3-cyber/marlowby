@@ -297,75 +297,153 @@
         </div>
 
         <div class="postcard-grid" data-deal>
-          <article class="postcard postcard--savannah" data-tilt>
+          <article class="postcard postcard--savannah postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#savannah">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><h3 class="postcard__city">Savannah</h3><span class="postcard__state">Georgia</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Founded in 1733, Savannah is Georgia’s oldest city, built around a pattern of public squares.</p><span class="postcard__visit">Visit Savannah</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>01</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">SAVANNAH</text><text x="38" y="45">MAR 2027</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><h3 class="postcard__city">Savannah</h3><span class="postcard__state">Georgia</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--detroit" data-tilt>
+          <article class="postcard postcard--detroit postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#detroit">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 200V150H30V128H54V146H86V118H120V140H160V124H200V146H240V130H270V150H300V200Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 200V140H24V112H44V128H62V92H72V70H80V92H92V136H112V104H132V120H150V60H158V46H166V60H174V130H196V98H214V118H236V86H254V140H276V120H300V200Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 200V150H30V128H54V146H86V118H120V140H160V124H200V146H240V130H270V150H300V200Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 200V140H24V112H44V128H62V92H72V70H80V92H92V136H112V104H132V120H150V60H158V46H166V60H174V130H196V98H214V118H236V86H254V140H276V120H300V200Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>02</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Box No. 02 · Apr 2027</span><h3 class="postcard__city">Detroit</h3><span class="postcard__state">Michigan</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">In 1909, Detroit paved what is called the world’s first mile of concrete highway.</p><span class="postcard__visit">Visit Detroit</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>02</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">DETROIT</text><text x="38" y="45">APR 2027</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>02</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Box No. 02 · Apr 2027</span><h3 class="postcard__city">Detroit</h3><span class="postcard__state">Michigan</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--asheville" data-tilt>
+          <article class="postcard postcard--asheville postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#asheville">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">The French Broad River in Asheville is one of the few major U.S. rivers that flow north.</p><span class="postcard__visit">Visit Asheville</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P1</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">ASHEVILLE</text><text x="38" y="45">AUG 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--tucson" data-tilt>
+          <article class="postcard postcard--tucson postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#tucson">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 128 50 100 90 116 150 82 210 110 260 92 300 108V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M120 182V96Q120 86 130 86Q140 86 140 96V182Z"/><path class="near" d="M120 148H106Q98 148 98 140V116Q98 108 105 108Q112 108 112 116V136H120Z"/><path class="near" d="M140 130H152V108Q152 100 159 100Q166 100 166 108V134Q166 144 156 144H140Z"/><path class="near" d="M228 182V128Q228 122 234 122Q240 122 240 128V182Z"/><path class="near" d="M240 150H248V138Q248 133 252 133Q256 133 256 138V152Q256 158 250 158H240Z"/><path class="near" d="M0 180Q150 170 300 180V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 128 50 100 90 116 150 82 210 110 260 92 300 108V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M120 182V96Q120 86 130 86Q140 86 140 96V182Z"/><path class="near" d="M120 148H106Q98 148 98 140V116Q98 108 105 108Q112 108 112 116V136H120Z"/><path class="near" d="M140 130H152V108Q152 100 159 100Q166 100 166 108V134Q166 144 156 144H140Z"/><path class="near" d="M228 182V128Q228 122 234 122Q240 122 240 128V182Z"/><path class="near" d="M240 150H248V138Q248 133 252 133Q256 133 256 138V152Q256 158 250 158H240Z"/><path class="near" d="M0 180Q150 170 300 180V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P2</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P2 · Sep 2026</span><h3 class="postcard__city">Tucson</h3><span class="postcard__state">Arizona</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">In 2015, Tucson became the first U.S. city named a UNESCO City of Gastronomy.</p><span class="postcard__visit">Visit Tucson</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P2</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">TUCSON</text><text x="38" y="45">SEP 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P2</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P2 · Sep 2026</span><h3 class="postcard__city">Tucson</h3><span class="postcard__state">Arizona</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--duluth" data-tilt>
+          <article class="postcard postcard--duluth postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#duluth">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Duluth’s Aerial Lift Bridge raises its whole roadway to let ships pass underneath.</p><span class="postcard__visit">Visit Duluth</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P3</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">DULUTH</text><text x="38" y="45">OCT 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--santa-fe" data-tilt>
+          <article class="postcard postcard--santa-fe postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#santa-fe">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Founded in 1610, Santa Fe is the oldest state capital in the United States.</p><span class="postcard__visit">Visit Santa Fe</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P4</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">SANTA FE</text><text x="38" y="45">NOV 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
         </div>
@@ -620,5 +698,6 @@
   <script src="js/main.js" defer></script>
   <script src="js/fx/route-map.js" defer></script>
   <script src="js/fx/flipboard.js" defer></script>
+  <script src="js/fx/postcards.js" defer></script>
 </body>
 </html>

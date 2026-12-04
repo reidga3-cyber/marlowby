@@ -1,11 +1,24 @@
-          <article class="postcard postcard--asheville" data-tilt>
+          <article class="postcard postcard--asheville postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#asheville">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">The French Broad River in Asheville is one of the few major U.S. rivers that flow north.</p><span class="postcard__visit">Visit Asheville</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P1</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">ASHEVILLE</text><text x="38" y="45">AUG 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
