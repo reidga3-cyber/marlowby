@@ -41,8 +41,8 @@
     border: 0;
     background: transparent;
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: var(--step-2);
-    @include sturdy-hairlines;
     outline: none;
     &::placeholder { color: var(--ink-soft); opacity: 1; }
   }
@@ -90,7 +90,7 @@
     min-width: 5.2rem;
     text-align: center;
   }
-  &__title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+  &__title { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
   &__sub { color: var(--ink-soft); font-size: var(--step--1); }
   mark { background: rgb(217 188 128 / 0.5); color: inherit; padding: 0 1px; }
 

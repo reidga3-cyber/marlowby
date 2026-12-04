@@ -126,7 +126,7 @@
   list-style: none;
   border-top: 1px solid var(--line-dark);
   li { display: grid; gap: 0.2rem; padding-block: var(--space-m); border-bottom: 1px solid var(--line-dark); justify-items: start; }
-  b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; @include sturdy-hairlines; line-height: 1.2; }
+  b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.2; }
   span { color: var(--cream-soft); }
   .link-arrow { color: var(--gold-light); margin-top: 0.3rem; }
 }
@@ -159,7 +159,7 @@
   &__stop--season &__dot { fill: #8e2f2a; }
   &__stop--season &__ring { stroke: #8e2f2a; }
   &__no { fill: #fff; font: 500 10px var(--font-mono); text-anchor: middle; }
-  &__label { fill: var(--ink); stroke: #e4dabf; stroke-width: 5px; stroke-linejoin: round; font: 600 24px var(--font-display); @include down(md) { font-size: 34px; } }
+  &__label { fill: var(--ink); stroke: #e4dabf; stroke-width: 5px; stroke-linejoin: round; font: 600 24px var(--font-display); @include sturdy-hairlines; @include down(md) { font-size: 34px; } }
   &__stop { transition: opacity 0.3s; }
   a.map__stop:hover &__ring, a.map__stop:focus-visible &__ring, &__stop.is-active &__ring { transform: scale(1.35); }
   a.map__stop:focus-visible { outline: none; }
@@ -185,5 +185,5 @@
   border: 1px solid var(--line);
   outline: 1px solid var(--gold);
   outline-offset: -8px;
-  .title-s { font-family: var(--font-display); line-height: 1.1; @include sturdy-hairlines; }
+  .title-s { font-family: var(--font-display); line-height: 1.1; }
 }
