@@ -23,7 +23,7 @@
     display: grid;
     gap: 0.35rem;
     b { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; line-height: 1; color: var(--pine-800); font-variant-numeric: lining-nums; }
-    span { color: var(--ink-soft); font-size: var(--step--1); max-width: 20ch; }
+    > span { color: var(--ink-soft); font-size: var(--step--1); max-width: 20ch; }
   }
 }
 

@@ -1,0 +1,50 @@
+// =============================================================
+// Motion and 3D effects (the scripts live in js/fx/).
+// Every effect's FINISHED look is the default here, so visitors
+// with reduced motion or without JavaScript see the end result.
+// The scripts only add the starting positions and the movement.
+// =============================================================
+@use '../abstracts/mixins' as *;
+
+// ---------- 1. Split-flap numbers (js/fx/flipboard.js) ----------
+// Each character is a tile split across the middle. A "leaf" with a
+// front and a back face rotates down on that hinge, like a train
+// station departure board.
+.flap {
+  display: inline-flex;
+  gap: 0.06em;
+  font-size: 0.82em;
+}
+.flap__tile {
+  --h: 1.18em;
+  position: relative;
+  display: inline-block;
+  width: 0.78em;
+  height: var(--h);
+  perspective: 3em;
+  color: var(--linen);
+  line-height: var(--h);
+  text-align: center;
+  // the hinge: a thin dark line across the middle
+  &::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 0.5px); height: 1px; background: rgb(0 0 0 / 0.55); z-index: 3; }
+}
+// The two still halves and the moving leaf all share this "half tile" look
+.flap__half, .flap__face {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--pine-800);
+  > span { position: absolute; left: 0; right: 0; height: var(--h); }
+}
+.flap__half--top, .flap__face--front { top: 0; border-radius: 0.08em 0.08em 0 0; background: linear-gradient(#2a4a3b, var(--pine-800)); }
+.flap__half--bottom { top: 50%; border-radius: 0 0 0.08em 0.08em; box-shadow: 0 0.06em 0.12em rgb(15 31 24 / 0.35); > span { top: -100%; } }
+.flap__leaf {
+  position: absolute;
+  inset: 0 0 50%;
+  transform-origin: 50% 100%;   // hinge on the middle line
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.flap__face { inset: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap__face--back { transform: rotateX(180deg); border-radius: 0 0 0.08em 0.08em; > span { top: -100%; } }
