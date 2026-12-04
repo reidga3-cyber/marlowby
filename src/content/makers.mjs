@@ -80,7 +80,7 @@ export function makerCards(city) {
   return MAKERS[city].map(([id, name, sign, owner, product, icon, quote, story], i) => {
     const [wall, awning, trim, sky] = LOOKS[city][i % 3];
     const shape = SHAPES[(i + Object.keys(MAKERS).indexOf(city)) % 3];
-    return `<article class="maker-card" id="${id}" data-reveal-item style="--wall: ${wall}; --awning: ${awning}; --trim: ${trim}; --maker-sky: ${sky}">
+    return `<article class="maker-card" id="${id}" data-tilt data-reveal-item style="--wall: ${wall}; --awning: ${awning}; --trim: ${trim}; --maker-sky: ${sky}">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#${shape}"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">${sign}</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">${where} · ${box}</p>

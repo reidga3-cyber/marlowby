@@ -29,7 +29,10 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Reusable storefront drawing for the maker cards (colors come from CSS variables) -->
+  <!-- Reusable storefront drawings for the maker cards. Colors come from CSS variables.
+       Two variables drive the "opening up" animation (js/fx/storefronts.js):
+       --roll: 0 = awning rolled up, 1 = rolled down;  --lit: 0 = lights off, 1 = on.
+       Both default to 1, so without animation the shop is simply open. -->
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="storefront" viewBox="0 0 320 240">
       <rect x="0" y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
@@ -37,20 +40,26 @@
       <rect x="32" y="16" width="256" height="12" style="fill: var(--trim)"/>
       <rect x="76" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
       <rect x="200" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <path d="M78 40h40v22H78ZM202 40h40v22h-40Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <rect x="72" y="64" width="52" height="4" style="fill: var(--trim)"/>
       <rect x="196" y="64" width="52" height="4" style="fill: var(--trim)"/>
       <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
       <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a; stroke-width: 1"/>
-      <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
-      <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
-      <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
+        <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      </g>
+      <rect x="52" y="106" width="216" height="5" style="fill: var(--trim)"/>
       <rect x="62" y="158" width="116" height="56" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="64" y="160" width="112" height="52" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <rect x="78" y="190" width="16" height="22" rx="3" style="fill: var(--goods, #b8975a)"/>
       <rect x="100" y="182" width="18" height="30" rx="3" style="fill: var(--trim)"/>
       <rect x="124" y="192" width="14" height="20" rx="3" style="fill: var(--goods, #b8975a)"/>
       <rect x="144" y="186" width="20" height="26" rx="3" style="fill: var(--trim); opacity: 0.7"/>
       <rect x="196" y="152" width="54" height="64" style="fill: var(--trim)"/>
       <rect x="204" y="160" width="38" height="28" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="206" y="162" width="34" height="24" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <circle cx="242" cy="194" r="2.5" style="fill: #d9bc80"/>
     </symbol>
     <!-- Workshop: a gabled barn-style studio -->
@@ -59,13 +68,22 @@
       <path d="M44 216V84L160 14 276 84V216Z" style="fill: var(--wall)"/>
       <path d="M28 92 160 10 292 92 284 102 160 26 36 102Z" style="fill: var(--trim)"/>
       <circle cx="160" cy="54" r="13" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <circle cx="160" cy="54" r="11" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
       <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
       <rect x="116" y="122" width="88" height="94" style="fill: var(--awning)"/>
       <path d="M160 122V216M116 122l44 94M204 122l-44 94" style="fill: none; stroke: var(--awning2, #f6efe1); stroke-width: 3"/>
       <path d="M60 126h40v42H60ZM220 126h40v42h-40Z" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <path d="M62 128h36v38H62ZM222 128h36v38h-36Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <path d="M80 126v42M60 147h40M240 126v42M220 147h40" style="stroke: var(--trim); stroke-width: 2"/>
       <path d="M56 178h48l-5 12H61ZM216 178h48l-5 12h-38Z" style="fill: var(--trim)"/>
+      <!-- small striped awning over the workshop door -->
+      <rect x="104" y="108" width="112" height="4" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M106 110H214L224 128H96Z" style="fill: var(--trim)"/>
+        <path d="M120 110H134L130 128H114ZM148 110H162L162 128H146ZM176 110H190L194 128H178ZM204 110H214L224 128H210Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M96 128a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0Z" style="fill: var(--trim)"/>
+      </g>
       <path d="M62 178q6-14 12 0q6-14 12 0q6-14 12 0ZM222 178q6-14 12 0q6-14 12 0q6-14 12 0Z" style="fill: #6f8a5c"/>
     </symbol>
     <!-- Market stall: a canopy, crates, and string lights -->
@@ -75,10 +93,15 @@
       <rect x="54" y="112" width="212" height="62" style="fill: var(--wall)"/>
       <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
       <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
-      <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
-      <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      <rect x="48" y="30" width="224" height="5" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 34px">
+        <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
+        <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      </g>
       <path d="M54 112q35 18 70 4t72 2 70-6" style="fill: none; stroke: var(--trim); stroke-width: 1.5"/>
-      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #d9bc80"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #8a7448"/>
+      <path d="M80 121a7 7 0 1 0 .1 0ZM120 117a7 7 0 1 0 .1 0ZM160 115a7 7 0 1 0 .1 0ZM200 118a7 7 0 1 0 .1 0ZM240 116a7 7 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: calc(var(--lit, 1) * 0.55)"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: var(--lit, 1)"/>
       <rect x="40" y="172" width="240" height="44" style="fill: var(--trim)"/>
       <path d="M52 182h64v26H52ZM128 182h64v26h-64ZM204 182h64v26h-64Z" style="fill: var(--awning)"/>
       <rect x="70" y="148" width="16" height="24" rx="3" style="fill: var(--goods, #b8975a)"/>
@@ -152,7 +175,7 @@
         <div class="maker-group" data-maker-city="savannah">
           <h3 class="maker-group__title"><span>Savannah</span><em>Box No. 01</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="whitfield-pantry" data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+          <article class="maker-card" id="whitfield-pantry" data-tilt data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">WHITFIELD PANTRY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -163,7 +186,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="16" width="20" height="24" rx="4"/><rect class="accent" x="13" y="9" width="22" height="7" rx="1"/><path d="M14 25h20M14 33h20"/></svg><span><b>Peach &amp; Vanilla Bean Preserves</b>Box No. 01</span></p>
             </div>
           </article>
-          <article class="maker-card" id="forsyth-lane-roasters" data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
+          <article class="maker-card" id="forsyth-lane-roasters" data-tilt data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">FORSYTH LANE ROASTERS</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -174,7 +197,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 13h20l3 28H11Z"/><path class="accent" d="M14 13l3-5h14l3 5"/><circle cx="24" cy="27" r="5"/></svg><span><b>Chicory Morning Blend Coffee</b>Box No. 01</span></p>
             </div>
           </article>
-          <article class="maker-card" id="lantern-and-lark" data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
+          <article class="maker-card" id="lantern-and-lark" data-tilt data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LANTERN &amp; LARK</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -185,7 +208,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="2"/><path d="M12 27h24"/><path class="accent" d="M24 21v-5M24 7c-3 3-3 6 0 8 3-2 3-5 0-8Z"/></svg><span><b>Magnolia &amp; Cedar Candle</b>Box No. 01</span></p>
             </div>
           </article>
-          <article class="maker-card" id="odalies-sweet-shop" data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+          <article class="maker-card" id="odalies-sweet-shop" data-tilt data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ODALIE’S SWEET SHOP</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -196,7 +219,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="18" rx="14" ry="5"/><path d="M10 18v12c0 3 6 5 14 5s14-2 14-5V18"/><path class="accent" d="M19 17h1M24 16h1M28 18h1"/></svg><span><b>Benne Wafer Cookies</b>Box No. 01</span></p>
             </div>
           </article>
-          <article class="maker-card" id="tidewater-paper" data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
+          <article class="maker-card" id="tidewater-paper" data-tilt data-reveal-item style="--wall: #e7cfae; --awning: #96532f; --trim: #4a3325; --maker-sky: #f5e3c3">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">TIDEWATER PAPER CO.</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -207,7 +230,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12l10-4 12 4 10-4v28l-10 4-12-4-10 4Z"/><path d="M18 8v28M30 12v28"/><path class="accent" d="M12 25c4-4 8 4 12 0s8-6 12-2"/></svg><span><b>Letterpress Squares Map</b>Box No. 01</span></p>
             </div>
           </article>
-          <article class="maker-card" id="hollis-walking-tours" data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
+          <article class="maker-card" id="hollis-walking-tours" data-tilt data-reveal-item style="--wall: #dfe0cd; --awning: #7a4b6b; --trim: #4a2f44; --maker-sky: #f2dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">HOLLIS WALKING TOURS</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -224,7 +247,7 @@
         <div class="maker-group" data-maker-city="detroit">
           <h3 class="maker-group__title"><span>Detroit</span><em>Box No. 02</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="rosalinds-kitchen" data-reveal-item style="--wall: #d9b48c; --awning: #8c9fb3; --trim: #273246; --maker-sky: #f1dcae">
+          <article class="maker-card" id="rosalinds-kitchen" data-tilt data-reveal-item style="--wall: #d9b48c; --awning: #8c9fb3; --trim: #273246; --maker-sky: #f1dcae">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ROSALIND’S KITCHEN</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
@@ -235,7 +258,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6h8v9l4 6v19a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V21l4-6Z"/><path d="M16 26h16v9H16"/><path class="accent" d="M20 11h8M24 28v5"/></svg><span><b>Smoked Chili Hot Sauce</b>Box No. 02</span></p>
             </div>
           </article>
-          <article class="maker-card" id="odell-and-daughters" data-reveal-item style="--wall: #e3cba2; --awning: #b3862f; --trim: #33291c; --maker-sky: #f1dcae">
+          <article class="maker-card" id="odell-and-daughters" data-tilt data-reveal-item style="--wall: #e3cba2; --awning: #b3862f; --trim: #33291c; --maker-sky: #f1dcae">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ODELL &amp; DAUGHTERS</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
@@ -246,7 +269,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 20h22l-3 21H16Z"/><path d="M20 20l1 21M28 20l-1 21"/><path class="accent" d="M13 20c-3-4 1-8 4-6 0-5 6-6 7-2 2-4 8-2 7 2 4-1 6 3 4 6"/></svg><span><b>Coney-Spice Kettle Corn</b>Box No. 02</span></p>
             </div>
           </article>
-          <article class="maker-card" id="assembly-line-press" data-reveal-item style="--wall: #c9ced2; --awning: #96532f; --trim: #3d4b66; --maker-sky: #ecdcb9">
+          <article class="maker-card" id="assembly-line-press" data-tilt data-reveal-item style="--wall: #c9ced2; --awning: #96532f; --trim: #3d4b66; --maker-sky: #ecdcb9">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ASSEMBLY LINE PRESS</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Detroit, Michigan · Box No. 02</p>
@@ -263,7 +286,7 @@
         <div class="maker-group" data-maker-city="asheville">
           <h3 class="maker-group__title"><span>Asheville</span><em>Pilot P1</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="foggy-hollow-honey" data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
+          <article class="maker-card" id="foggy-hollow-honey" data-tilt data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">FOGGY HOLLOW HONEY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
@@ -274,7 +297,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14h18v4l3 4v16a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V22l3-4Z"/><path class="accent" d="M24 24l6 3.5v7L24 38l-6-3.5v-7Z"/><path d="M14 9h20v5H14Z"/></svg><span><b>Sourwood Honey</b>Pilot P1</span></p>
             </div>
           </article>
-          <article class="maker-card" id="two-rivers-pottery" data-reveal-item style="--wall: #d8cfbf; --awning: #4f6d8a; --trim: #3b4a3a; --maker-sky: #e6ead9">
+          <article class="maker-card" id="two-rivers-pottery" data-tilt data-reveal-item style="--wall: #d8cfbf; --awning: #4f6d8a; --trim: #3b4a3a; --maker-sky: #e6ead9">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">TWO RIVERS POTTERY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
@@ -285,7 +308,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 14h21v22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4Z"/><path class="accent" d="M32 19h3a5 5 0 0 1 0 12h-3"/><path d="M11 22c5 3 9-3 14 0s5 1 7 0"/></svg><span><b>Hand-Thrown Mug</b>Pilot P1</span></p>
             </div>
           </article>
-          <article class="maker-card" id="ridgeline-apothecary" data-reveal-item style="--wall: #cfd9cc; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #e6ead9">
+          <article class="maker-card" id="ridgeline-apothecary" data-tilt data-reveal-item style="--wall: #cfd9cc; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #e6ead9">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">RIDGELINE APOTHECARY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
@@ -302,7 +325,7 @@
         <div class="maker-group" data-maker-city="tucson">
           <h3 class="maker-group__title"><span>Tucson</span><em>Pilot P2</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="desert-bloom-kitchen" data-reveal-item style="--wall: #efc9a2; --awning: #a8456a; --trim: #6a2f3f; --maker-sky: #f9dfbf">
+          <article class="maker-card" id="desert-bloom-kitchen" data-tilt data-reveal-item style="--wall: #efc9a2; --awning: #a8456a; --trim: #6a2f3f; --maker-sky: #f9dfbf">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">DESERT BLOOM KITCHEN</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
@@ -313,7 +336,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42c-8 0-12-6-11-13 1-8 5-14 11-14s10 6 11 14c1 7-3 13-11 13Z"/><path class="accent" d="M24 15V8M20 10l4 5 4-5M20 24h1M27 28h1M20 34h1"/></svg><span><b>Prickly Pear Syrup</b>Pilot P2</span></p>
             </div>
           </article>
-          <article class="maker-card" id="old-pueblo-mill" data-reveal-item style="--wall: #e8b98e; --awning: #b3862f; --trim: #63391f; --maker-sky: #f9dfbf">
+          <article class="maker-card" id="old-pueblo-mill" data-tilt data-reveal-item style="--wall: #e8b98e; --awning: #b3862f; --trim: #63391f; --maker-sky: #f9dfbf">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">OLD PUEBLO MILL</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
@@ -324,7 +347,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V10"/><path d="M24 18c-5 0-7-3-7-7 5 0 7 3 7 7ZM24 18c5 0 7-3 7-7-5 0-7 3-7 7ZM24 27c-5 0-8-3-8-7 5 0 8 3 8 7ZM24 27c5 0 8-3 8-7-5 0-8 3-8 7Z"/><path class="accent" d="M24 36c-5 0-8-3-8-7 5 0 8 3 8 7ZM24 36c5 0 8-3 8-7-5 0-8 3-8 7Z"/></svg><span><b>Mesquite Pancake Mix</b>Pilot P2</span></p>
             </div>
           </article>
-          <article class="maker-card" id="barrio-loom" data-reveal-item style="--wall: #f0d5ae; --awning: #2f6f78; --trim: #4f5d3a; --maker-sky: #f7d6b4">
+          <article class="maker-card" id="barrio-loom" data-tilt data-reveal-item style="--wall: #f0d5ae; --awning: #2f6f78; --trim: #4f5d3a; --maker-sky: #f7d6b4">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">BARRIO LOOM</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Tucson, Arizona · Pilot P2</p>
@@ -341,7 +364,7 @@
         <div class="maker-group" data-maker-city="duluth">
           <h3 class="maker-group__title"><span>Duluth</span><em>Pilot P3</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="lakewalk-wild-rice" data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
+          <article class="maker-card" id="lakewalk-wild-rice" data-tilt data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LAKEWALK WILD RICE</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
@@ -352,7 +375,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 27c6 8 32 8 38 0-5 3-33 3-38 0Z"/><path class="accent" d="M30 8 18 34M16 32l4 6"/><path d="M6 41c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/></svg><span><b>Hand-Harvested Wild Rice</b>Pilot P3</span></p>
             </div>
           </article>
-          <article class="maker-card" id="superior-sauna-goods" data-reveal-item style="--wall: #c9a577; --awning: #8a5a36; --trim: #4a3325; --maker-sky: #dcebea">
+          <article class="maker-card" id="superior-sauna-goods" data-tilt data-reveal-item style="--wall: #c9a577; --awning: #8a5a36; --trim: #4a3325; --maker-sky: #dcebea">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">SUPERIOR SAUNA GOODS</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
@@ -363,7 +386,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8h12v6H18ZM16 14h16v24a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3Z"/><path class="accent" d="M24 21c-4 5-4 11 0 11s4-6 0-11Z"/></svg><span><b>Cedar Sauna Oil</b>Pilot P3</span></p>
             </div>
           </article>
-          <article class="maker-card" id="lift-bridge-wool" data-reveal-item style="--wall: #d4dde0; --awning: #8e2f2a; --trim: #2f4358; --maker-sky: #dcebea">
+          <article class="maker-card" id="lift-bridge-wool" data-tilt data-reveal-item style="--wall: #d4dde0; --awning: #8e2f2a; --trim: #2f4358; --maker-sky: #dcebea">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">LIFT BRIDGE WOOL</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
@@ -380,7 +403,7 @@
         <div class="maker-group" data-maker-city="santa-fe">
           <h3 class="maker-group__title"><span>Santa Fe</span><em>Pilot P4</em></h3>
           <div class="maker-cards" data-reveal>
-          <article class="maker-card" id="placita-chile" data-reveal-item style="--wall: #dba67f; --awning: #8e2f2a; --trim: #6a2a22; --maker-sky: #f7dcc0">
+          <article class="maker-card" id="placita-chile" data-tilt data-reveal-item style="--wall: #dba67f; --awning: #8e2f2a; --trim: #6a2a22; --maker-sky: #f7dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#stall"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">PLACITA CHILE CO.</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
@@ -391,7 +414,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 14c6 8 2 22-16 27 6-6 7-12 7-20 0-6 5-9 9-7Z"/><path class="accent" d="M29 14c0-4 2-6 5-7M25 14c2-2 6-1 8 2"/></svg><span><b>Red Chile Powder</b>Pilot P4</span></p>
             </div>
           </article>
-          <article class="maker-card" id="juniper-and-sage" data-reveal-item style="--wall: #e2b694; --awning: #5e7a4f; --trim: #47593a; --maker-sky: #f7dcc0">
+          <article class="maker-card" id="juniper-and-sage" data-tilt data-reveal-item style="--wall: #e2b694; --awning: #5e7a4f; --trim: #47593a; --maker-sky: #f7dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">JUNIPER &amp; SAGE</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
@@ -402,7 +425,7 @@
               <p class="maker-card__made"><svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="18" rx="5"/><path d="M14 26h20"/><circle class="accent" cx="16" cy="12" r="3"/><circle class="accent" cx="26" cy="9" r="2"/><circle class="accent" cx="32" cy="14" r="2.5"/></svg><span><b>Juniper Sage Soap</b>Pilot P4</span></p>
             </div>
           </article>
-          <article class="maker-card" id="adobe-hearth" data-reveal-item style="--wall: #d89f78; --awning: #7a4b6b; --trim: #6a3f5d; --maker-sky: #f4d3b9">
+          <article class="maker-card" id="adobe-hearth" data-tilt data-reveal-item style="--wall: #d89f78; --awning: #7a4b6b; --trim: #6a3f5d; --maker-sky: #f4d3b9">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#workshop"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="1" textLength="172" lengthAdjust="spacingAndGlyphs">ADOBE HEARTH</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Santa Fe, New Mexico · Pilot P4</p>
@@ -504,5 +527,6 @@
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/makers.js" defer></script>
+  <script src="js/fx/storefronts.js" defer></script>
 </body>
 </html>

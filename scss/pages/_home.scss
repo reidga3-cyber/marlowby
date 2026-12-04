@@ -159,12 +159,19 @@
 }
 
 .maker-card {
+  --mx: 0;
+  --my: 0;
   display: grid;
   grid-template-rows: auto 1fr;
   background: var(--paper);
   border: 1px solid var(--line);
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
-  &:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+  // Lift, plus a gentle 3D lean toward the mouse (main.js writes --mx and --my)
+  &:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(calc(var(--my) * -4deg)) rotateY(calc(var(--mx) * 5deg));
+    box-shadow: var(--shadow-card);
+  }
+  &.is-tilting { transition-duration: 0.15s, 0.5s; }
 
   &__art {
     position: relative;
