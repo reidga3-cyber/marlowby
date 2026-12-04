@@ -2,7 +2,8 @@
 // Site header: identical on every page.
 // Sticky, dark forest band, gold hairline along the bottom.
 // Without JavaScript the nav simply wraps onto a second row;
-// with JavaScript, small screens get a menu button instead.
+// with JavaScript, anything narrower than 1200px gets a menu button,
+// so the header always stays on one line.
 // =============================================================
 @use '../abstracts/mixins' as *;
 
@@ -57,7 +58,7 @@
   &__list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.6rem;
+    gap: 0.25rem 1.35rem;
     list-style: none;
   }
 
@@ -89,7 +90,7 @@
 
 // No JavaScript: nav sits on its own full-width row on small screens
 .no-js .site-nav { order: 3; width: 100%; padding-bottom: var(--space-xs); }
-@include up(lg) {
+@include up(nav) {
   .no-js .site-nav { order: 0; width: auto; padding: 0; }
 }
 
@@ -119,7 +120,7 @@
   &[aria-expanded='true'] &__bars::after { transform: translateY(-6px) rotate(-45deg); }
 }
 
-@include down(lg) {
+@include down(nav) {
   .js .nav-toggle { display: block; order: 2; }
   .js .site-header__actions { order: 1; }
 
@@ -158,14 +159,17 @@
   .js .site-header .btn--small { display: none; } // Subscribe moves into the menu
 }
 
-@include up(lg) {
+@include up(nav) {
   .site-nav { margin-left: auto; }
   .site-header__actions { margin-left: var(--space-s); }
+  // With JavaScript the desktop header is a single row that never wraps
+  .js .site-header__inner, .js .site-nav__list { flex-wrap: nowrap; }
+  .site-nav a { white-space: nowrap; }
 }
 
 // Subscribe link inside the mobile menu
 .site-nav__cta { display: none; }
-@include down(lg) {
+@include down(nav) {
   .js .site-nav__cta { display: block; margin-top: var(--space-l); }
   .js .site-nav__cta .btn { display: flex; width: 100%; color: var(--btn-fg); font-family: var(--font-body); font-size: var(--step--1); font-variation-settings: normal; letter-spacing: 0.16em; } // undo the menu-link look
 }

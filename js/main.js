@@ -42,7 +42,7 @@
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
     // Close the menu if the screen grows to desktop width
-    window.matchMedia('(min-width: 64em)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
+    window.matchMedia('(min-width: 75em)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
   }
 
   /* -----------------------------------------------------------
