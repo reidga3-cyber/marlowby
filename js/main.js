@@ -178,6 +178,7 @@
       var items = el.querySelectorAll('[data-reveal-item]');
       gsap.from(items.length ? items : el, {
         y: 48, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12,
+        clearProps: 'transform,opacity', // hand control back to the CSS (hover lifts and tilts)
         scrollTrigger: { trigger: el, start: 'top 85%', once: true }
       });
     });
