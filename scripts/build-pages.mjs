@@ -41,7 +41,8 @@ for (const file of readdirSync('src/pages')) {
 
   // Mark the current page in the main menu so screen readers and CSS know where we are
   const nav = partial('header').replace(`<li><a href="${file}"`, `<li><a href="${file}" aria-current="page"`);
-  const extra = meta.script ? `\n  <script src="js/${meta.script}.js" defer></script>` : '';
+  // "script: cities fx/route-map" loads js/cities.js and js/fx/route-map.js
+  const extra = (meta.script || '').split(/\s+/).filter(Boolean).map((s) => `\n  <script src="js/${s}.js" defer></script>`).join('');
   const isHome = file === 'index.html';
 
   const html = `<!DOCTYPE html>

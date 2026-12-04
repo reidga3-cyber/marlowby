@@ -165,13 +165,25 @@
   a.map__stop:focus-visible { outline: none; }
   a.map__stop:focus-visible &__ring { stroke-width: 6; }
   &__stop.is-dim { opacity: 0.25; }
+  // Route animation parts (see js/fx/route-map.js)
+  &__leg { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
+  &__shadow { fill: rgb(15 31 24 / 0.22); }
+  &__pulse { fill: none; stroke: inherit; stroke-width: 2; opacity: 0; }
+  &__stop--pilot &__pulse { stroke: var(--pine-800); }
+  &__stop--season &__pulse { stroke: #8e2f2a; }
+  &__courier { visibility: hidden; } // only appears while the route is animating
+  &__courier-shadow { fill: rgb(15 31 24 / 0.3); }
 }
+// The map sits on a "table": route-map.js tilts it back, then stands it up
+.map-stage { perspective: 1400px; }
 .band-dark .map {
   .map__land { fill: #2c5240; }
   .map__route { stroke: var(--gold-light); }
   .map__label { fill: var(--linen); stroke: #2c5240; }
   .map__dot { fill: var(--pine-950); }
   .map__ring { stroke: var(--gold-light); }
+  .map__pulse { stroke: var(--gold-light); }
+  .map__shadow { fill: rgb(0 0 0 / 0.35); }
 }
 .map-layout { display: grid; gap: var(--space-l); align-items: center; @include up(lg) { grid-template-columns: 2.4fr 1fr; } }
 .map-panel {

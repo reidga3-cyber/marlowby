@@ -11,6 +11,8 @@
      3. Smooth scrolling (Lenis) + GSAP scroll animations
      4. Magnetic buttons
      5. 3D tilt cards
+     6. Lazy-load the 3D hero
+     7. Shared helpers for the effects in js/fx/
    ============================================================= */
 (function () {
   'use strict';
@@ -133,6 +135,26 @@
      ----------------------------------------------------------- */
   var hasGsap = window.gsap && window.ScrollTrigger;
   if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
+
+  /* -----------------------------------------------------------
+     7. Shared helpers for the effects in js/fx/ (set up early so
+     those files can use them). Every effect follows two rules:
+       - motionOK is false with reduced motion or if GSAP failed
+         to load; effects then leave the finished picture alone.
+       - playOnce() runs an animation the first time its section
+         scrolls into view, and never again on this page view.
+     ----------------------------------------------------------- */
+  window.Marlowby = {
+    motionOK: !!hasGsap && !reduceMotion,
+    finePointer: finePointer,
+    playOnce: function (el, play, start) {
+      var done = false;
+      var go = function () { if (!done) { done = true; play(); } };
+      // Fires on the way down, or on the way back up if the page
+      // was opened further down (for example from a #link).
+      window.ScrollTrigger.create({ trigger: el, start: start || 'top 80%', end: 'bottom top', once: true, onEnter: go, onEnterBack: go });
+    }
+  };
 
   if (!reduceMotion && window.Lenis) {
     var lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -80 } });
