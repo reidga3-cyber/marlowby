@@ -48,3 +48,57 @@
 }
 .flap__face { inset: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flap__face--back { transform: rotateX(180deg); border-radius: 0 0 0.08em 0.08em; > span { top: -100%; } }
+
+// ---------- 2. The hopping box on "three steps" (js/fx/step-box.js) ----------
+// A cube built from six squares. Each face is turned to point one
+// way, then pushed out by half the cube's size (translateZ), which
+// folds the squares into a solid box.
+.step-box {
+  --s: 2.4rem;                     // cube size
+  @include down(md) { --s: 2rem; }
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 2;
+  width: var(--s);
+  height: var(--s);
+  pointer-events: none;
+  &__shadow {
+    position: absolute;
+    left: -15%; width: 130%;
+    top: calc(var(--s) * 0.92);
+    height: calc(var(--s) * 0.28);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(15 31 24 / 0.35), transparent);
+  }
+  &__cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(var(--turn, 35deg));
+  }
+  &__face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(184 151 90 / 0.8);
+    background: var(--pine-800);
+  }
+  &__face--front  { transform: translateZ(calc(var(--s) / 2)); background: #244536; }
+  &__face--back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  &__face--right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: #1a3328; }
+  &__face--left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: #1a3328; }
+  &__face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); background: #11241b; }
+  // Top face: lighter green with a gold ribbon cross
+  &__face--top {
+    transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+    background:
+      linear-gradient(90deg, transparent 42%, #d9bc80 42% 58%, transparent 58%),
+      linear-gradient(transparent 42%, #d9bc80 42% 58%, transparent 58%),
+      #36614c;
+  }
+  // Front and back faces: the ribbon runs down, plus a kraft label
+  &__face--front, &__face--back {
+    background-image: linear-gradient(90deg, transparent 42%, #c9a462 42% 58%, transparent 58%);
+    &::after { content: ''; position: absolute; right: 10%; bottom: 14%; width: 26%; height: 22%; background: #e6d3ad; }
+  }
+}

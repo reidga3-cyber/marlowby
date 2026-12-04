@@ -2,7 +2,7 @@
 title: Marlowby | Explore Your City, One Box at a Time
 description: Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.
 storefronts: yes
-script: fx/route-map fx/flipboard fx/postcards
+script: fx/route-map fx/flipboard fx/postcards fx/step-box
 ---
 
     <!-- ============ 1. HERO: the 3D Marlowby box ============ -->
@@ -105,7 +105,7 @@ script: fx/route-map fx/flipboard fx/postcards
           <p class="eyebrow" data-reveal-item>How it works</p>
           <h2 class="title-m" id="steps-title" data-reveal-item>Three steps from your mailbox to Main Street</h2>
         </div>
-        <div class="steps-wrap">
+        <div class="steps-wrap" data-step-box>
         <!-- Dotted route that draws itself between the steps -->
         <svg class="steps__route" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M40 30 C 200 -10, 330 70, 500 30 S 800 -10, 960 30"/></svg>
         <ol class="steps" data-reveal>
