@@ -114,7 +114,7 @@ The shared helpers are `Marlowby.motionOK` and `Marlowby.playOnce()` in `main.js
 - **The sequence:**
   1. The postcard tips back to lie on a "table".
   2. The stamp drops onto it (`translateZ` down to zero) and the card thumps.
-  3. The rough red ink appears. It's an SVG roughened with a noise filter.
+  3. The rough red ink appears. It's an SVG roughened with a noise filter, printed on a small cream label and lifted 2px toward the viewer, so it always sits on top of the trees and sun and stays readable.
   4. The stamp lifts away, and the card stands up so "WELCOME ABOARD" is easy to read.
 - **What we learned:** blend modes and see-through elements flatten CSS 3D in Chrome, so the stamp never fades. It just lifts out of view.
 

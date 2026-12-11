@@ -43,7 +43,7 @@
       .to(stamp, { z: 0, rotation: -9, x: 0, duration: 0.55, ease: 'power3.in' }, 0.3)
       // thump: the card dips and the ink appears
       .to(scene, { y: 6, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.out' }, '>')
-      .fromTo(ink, { opacity: 0, scale: 1.06 }, { opacity: 0.88, scale: 1, duration: 0.18, transformOrigin: '50% 50%' }, '<')
+      .to(ink, { opacity: 1, duration: 0.12 }, '<')
       // hold for a beat, then lift the stamp away
       .to(stamp, { z: 700, rotation: 4, x: -60, duration: 0.6, ease: 'power2.in' }, '>+0.3')
       .set(stamp, { autoAlpha: 0 })

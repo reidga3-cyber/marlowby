@@ -75,7 +75,7 @@
 
     <section class="section band-paper" aria-label="Log entries">
       <div class="container container--narrow ai-log">
-        <p class="ai-log__summary"><b>26</b> entries over <b>3</b> working days. Tool used: Claude Code (Anthropic, Claude Opus 5.5).</p>
+        <p class="ai-log__summary"><b>27</b> entries over <b>4</b> working days. Tool used: Claude Code (Anthropic, Claude Opus 5.5).</p>
         <section class="ai-log__day" aria-labelledby="day-2026-11-25">
           <h2 class="ai-log__date" id="day-2026-11-25"><time datetime="2026-11-25">November 25, 2026</time></h2>
           <ol class="ai-log__entries">
@@ -269,6 +269,18 @@
               <dl class="ai-entry__split">
                 <div><dt>What AI did</dt><dd>Ran the W3C HTML validator (11 pages, 0 errors, 0 warnings), the W3C CSS validator (0 errors), Lighthouse on every page for mobile and desktop, and a check of all 512 internal links. Fixed a layout shift on the phone 404 page (performance 95 to 99) and reworded a comment the validator flagged</dd></div>
                 <div><dt>What our team did</dt><dd>Team reviews the results</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </section>
+        <section class="ai-log__day" aria-labelledby="day-2026-12-11">
+          <h2 class="ai-log__date" id="day-2026-12-11"><time datetime="2026-12-11">December 11, 2026</time></h2>
+          <ol class="ai-log__entries">
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Stamp and hero fixes</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Welcome stamp: lifted the ink 2px in 3D so it draws above the tree and sun (inside a 3D scene the browser layers by depth, not z-index), gave it a cream label and solid ink so it reads clearly, moved it clear of the postage stamp, and flattened a nested 3D view that drew the "01" mirrored mid-drop. Hero: moved the coordinates line to the empty top-right corner and let the headline shrink on short laptop screens, so nothing overlaps or clips at 900, 1024, 1180 and 1440 px wide</dd></div>
+                <div><dt>What our team did</dt><dd>Team reported both issues and reviews the fixes in the browser</dd></div>
               </dl>
             </li>
           </ol>

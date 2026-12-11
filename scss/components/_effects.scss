@@ -107,12 +107,16 @@
 .stamp-scene {
   // Where the ink lands on the card (the stamp lines up with it)
   --ink-top: 9%;
-  --ink-right: 19%;
+  --ink-right: 25%;
   --ink-w: 44%;
   position: relative;
   perspective: 1400px;
   transform-style: preserve-3d;
-  .postcard { position: relative; }
+  // The card inside is drawn flat: a second, nested 3D view would make the
+  // browser draw parts of it upside down while the scene is tilted
+  .postcard { position: relative; perspective: none; }
+  .postcard__link, .postcard__layer, .postcard__text { transform: none; transform-style: flat; }
+  .postcard__stamp { transform: rotate(4deg); }
 }
 // The ink mark: always printed on the card (the finished state)
 .ink {
@@ -121,9 +125,12 @@
   right: var(--ink-right);
   top: var(--ink-top);
   width: var(--ink-w);
-  transform: rotate(-9deg);
-  opacity: 0.88;        // (no blend modes here: they would flatten the 3D scene)
-  pointer-events: none;
+  // translateZ lifts the ink 2px toward the viewer. Inside a 3D scene the
+  // browser layers things by depth, not z-index, so this keeps it on top.
+  transform: translateZ(2px) rotate(-9deg);
+  pointer-events: none;   // (no blend modes or fading here: they would flatten the 3D scene)
+  filter: drop-shadow(0 2px 4px rgb(15 31 24 / 0.25));
+  &__label { fill: #fbf7ee; }
   &__line { fill: none; stroke: #8e2f2a; }
   &__big { fill: #8e2f2a; font: 600 30px var(--font-display); letter-spacing: 0.08em; text-anchor: middle; }
   &__small { fill: #8e2f2a; font: 500 9px var(--font-mono); letter-spacing: 0.14em; text-anchor: middle; }

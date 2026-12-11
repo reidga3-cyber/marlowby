@@ -51,6 +51,9 @@
 
   &__title {
     font-size: var(--step-5);
+    // Side-by-side layout on short laptop screens: shrink the headline with the
+    // screen height too, so the whole block fits in the hero without clipping
+    @include up(lg) { font-size: min(var(--step-5), 10.5svh, 6.4vw); }
     font-weight: 600;
     line-height: 0.98;
     letter-spacing: -0.02em;
@@ -109,9 +112,11 @@
     clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
     filter: blur(14px);
   }
+  // Sits in the empty top-right corner, inside the gold frame and above the
+  // box, so it can never run into the headline or buttons on the left
   &__coords {
-    left: clamp(1.4rem, 3vw, 2.6rem);
-    bottom: clamp(1.4rem, 3vw, 2.4rem);
+    right: clamp(1.4rem, 3vw, 2.6rem);
+    top: clamp(1.4rem, 3vw, 2.4rem);
     @include label;
     font-size: 0.68rem;
     color: rgb(217 188 128 / 0.7);
