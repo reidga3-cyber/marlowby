@@ -29,7 +29,9 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
 
-  function setMenu(open) {
+  // animate is true only when the visitor opens or closes the menu themselves
+  function setMenu(open, animate) {
+    nav.classList.toggle('is-animated', !!animate);
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
@@ -39,7 +41,7 @@
     var firstLink = nav.querySelector('a');
     toggle.addEventListener('click', function (e) {
       var open = toggle.getAttribute('aria-expanded') !== 'true';
-      setMenu(open);
+      setMenu(open, true);
       // Opened with Enter or Space (detail is 0): step straight into the menu
       if (open && e.detail === 0) firstLink.focus();
     });
@@ -53,9 +55,9 @@
     });
     // Escape closes the menu and returns focus to the button
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false, true); toggle.focus(); }
     });
-    // Close the menu if the screen grows to desktop width
+    // Close the menu (with no fade) if the screen grows to desktop width
     window.matchMedia('(min-width: 75em)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
   }
 

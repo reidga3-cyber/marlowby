@@ -136,7 +136,10 @@
     visibility: hidden;
     opacity: 0;
     transform: translateY(-12px);
-    transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out), visibility 0s linear 0.35s;
+
+    // Fades only when the visitor opens or closes the menu (main.js adds this
+    // class). Resizing the window never fades it, so it can't flash over the page.
+    &.is-animated { transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out), visibility 0s linear 0.35s; }
 
     &.is-open {
       visibility: visible;
