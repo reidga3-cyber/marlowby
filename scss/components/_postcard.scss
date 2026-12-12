@@ -143,14 +143,14 @@ $city-scenes: (
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(circle at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%), rgb(255 255 255 / 0.4), transparent 55%);
-    mix-blend-mode: soft-light;
+    background: radial-gradient(circle at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%), rgb(255 255 255 / 0.2), transparent 55%);
+    // (a plain see-through highlight: blend modes break the 3D flip in Firefox)
     opacity: 0;
     transition: opacity 0.4s;
   }
   &:hover &__glare { opacity: 1; }
 
-  &__link:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  &__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
 
   // ---------- Two-sided postcards (homepage) ----------
   &--flip &__link { background: none; padding: 0; }
@@ -225,4 +225,6 @@ $city-scenes: (
   &.is-flipped &__inner,
   &__link:focus-visible &__inner { transform: rotateY(180deg); }
   @media (hover: hover) { &:hover &__inner { transform: rotateY(180deg); } }
+  // Space or Escape turns a focused card face up again (postcards.js)
+  &.is-face-up &__inner { transform: none !important; }
 }

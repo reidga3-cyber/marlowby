@@ -115,7 +115,8 @@
   // The card inside is drawn flat: a second, nested 3D view would make the
   // browser draw parts of it upside down while the scene is tilted
   .postcard { position: relative; perspective: none; }
-  .postcard__link, .postcard__layer, .postcard__text { transform: none; transform-style: flat; }
+  // (will-change must be off here too, or Safari hides the tilted card)
+  .postcard__link, .postcard__layer, .postcard__text { transform: none; transform-style: flat; will-change: auto; }
   .postcard__stamp { transform: rotate(4deg); }
 }
 // The ink mark: always printed on the card (the finished state)

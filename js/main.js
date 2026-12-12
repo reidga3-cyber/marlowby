@@ -36,8 +36,20 @@
   }
 
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    var firstLink = nav.querySelector('a');
+    toggle.addEventListener('click', function (e) {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      setMenu(open);
+      // Opened with Enter or Space (detail is 0): step straight into the menu
+      if (open && e.detail === 0) firstLink.focus();
+    });
+    // While the menu is open, Tab loops through the header instead of
+    // wandering into the page hidden behind the menu
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey && nav.classList.contains('is-open')) { e.preventDefault(); firstLink.focus(); }
+    });
+    firstLink.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && e.shiftKey && nav.classList.contains('is-open')) { e.preventDefault(); toggle.focus(); }
     });
     // Escape closes the menu and returns focus to the button
     document.addEventListener('keydown', function (e) {
@@ -112,6 +124,10 @@
 
     openBtn.addEventListener('click', openSearch);
     input.addEventListener('input', render);
+    // Some browsers use Escape to clear a search box first. Ours always closes.
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSearch(); }
+    });
     dialog.querySelector('.search__close').addEventListener('click', closeSearch);
     // Clicking the dark backdrop (outside the box) closes search
     dialog.addEventListener('click', function (e) { if (e.target === dialog) closeSearch(); });

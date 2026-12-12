@@ -96,6 +96,7 @@ The shared helpers are `Marlowby.motionOK` and `Marlowby.playOnce()` in `main.js
 ### Dealt and flipping postcards (homepage), `js/fx/postcards.js`
 - **Deal:** every card starts in one "deck" above the grid, tipped back in 3D. GSAP sends them out one by one to land flat in their own spots. We measure each card's distance from the deck, so it works at any screen size.
 - **Flip:** each card has two faces. The back is turned 180° and hidden until it faces you. Hovering, or focusing with the keyboard, turns the card over to its postmarked back, which has a fun fact and "Visit".
+- **By keyboard:** Tab to a card and it flips over. Space turns it back and forth, Escape turns it face up, and Enter opens the city.
 - **On phones:** the first tap flips the card and the second tap opens the city. Without JavaScript, a tap opens the city right away.
 
 ### Hopping box (three steps on Home and How It Works), `js/fx/step-box.js`
@@ -113,20 +114,34 @@ The shared helpers are `Marlowby.motionOK` and `Marlowby.playOnce()` in `main.js
 - **The stamp:** it's built from CSS 3D blocks: a wooden block with a red rubber pad, a neck, and a round knob that turns to face you.
 - **The sequence:**
   1. The postcard tips back to lie on a "table".
-  2. The stamp drops onto it (`translateZ` down to zero) and the card thumps.
+  2. The stamp drops onto it (`translateZ` down to just above the ink) and the card thumps.
   3. The rough red ink appears. It's an SVG roughened with a noise filter, printed on a small cream label and lifted 2px toward the viewer, so it always sits on top of the trees and sun and stays readable.
   4. The stamp lifts away, and the card stands up so "WELCOME ABOARD" is easy to read.
-- **What we learned:** blend modes and see-through elements flatten CSS 3D in Chrome, so the stamp never fades. It just lifts out of view.
+- **What we learned:** blend modes and see-through elements flatten CSS 3D in Chrome, so the stamp never fades. It just lifts out of view. In Firefox, a blend mode on the postcards' highlight broke the flip, and in Safari a `will-change` hint made the tilted postcard vanish, so neither is used there.
 
 ## 5. Accessibility
 
 - **Contrast:** all text meets WCAG AA. We measured it from real screen pixels, including text on dark green.
 - **Keyboard and screen readers:**
-  - A skip link and visible focus outlines.
+  - A skip link, and a thick focus outline on everything you can Tab to: dark green on light sections, light gold on dark ones. Map pins draw their own ring.
+  - Everything works without a mouse (see the table below).
   - `aria-current` on the current page in the menu.
   - `aria-expanded` on the menu button.
   - A real `<dialog>` for search.
   - Live regions for form errors and the map panel.
+
+| Feature | Keys |
+|---|---|
+| Postcards | Tab flips, Space turns, Escape turns face up, Enter visits |
+| Map pins | Tab previews the city, Enter jumps to it |
+| Filters, price toggle, FAQ | Enter or Space |
+| Search | `/` or Enter opens, type to search, Tab to a result, Escape closes |
+| Phone menu | Enter or Space opens and moves into the menu, Tab loops inside the header, Escape closes |
+| Plan picker | Arrow keys |
+| Form | Tab between fields, Space for checkboxes, Enter to submit |
+
+In Safari on a Mac, Tab skips links unless you hold Option (Option + Tab) or turn on "Press Tab to highlight each item on a webpage" in Safari's Advanced settings. That's Safari's own rule for every website.
+
 - **Form:** friendly error messages that are tied to their fields. The first problem field gets focus.
 - **Motion:** `prefers-reduced-motion` turns off smooth scrolling, the 3D hero, and every effect, and shows the finished state instead.
 - **Without JavaScript:**
@@ -148,6 +163,8 @@ The shared helpers are `Marlowby.motionOK` and `Marlowby.playOnce()` in `main.js
 - **Lighthouse:** run on every page, mobile and desktop.
 - **Links:** an automated check of every internal link on every page.
 - **Browser tests:** we tested in headless Chrome at 320, 390, 600, 900, 1024, 1180, 1200, 1280, and 1440px wide. We also tested the form, filters, toggles, and each effect with motion on and off.
+- **Three browser engines:** Chrome, Firefox, and WebKit (the engine inside Safari), on every page at 7 screen sizes from 320 to 1440px, plus 41 keyboard-only checks in each.
+- **Slow computers:** in Chrome with the CPU slowed down 4 times, every animation stayed at 115 frames per second or more on our test Mac.
 - **Offline:** `npm run serve` with no internet connection.
 
 ## 8. Using AI

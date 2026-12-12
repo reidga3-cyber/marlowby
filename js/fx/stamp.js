@@ -39,8 +39,8 @@
       .set(ink, { opacity: 0 })
       // (the stamp never fades: see-through elements lose their 3D depth)
       .set(stamp, { autoAlpha: 1, z: 230, rotation: -16, x: 30 })
-      // drop
-      .to(stamp, { z: 0, rotation: -9, x: 0, duration: 0.55, ease: 'power3.in' }, 0.3)
+      // drop (stopping a hair above the ink: Safari slices layers that touch)
+      .to(stamp, { z: 6, rotation: -9, x: 0, duration: 0.55, ease: 'power3.in' }, 0.3)
       // thump: the card dips and the ink appears
       .to(scene, { y: 6, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.out' }, '>')
       .to(ink, { opacity: 1, duration: 0.12 }, '<')

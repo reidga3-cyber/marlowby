@@ -11,6 +11,9 @@
    Phones have no hover, so here the first tap flips the card and
    shows its back (a fun fact and "Visit"); a second tap follows the
    link. Without JavaScript, a tap simply opens the city page.
+
+   Keyboard: Tab to a card and it flips over. Space turns it back and
+   forth, Escape turns it face up, and Enter opens the city page.
    ============================================================= */
 (function () {
   'use strict';
@@ -22,12 +25,27 @@
   if (!window.matchMedia('(hover: hover)').matches) {
     cards.forEach(function (card) {
       card.querySelector('.postcard__link').addEventListener('click', function (e) {
+        if (e.detail === 0) return;                             // Enter key or screen reader: go
         if (card.classList.contains('is-flipped')) return;   // second tap: go
         e.preventDefault();                                     // first tap: flip
         cards.forEach(function (c) { c.classList.toggle('is-flipped', c === card); });
       });
     });
   }
+
+  // ---- Keyboard: Space flips, Escape turns the card face up ----
+  cards.forEach(function (card) {
+    var link = card.querySelector('.postcard__link');
+    link.addEventListener('keydown', function (e) {
+      if (e.key === ' ') {
+        e.preventDefault();                                     // don't scroll the page
+        card.classList.toggle('is-face-up');
+      } else if (e.key === 'Escape') {
+        card.classList.add('is-face-up');
+      }
+    });
+    link.addEventListener('blur', function () { card.classList.remove('is-face-up'); });
+  });
 
   // ---- Deal the cards ----
   if (!M.motionOK) return;

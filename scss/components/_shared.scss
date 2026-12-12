@@ -162,9 +162,12 @@
   &__label { fill: var(--ink); stroke: #e4dabf; stroke-width: 5px; stroke-linejoin: round; font: 600 24px var(--font-display); @include sturdy-hairlines; @include down(md) { font-size: 34px; } }
   &__stop { transition: opacity 0.3s; }
   a.map__stop:hover &__ring, a.map__stop:focus-visible &__ring, &__stop.is-active &__ring { transform: scale(1.35); }
+  // Browsers disagree on outlines around SVG links, so a focused pin
+  // gets its own ring: the pin's round tap area, drawn in solid ink
   a.map__stop:focus-visible { outline: none; }
-  a.map__stop:focus-visible &__ring { stroke-width: 6; }
+  a.map__stop:focus-visible &__hit { stroke: var(--focus); stroke-width: 5; }
   &__stop.is-dim { opacity: 0.25; }
+  &__stop.is-dim:focus-visible { opacity: 1; }
   // Route animation parts (see js/fx/route-map.js)
   &__leg { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
   &__shadow { fill: rgb(15 31 24 / 0.22); }
