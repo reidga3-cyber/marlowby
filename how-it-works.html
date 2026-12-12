@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How It Works | Marlowby</title>
+  <meta name="description" content="How Marlowby works: pick a plan, get a box from a new U.S. city each month, and discover the makers behind it.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="How It Works | Marlowby">
+  <meta property="og:description" content="How Marlowby works: pick a plan, get a box from a new U.S. city each month, and discover the makers behind it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html" aria-current="page">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="makers.html">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">How it works</p>
+          <h1 class="title-xl" id="page-title">From Main Street to <em>your street</em>.</h1>
+          <p class="lead">Pick a plan, open a city, and meet the people who make it special. Here is everything that happens along the way.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><path d="M0 236H360" stroke="#b8975a" stroke-width="2" stroke-dasharray="3 9"/><rect x="50" y="92" width="170" height="118" fill="#264a3a" stroke="#b8975a"/><path d="M220 130h52l34 42v38h-86Z" fill="#d9bc80"/><path d="M234 142h32l22 28h-54Z" fill="#c7d6d2"/><circle cx="135" cy="148" r="30" fill="none" stroke="#d9bc80" stroke-width="2"/><path d="M122 162v-28l13 16 13-16v28" fill="none" stroke="#d9bc80" stroke-width="4" stroke-linejoin="round"/><g fill="#0f1f18" stroke="#d9bc80" stroke-width="4"><circle cx="100" cy="214" r="21"/><circle cx="256" cy="214" r="21"/></g><path d="M10 130h30M0 156h40M18 182h22" stroke="#d9bc80" stroke-width="3" stroke-linecap="round"/><g transform="translate(250 56) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">EVERY</text><text y="14" text-anchor="middle" class="art-mono">MONTH</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="steps-title">
+      <div class="container" data-step-box style="position: relative">
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>Three steps</p><h2 class="title-m" id="steps-title" data-reveal-item>A new city in three easy steps</h2></div>
+        <article class="big-step" data-reveal>
+          <div class="steps__icon" data-reveal-item data-no="01"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="2"/><path d="M10 24h44"/><path class="accent" d="M22 38l6 6 12-14"/><circle class="fill-gold" cx="46" cy="19" r="2"/></svg></div>
+          <div class="big-step__body" data-reveal-item><h3 class="title-m">Pick a plan</h3><p class="lead">Go month to month, or prepay for three or twelve months and save.</p><ul class="facts"><li>From $34 to $39 a box, with free shipping</li><li>Skip, pause, or switch whenever you need to</li><li>Send it to yourself or to someone you love</li></ul><a class="link-arrow" href="plans.html">Compare plans</a></div>
+        </article>
+        <article class="big-step" data-reveal>
+          <div class="steps__icon" data-reveal-item data-no="02"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 54 20 32 30 10 20Z"/><path d="M10 20v24l22 10 22-10V20"/><path d="M32 30v24"/><path class="accent" d="M21 15l22 10v9"/></svg></div>
+          <div class="big-step__body" data-reveal-item><h3 class="title-m">Get your city box</h3><p class="lead">Your box ships in the first week of each month, packed with goods from one featured city.</p><ul class="facts"><li>Five to seven local goods, full of character</li><li>One cultural experience to enjoy from home</li><li>A collectible postcard illustrated for that city</li></ul><a class="link-arrow" href="box.html">See what’s in Box No. 01</a></div>
+        </article>
+        <article class="big-step" data-reveal>
+          <div class="steps__icon" data-reveal-item data-no="03"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30v24h40V30"/><path class="accent" d="M8 30l6-12h36l6 12Z"/><path d="M8 30c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6"/><rect x="18" y="40" width="10" height="14"/><rect x="34" y="40" width="12" height="8"/></svg></div>
+          <div class="big-step__body" data-reveal-item><h3 class="title-m">Discover the makers</h3><p class="lead">Read their stories, try their work, and reorder favorites straight from the small businesses that made them.</p><ul class="facts"><li>Every item names the person who made it</li><li>Each maker’s story is printed on the postcard</li><li>Reorders go directly to the maker</li></ul><a class="link-arrow" href="makers.html">Meet the makers</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band-dark" aria-labelledby="month-title">
+      <div class="container">
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>A month at Marlowby</p><h2 class="title-l" id="month-title" data-reveal-item>What happens <em>between</em> boxes</h2></div>
+        <ol class="timeline" data-reveal>
+          <li data-reveal-item><b>Week 1</b><h3>Boxes ship</h3><p>We pack by hand and send every box free of charge. You get a tracking note the same day.</p></li>
+          <li data-reveal-item><b>Week 2</b><h3>You open a city</h3><p>Make the coffee, light the candle, and press play on the experience.</p></li>
+          <li data-reveal-item><b>Week 3</b><h3>The next stop is revealed</h3><p>We announce the next city. Skip or pause by the 20th if it isn’t for you.</p></li>
+          <li data-reveal-item><b>Week 4</b><h3>Makers get to work</h3><p>Orders go to the next group of makers early, so nobody has to rush good work.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band-linen" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>FAQ</p><h2 class="title-m" id="faq-title" data-reveal-item>Questions, answered</h2></div>
+        <div class="faq" data-reveal>
+          <details class="faq__item" data-reveal-item><summary><h3>When will my first box arrive?</h3></summary><p>Box No. 01 ships in the first week of March 2027 to everyone who subscribes by February 15, 2027. Most boxes arrive within three to five business days.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>What is in a typical box?</h3></summary><p>Five to seven local goods such as food, home items, or paper goods, plus one cultural experience and a collectible postcard. Savannah’s box has six finds in all.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>Can I skip a month or cancel?</h3></summary><p>Yes. Skip or pause by the 20th of the month before. Monthly plans can be canceled anytime, and prepaid boxes that you skip move to the end of your plan.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>Where do you ship?</h3></summary><p>To all 50 states, always free. We do not ship outside the United States yet.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>I have a food allergy. Can I still subscribe?</h3></summary><p>Every food item lists its ingredients on the label. We can’t swap single items yet, so please check the city reveal in week 3 and skip any box that isn’t safe for you.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>Can I give Marlowby as a gift?</h3></summary><p>Of course. Choose one, three, or twelve boxes on the <a href="plans.html#gift">gift section</a> of our plans page, and we will handwrite your note.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>What if something arrives broken?</h3></summary><p>Tell us within 14 days and we will replace it or refund that item. The maker is always paid either way.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>How do you choose the makers?</h3></summary><p>They must be independent, locally owned, and making something that belongs to their city. Read <a href="about.html#makers-promise">our maker promise</a>.</p></details>
+        </div>
+        <p class="next-step"><span>Ready to see what it costs?</span><a class="link-arrow" href="plans.html">See plans and pricing</a></p>
+      </div>
+    </section>
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
+    <section class="section band-dark final-cta" aria-labelledby="cta-title">
+      <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
+      <div class="container final-cta__inner" data-reveal>
+        <p class="eyebrow" data-reveal-item>Your first stop</p>
+        <h2 class="title-l" id="cta-title" data-reveal-item>Savannah is <em>waiting</em>.</h2>
+        <p class="lead" data-reveal-item>Subscribe by February 15, 2027 to get Box No. 01 in the first shipment.</p>
+        <div class="final-cta__actions" data-reveal-item>
+          <a class="btn" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe now</span></a>
+          <a class="btn btn--ghost" href="plans.html" data-magnetic><span class="btn__label">See the plans</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+            <li><a href="ai-usage.html">AI Usage Log</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/fx/step-box.js" defer></script>
+</body>
+</html>

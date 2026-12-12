@@ -26,6 +26,7 @@
   --ink: #1d2621;        // main text on paper (14:1)
   --ink-soft: #4a564f;   // secondary text on paper (6.6:1)
   --cream-soft: #cfc6b2; // secondary text on dark green (8:1)
+  --focus: var(--pine-800); // keyboard focus ring on light sections (10:1); dark sections switch it to light gold
   --line: rgb(29 38 33 / 0.14);
   --line-dark: rgb(217 188 128 / 0.28);
 

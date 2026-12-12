@@ -51,7 +51,10 @@
 
   &__title {
     font-size: var(--step-5);
-    font-weight: 400;
+    // Side-by-side layout on short laptop screens: shrink the headline with the
+    // screen height too, so the whole block fits in the hero without clipping
+    @include up(lg) { font-size: min(var(--step-5), 10.5svh, 6.4vw); }
+    font-weight: 600;
     line-height: 0.98;
     letter-spacing: -0.02em;
     em { font-style: italic; color: var(--gold-light); }
@@ -109,9 +112,11 @@
     clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
     filter: blur(14px);
   }
+  // Sits in the empty top-right corner, inside the gold frame and above the
+  // box, so it can never run into the headline or buttons on the left
   &__coords {
-    left: clamp(1.4rem, 3vw, 2.6rem);
-    bottom: clamp(1.4rem, 3vw, 2.4rem);
+    right: clamp(1.4rem, 3vw, 2.6rem);
+    top: clamp(1.4rem, 3vw, 2.4rem);
     @include label;
     font-size: 0.68rem;
     color: rgb(217 188 128 / 0.7);
@@ -122,7 +127,7 @@
 }
 
 // ---------- State 2: tall scroll track with pinned stage ----------
-.webgl:not(.reduced) .hero__track { height: 260vh; }
+.webgl:not(.reduced) .hero__track { height: 180vh; }
 .webgl:not(.reduced) .hero__stage {
   position: sticky;
   top: var(--header-h);             // pins just below the sticky header
@@ -169,7 +174,7 @@
       background: var(--gold-light);
       box-shadow: 0 0 0 4px rgb(217 188 128 / 0.2);
     }
-    b { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; color: var(--linen); }
+    b { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--linen); }
     span { color: var(--gold-light); font-size: 0.78rem; }
   }
 
@@ -184,6 +189,7 @@
     padding: 1.1rem 1.5rem 1.3rem;
     text-align: center;
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: var(--step-2);
     line-height: 1.2;
     background: rgb(15 31 24 / 0.82);   // dark panel keeps the line readable over the box

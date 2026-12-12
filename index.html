@@ -7,7 +7,7 @@
   <meta name="description" content="Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.">
   <meta name="theme-color" content="#163027">
   <meta property="og:title" content="Marlowby | Explore Your City, One Box at a Time">
-  <meta property="og:description" content="A curated box of local goods and experiences from a different U.S. city every month.">
+  <meta property="og:description" content="Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- Load the headline font early so the big title appears in Bodoni right away -->
@@ -20,8 +20,8 @@
       var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
       try {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
-        var t = d.createElement('canvas');
-        if (t.getContext('webgl2') || t.getContext('webgl')) c.classList.add('webgl');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
       } catch (e) {}
     })(document);
   </script>
@@ -29,7 +29,10 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Reusable storefront drawing for the maker cards (colors come from CSS variables) -->
+  <!-- Reusable storefront drawings for the maker cards. Colors come from CSS variables.
+       Two CSS variables drive the "opening up" animation (js/fx/storefronts.js):
+       "roll" (0 = awning rolled up, 1 = rolled down) and "lit" (0 = lights off, 1 = on).
+       Both default to 1, so without animation the shop is simply open. -->
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="storefront" viewBox="0 0 320 240">
       <rect x="0" y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
@@ -37,21 +40,75 @@
       <rect x="32" y="16" width="256" height="12" style="fill: var(--trim)"/>
       <rect x="76" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
       <rect x="200" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <path d="M78 40h40v22H78ZM202 40h40v22h-40Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <rect x="72" y="64" width="52" height="4" style="fill: var(--trim)"/>
       <rect x="196" y="64" width="52" height="4" style="fill: var(--trim)"/>
       <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
       <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a; stroke-width: 1"/>
-      <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
-      <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
-      <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
+        <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      </g>
+      <rect x="52" y="106" width="216" height="5" style="fill: var(--trim)"/>
       <rect x="62" y="158" width="116" height="56" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="64" y="160" width="112" height="52" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <rect x="78" y="190" width="16" height="22" rx="3" style="fill: var(--goods, #b8975a)"/>
       <rect x="100" y="182" width="18" height="30" rx="3" style="fill: var(--trim)"/>
       <rect x="124" y="192" width="14" height="20" rx="3" style="fill: var(--goods, #b8975a)"/>
       <rect x="144" y="186" width="20" height="26" rx="3" style="fill: var(--trim); opacity: 0.7"/>
       <rect x="196" y="152" width="54" height="64" style="fill: var(--trim)"/>
       <rect x="204" y="160" width="38" height="28" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="206" y="162" width="34" height="24" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
       <circle cx="242" cy="194" r="2.5" style="fill: #d9bc80"/>
+    </symbol>
+    <!-- Workshop: a gabled barn-style studio -->
+    <symbol id="workshop" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M44 216V84L160 14 276 84V216Z" style="fill: var(--wall)"/>
+      <path d="M28 92 160 10 292 92 284 102 160 26 36 102Z" style="fill: var(--trim)"/>
+      <circle cx="160" cy="54" r="13" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <circle cx="160" cy="54" r="11" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="116" y="122" width="88" height="94" style="fill: var(--awning)"/>
+      <path d="M160 122V216M116 122l44 94M204 122l-44 94" style="fill: none; stroke: var(--awning2, #f6efe1); stroke-width: 3"/>
+      <path d="M60 126h40v42H60ZM220 126h40v42h-40Z" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <path d="M62 128h36v38H62ZM222 128h36v38h-36Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <path d="M80 126v42M60 147h40M240 126v42M220 147h40" style="stroke: var(--trim); stroke-width: 2"/>
+      <path d="M56 178h48l-5 12H61ZM216 178h48l-5 12h-38Z" style="fill: var(--trim)"/>
+      <!-- small striped awning over the workshop door -->
+      <rect x="104" y="108" width="112" height="4" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M106 110H214L224 128H96Z" style="fill: var(--trim)"/>
+        <path d="M120 110H134L130 128H114ZM148 110H162L162 128H146ZM176 110H190L194 128H178ZM204 110H214L224 128H210Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M96 128a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0Z" style="fill: var(--trim)"/>
+      </g>
+      <path d="M62 178q6-14 12 0q6-14 12 0q6-14 12 0ZM222 178q6-14 12 0q6-14 12 0q6-14 12 0Z" style="fill: #6f8a5c"/>
+    </symbol>
+    <!-- Market stall: a canopy, crates, and string lights -->
+    <symbol id="stall" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M50 110v106M270 110v106" style="stroke: var(--trim); stroke-width: 8"/>
+      <rect x="54" y="112" width="212" height="62" style="fill: var(--wall)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="48" y="30" width="224" height="5" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 34px">
+        <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
+        <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      </g>
+      <path d="M54 112q35 18 70 4t72 2 70-6" style="fill: none; stroke: var(--trim); stroke-width: 1.5"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #8a7448"/>
+      <path d="M80 121a7 7 0 1 0 .1 0ZM120 117a7 7 0 1 0 .1 0ZM160 115a7 7 0 1 0 .1 0ZM200 118a7 7 0 1 0 .1 0ZM240 116a7 7 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: calc(var(--lit, 1) * 0.55)"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: var(--lit, 1)"/>
+      <rect x="40" y="172" width="240" height="44" style="fill: var(--trim)"/>
+      <path d="M52 182h64v26H52ZM128 182h64v26h-64ZM204 182h64v26h-64Z" style="fill: var(--awning)"/>
+      <rect x="70" y="148" width="16" height="24" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="92" y="140" width="18" height="32" rx="3" style="fill: var(--trim)"/>
+      <path d="M140 172a20 18 0 0 1 40 0Z" style="fill: var(--awning)"/>
+      <rect x="208" y="146" width="18" height="26" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="232" y="152" width="22" height="20" rx="3" style="fill: var(--trim)"/>
     </symbol>
   </svg>
 
@@ -109,7 +166,7 @@
                 <a class="btn" href="plans.html" data-magnetic><span class="btn__label">Choose your plan</span></a>
                 <a class="btn btn--ghost" href="box.html" data-magnetic><span class="btn__label">Peek inside Box No. 01</span></a>
               </div>
-              <p class="hero__meta"><span>Free shipping</span><span>Skip or pause anytime</span><span>60% goes to makers</span></p>
+              <p class="hero__meta"><span>Free shipping</span><span>Skip or pause anytime</span><span>21 local makers</span></p>
             </div>
 
             <!-- Hand-drawn SVG box: shown until the 3D box loads, and always shown
@@ -172,11 +229,11 @@
             <a class="link-arrow" href="how-it-works.html">See how Marlowby works</a>
           </div>
         </div>
-        <div class="intro__stats" data-reveal>
-          <p class="intro__stat" data-reveal-item><b>21</b><span>local makers featured so far</span></p>
-          <p class="intro__stat" data-reveal-item><b>4</b><span>pilot boxes shipped to 200 founding testers</span></p>
-          <p class="intro__stat" data-reveal-item><b>60%</b><span>of every box price goes straight to makers</span></p>
-          <p class="intro__stat" data-reveal-item><b>$34</b><span>per box with a 12-month plan</span></p>
+        <div class="intro__stats" data-reveal data-flipboard-group>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>21</b><span>local makers featured so far</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>4</b><span>pilot boxes shipped to 200 founding testers</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>6</b><span>cities on the route so far</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>$34</b><span>per box with a 12-month plan</span></p>
         </div>
       </div>
     </section>
@@ -188,7 +245,7 @@
           <p class="eyebrow" data-reveal-item>How it works</p>
           <h2 class="title-m" id="steps-title" data-reveal-item>Three steps from your mailbox to Main Street</h2>
         </div>
-        <div class="steps-wrap">
+        <div class="steps-wrap" data-step-box>
         <!-- Dotted route that draws itself between the steps -->
         <svg class="steps__route" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M40 30 C 200 -10, 330 70, 500 30 S 800 -10, 960 30"/></svg>
         <ol class="steps" data-reveal>
@@ -263,78 +320,183 @@
         </div>
 
         <div class="postcard-grid" data-deal>
-          <article class="postcard postcard--savannah" data-tilt>
+          <article class="postcard postcard--savannah postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#savannah">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 150Q75 132 150 142T300 136V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M40 152 46 104Q20 104 14 88Q8 66 34 62Q44 40 72 48Q96 34 116 54Q140 56 136 80Q134 100 104 102L58 104 62 152Z"/><path class="near" d="M50 105h2v22h-2zM70 105h2v30h-2zM90 103h2v18h-2zM112 103h2v26h-2zM240 119h2v20h-2zM262 117h2v16h-2z"/><path class="near" d="M232 154 236 120Q214 120 210 106Q208 90 228 88Q238 72 258 78Q280 74 286 92Q292 110 270 116L246 118 250 154Z"/><path class="near" d="M0 160Q150 148 300 160V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><h3 class="postcard__city">Savannah</h3><span class="postcard__state">Georgia</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Founded in 1733, Savannah is Georgia’s oldest city, built around a pattern of public squares.</p><span class="postcard__visit">Visit Savannah</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>01</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">SAVANNAH</text><text x="38" y="45">MAR 2027</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>01</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Box No. 01 · Mar 2027</span><h3 class="postcard__city">Savannah</h3><span class="postcard__state">Georgia</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--detroit" data-tilt>
+          <article class="postcard postcard--detroit postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#detroit">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 200V150H30V128H54V146H86V118H120V140H160V124H200V146H240V130H270V150H300V200Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 200V140H24V112H44V128H62V92H72V70H80V92H92V136H112V104H132V120H150V60H158V46H166V60H174V130H196V98H214V118H236V86H254V140H276V120H300V200Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 200V150H30V128H54V146H86V118H120V140H160V124H200V146H240V130H270V150H300V200Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 200V140H24V112H44V128H62V92H72V70H80V92H92V136H112V104H132V120H150V60H158V46H166V60H174V130H196V98H214V118H236V86H254V140H276V120H300V200Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>02</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Box No. 02 · Apr 2027</span><h3 class="postcard__city">Detroit</h3><span class="postcard__state">Michigan</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">In 1909, Detroit paved what is called the world’s first mile of concrete highway.</p><span class="postcard__visit">Visit Detroit</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>02</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">DETROIT</text><text x="38" y="45">APR 2027</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>02</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Box No. 02 · Apr 2027</span><h3 class="postcard__city">Detroit</h3><span class="postcard__state">Michigan</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--asheville" data-tilt>
+          <article class="postcard postcard--asheville postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#asheville">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 118 40 96 80 110 130 78 180 106 230 86 300 112V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 150 50 126 100 144 160 116 220 142 300 124V200H0Z"/><path class="near" d="M196 140V124L208 114 220 124V140Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">The French Broad River in Asheville is one of the few major U.S. rivers that flow north.</p><span class="postcard__visit">Visit Asheville</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P1</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">ASHEVILLE</text><text x="38" y="45">AUG 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P1</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P1 · Aug 2026</span><h3 class="postcard__city">Asheville</h3><span class="postcard__state">North Carolina</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--tucson" data-tilt>
+          <article class="postcard postcard--tucson postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#tucson">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 128 50 100 90 116 150 82 210 110 260 92 300 108V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M120 182V96Q120 86 130 86Q140 86 140 96V182Z"/><path class="near" d="M120 148H106Q98 148 98 140V116Q98 108 105 108Q112 108 112 116V136H120Z"/><path class="near" d="M140 130H152V108Q152 100 159 100Q166 100 166 108V134Q166 144 156 144H140Z"/><path class="near" d="M228 182V128Q228 122 234 122Q240 122 240 128V182Z"/><path class="near" d="M240 150H248V138Q248 133 252 133Q256 133 256 138V152Q256 158 250 158H240Z"/><path class="near" d="M0 180Q150 170 300 180V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 128 50 100 90 116 150 82 210 110 260 92 300 108V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M120 182V96Q120 86 130 86Q140 86 140 96V182Z"/><path class="near" d="M120 148H106Q98 148 98 140V116Q98 108 105 108Q112 108 112 116V136H120Z"/><path class="near" d="M140 130H152V108Q152 100 159 100Q166 100 166 108V134Q166 144 156 144H140Z"/><path class="near" d="M228 182V128Q228 122 234 122Q240 122 240 128V182Z"/><path class="near" d="M240 150H248V138Q248 133 252 133Q256 133 256 138V152Q256 158 250 158H240Z"/><path class="near" d="M0 180Q150 170 300 180V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P2</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P2 · Sep 2026</span><h3 class="postcard__city">Tucson</h3><span class="postcard__state">Arizona</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">In 2015, Tucson became the first U.S. city named a UNESCO City of Gastronomy.</p><span class="postcard__visit">Visit Tucson</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P2</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">TUCSON</text><text x="38" y="45">SEP 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P2</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P2 · Sep 2026</span><h3 class="postcard__city">Tucson</h3><span class="postcard__state">Arizona</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--duluth" data-tilt>
+          <article class="postcard postcard--duluth postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#duluth">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 120Q60 98 120 112T240 104T300 110V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" d="M52 162V66H66V162ZM234 162V66H248V162ZM44 58H256V72H44ZM66 128H234V136H66Z"/><path class="near" d="M0 160Q75 154 150 160T300 160V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Duluth’s Aerial Lift Bridge raises its whole roadway to let ships pass underneath.</p><span class="postcard__visit">Visit Duluth</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P3</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">DULUTH</text><text x="38" y="45">OCT 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P3</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P3 · Oct 2026</span><h3 class="postcard__city">Duluth</h3><span class="postcard__state">Minnesota</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
 
-          <article class="postcard postcard--santa-fe" data-tilt>
+          <article class="postcard postcard--santa-fe postcard--flip" data-tilt>
             <a class="postcard__link" href="cities.html#santa-fe">
-              <div class="postcard__art" aria-hidden="true">
-                <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
-                <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+              <!-- One card, two faces: the 3D flip turns .postcard__inner around -->
+              <div class="postcard__inner">
+                <div class="postcard__face postcard__front">
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg class="postcard__layer postcard__layer--far" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="220" cy="58" r="20"/><path class="far" d="M0 140H30L44 104H120L132 140H180L194 116H250L262 140H300V200H0Z"/></svg>
+                    <svg class="postcard__layer postcard__layer--near" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><path class="near" fill-rule="evenodd" d="M60 200V128Q60 120 68 120H170Q178 120 178 128V200ZM108 200V162Q119 150 130 162V200Z"/><path class="near" d="M74 120h8v-6h-8zM96 120h8v-6h-8zM118 120h8v-6h-8zM140 120h8v-6h-8zM160 120h8v-6h-8z"/><path class="near" d="M0 186H300V200H0Z"/></svg>
+                  </div>
+                  <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
+                  <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
+                  <div class="postcard__glare"></div>
+                </div>
+                <div class="postcard__face postcard__back">
+                  <div class="postcard__note"><p class="postcard__fact">Founded in 1610, Santa Fe is the oldest state capital in the United States.</p><span class="postcard__visit">Visit Santa Fe</span></div>
+                  <div class="postcard__address" aria-hidden="true">
+                    <div class="postcard__stamp"><span>P4</span></div>
+                    <svg class="postcard__postmark" viewBox="0 0 120 70"><circle cx="38" cy="35" r="30"/><circle cx="38" cy="35" r="24"/><text x="38" y="32">SANTA FE</text><text x="38" y="45">NOV 2026</text><path d="M72 22q8-6 16 0t16 0 16 0M72 35q8-6 16 0t16 0 16 0M72 48q8-6 16 0t16 0 16 0"/></svg>
+                    <div class="postcard__lines"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
               </div>
-              <div class="postcard__stamp" aria-hidden="true"><span>P4</span></div>
-              <div class="postcard__text"><span class="postcard__kicker">Pilot P4 · Nov 2026</span><h3 class="postcard__city">Santa Fe</h3><span class="postcard__state">New Mexico</span></div>
-              <div class="postcard__glare"></div>
             </a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ MAP TEASER ============ -->
+    <section class="section band-dark map-teaser" aria-labelledby="map-teaser-title">
+      <div class="container map-teaser__grid" data-reveal>
+        <div class="gift__copy" data-reveal-item>
+          <p class="eyebrow">The route</p>
+          <h2 class="title-l" id="map-teaser-title">Six cities, <em>one</em> dotted line.</h2>
+          <p class="lead">Follow the route from the Blue Ridge to the Great Lakes, and see where the next box is headed.</p>
+          <a class="btn" href="cities.html#map" data-magnetic><span class="btn__label">Explore the map</span></a>
+        </div>
+        <div data-reveal-item><div class="map-stage" data-route-map>
+      <svg class="map" viewBox="0 0 960 620" role="img" aria-label="Map of the United States with six Marlowby cities joined by a dotted route: Asheville, Tucson, Duluth, Santa Fe, Savannah, and Detroit">
+        <defs><mask id="route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="620"><path class="map__leg" d="M713.8 324.9Q461.1 313.4 208.4 393.8"/><path class="map__leg" d="M208.4 393.8Q373.2 199.2 538 96.6"/><path class="map__leg" d="M538 96.6Q422.6 167.6 307.2 330.5"/><path class="map__leg" d="M307.2 330.5Q529.1 317.7 751 396.9"/><path class="map__leg" d="M751 396.9Q718.1 242.7 685.2 180.5"/></mask></defs>
+        <path class="map__grid" d="M3.2 531.9L13.9 490.5L24.6 448.8L35.4 407L46.3 364.9L57.2 322.8L68.1 280.5L79 238.2L89.9 195.9L100.8 153.6L111.7 111.5L122.5 69.5L133.3 27.8L143.9 -13.6M199.9 571.7L206.2 529.4L212.5 486.9L218.8 444.1L225.2 401.2L231.6 358.1L238 314.9L244.4 271.7L250.8 228.5L257.2 185.3L263.6 142.2L270 99.4L276.3 56.8L282.6 14.5M399.7 590.7L401.5 548L403.3 505L405.1 461.8L407 418.4L408.8 374.9L410.6 331.3L412.5 287.7L414.3 244L416.1 200.4L418 156.9L419.8 113.6L421.6 70.6L423.4 27.9M600.4 588.6L597.7 545.9L595 503L592.3 459.9L589.5 416.5L586.8 373.1L584 329.5L581.3 285.9L578.5 242.3L575.8 198.7L573 155.3L570.3 112L567.6 69L564.9 26.4M799.8 565.4L792.6 523.3L785.4 480.9L778.1 438.2L770.9 395.4L763.6 352.5L756.3 309.5L748.9 266.4L741.6 223.3L734.3 180.3L727 137.4L719.7 94.6L712.5 52.2L705.4 10M995.6 521.4L984 480.3L972.4 438.9L960.7 397.2L949 355.4L937.2 313.5L925.4 271.5L913.6 229.4L901.8 187.3L890 145.3L878.3 103.4L866.6 61.7L854.9 20.2L843.4 -21M-105.8 477.8L-48.9 495.4L8.5 511.2L66.4 525.2L124.7 537.3L183.4 547.6L242.4 556L301.6 562.6L360.9 567.3L420.4 570.1L480 571.1L539.6 570.1L599.1 567.3L658.4 562.6L717.6 556L776.6 547.6L835.3 537.3L893.6 525.2L951.5 511.2L1008.9 495.4L1065.8 477.8M-72.4 375.5L-18.7 392.1L35.4 407L90 420.1L145 431.6L200.3 441.3L255.9 449.2L311.8 455.4L367.7 459.9L423.8 462.5L480 463.4L536.2 462.5L592.3 459.9L648.2 455.4L704.1 449.2L759.7 441.3L815 431.6L870 420.1L924.6 407L978.7 392.1L1032.4 375.5M-38.6 272.1L11.8 287.6L62.6 301.6L113.9 314L165.5 324.7L217.4 333.8L269.6 341.3L322 347.1L374.6 351.3L427.3 353.8L480 354.6L532.7 353.8L585.4 351.3L638 347.1L690.4 341.3L742.6 333.8L794.5 324.7L846.1 314L897.4 301.6L948.2 287.6L998.6 272.1M-4.7 168.2L42.4 182.8L89.9 195.9L137.8 207.4L186.1 217.5L234.6 226L283.4 232.9L332.4 238.4L381.5 242.3L430.7 244.6L480 245.4L529.3 244.6L578.5 242.3L627.6 238.4L676.6 232.9L725.4 226L773.9 217.5L822.2 207.4L870.1 195.9L917.6 182.8L964.7 168.2M29.1 64.8L72.9 78.3L117.1 90.4L161.7 101.2L206.5 110.5L251.7 118.5L297.1 124.9L342.7 130L388.4 133.6L434.2 135.8L480 136.5L525.8 135.8L571.6 133.6L617.3 130L662.9 124.9L708.3 118.5L753.5 110.5L798.3 101.2L842.9 90.4L887.1 78.3L930.9 64.8M62.4 -37.4L103 -24.9L143.9 -13.6L185.2 -3.7L226.8 5L268.6 12.3L310.6 18.3L352.8 23L395.1 26.4L437.5 28.4L480 29L522.5 28.4L564.9 26.4L607.2 23L649.4 18.3L691.4 12.3L733.2 5L774.8 -3.7L816.1 -13.6L857 -24.9L897.6 -37.4"/>
+        <path class="map__land" d="M69.4 1.1C71.1 1 74.6 6.5 78.1 8.5C81.6 10.5 87.4 12.3 90.3 13.3C93.2 14.3 93.8 13.5 95.2 14.3C96.6 15.2 98 19.5 98.7 18.4C99.4 17.3 99 10.1 99.6 7.5C100.2 4.9 102.3 4.5 102.5 2.7C102.7 0.9 95.5 -3.9 100.5 -3.4C105.5 -2.9 121.8 2.6 132.4 5.4C143.1 8.2 153.7 10.9 164.4 13.4C175.1 15.9 185.9 18.4 196.7 20.7C207.5 23 218.3 25.1 229.1 27.1C239.9 29.1 250.8 31 261.7 32.8C272.6 34.6 283.5 36.2 294.4 37.7C305.3 39.2 316.3 40.6 327.2 41.8C338.1 43 349.1 44.1 360.1 45.1C371.1 46.1 382.1 46.9 393.1 47.6C404.1 48.3 415.1 48.9 426.1 49.3C437.1 49.7 448.2 50 459.2 50.2C470.2 50.4 486.7 51.6 492.2 50.3C497.7 49 491.3 43.4 492.1 42.2C492.9 41.1 495.5 41.1 496.9 43.4C498.3 45.7 497.7 53.4 500.2 56.2C502.7 59 509 59.9 511.9 60.3C514.8 60.7 514.7 58.2 517.6 58.4C520.5 58.6 525.9 60.5 529.3 61.3C532.7 62.1 535.1 61.8 538.1 63.1C541.1 64.4 544.2 68.2 547.1 68.9C550 69.7 552.4 67.9 555.8 67.6C559.2 67.3 564.5 66.7 567.4 66.9C570.3 67.1 574 67.3 573.4 68.6C572.8 69.9 567.5 71.6 563.5 74.7C559.5 77.8 553.8 83.5 549.5 87.3C545.3 91.1 539.4 95.6 538 97.5C536.6 99.4 538.9 99.4 541.1 98.9C543.3 98.4 548.6 95.8 551.3 94.7C554 93.6 555.1 91.4 557.1 92.3C559.1 93.2 561.2 99.2 563.5 100.1C565.8 101 568 99 570.9 97.9C573.8 96.8 577.9 95.3 581 93.3C584.1 91.3 587.1 88.1 589.4 85.8C591.7 83.5 593.1 80.8 594.8 79.5C596.5 78.2 599.7 76.8 599.8 78C599.9 79.2 596.7 83.9 595.4 86.4C594.1 88.9 591.7 92.4 592.2 93.1C592.8 93.8 596.5 89.5 598.7 90.4C600.9 91.3 602.7 97.2 605.3 98.5C607.9 99.8 611.8 98 614.3 98.1C616.8 98.2 618 99.8 620.4 98.9C622.8 98 625 94.3 628.8 92.6C632.6 90.9 640.8 88.7 643.3 89C645.8 89.3 642.9 93.7 644 94.6C645.1 95.5 648.4 94.5 650 94.3C651.6 94.1 652.3 92.7 653.6 93.4C654.9 94.1 656 97.1 658 98.3C660 99.5 666.5 99.5 665.9 100.6C665.3 101.7 657 103.5 654.3 104.7C651.6 105.9 652.2 108.1 649.7 108C647.2 107.9 642.1 104.4 639.1 104.3C636.1 104.2 634.4 105.9 631.8 107.4C629.2 108.9 625.7 112 623.3 113.1C620.9 114.1 618.7 113.6 617.3 113.7C615.9 113.8 616.6 111.4 615.1 113.9C613.6 116.4 610 124.1 608 128.7C606 133.3 603 140.6 603 141.7C603 142.8 606.2 137.4 607.8 135.2C609.4 133 610.8 130.6 612.6 128.3C614.4 126 618.4 120.9 618.8 121.2C619.2 121.5 616.2 127.2 615.1 130.2C614 133.2 612.8 136.4 612 139.2C611.2 142 610.9 143.9 610.4 147C609.9 150.1 609.6 153.6 609.1 158C608.6 162.4 607.1 168.9 607.2 173.4C607.3 177.9 608.8 181.1 609.8 185.2C610.8 189.3 612.3 195 613.4 198C614.5 201 614.9 202.4 616.2 203.3C617.5 204.2 619.1 204.1 621.1 203.5C623.1 202.9 626.3 201.9 628 200C629.7 198.1 630.1 194.5 631.2 192C632.3 189.5 634 187.7 634.5 185.1C635 182.5 635.4 180.6 634.4 176.3C633.4 172 630 163.7 628.8 159.4C627.6 155.2 626.9 154.1 627.1 150.8C627.3 147.5 629.1 142.9 629.9 139.7C630.7 136.5 630.7 134.5 632.1 131.8C633.5 129.1 637 123.5 638.2 123.5C639.4 123.5 638.7 131.4 639.1 132.1C639.5 132.8 640.2 129.5 640.9 127.6C641.6 125.7 642.1 122.4 643.2 120.8C644.3 119.2 647.1 119.2 647.5 118.1C647.9 117 645.2 115.4 645.5 114C645.8 112.6 647.4 109.9 649.5 109.6C651.6 109.3 654.8 111.2 658.3 112.4C661.8 113.6 667.9 115.1 670.3 116.8C672.7 118.5 671.9 120 672.6 122.6C673.3 125.2 674.7 129.3 674.7 132.2C674.7 135.1 673.8 137.6 672.6 140.1C671.4 142.6 668 144.9 667.3 147.4C666.6 149.9 667.3 154.3 668.3 154.9C669.3 155.5 671.7 152.7 673.3 151C674.9 149.3 676.5 146.2 677.9 144.9C679.3 143.6 680 143.2 681.6 143.3C683.2 143.4 685.9 143.5 687.5 145.7C689.1 147.8 690.4 153 691.3 156.2C692.2 159.4 692.6 161.8 692.9 164.7C693.2 167.6 693.9 171.6 693 173.5C692.1 175.4 689.2 174.9 687.8 176.4C686.4 177.9 685.2 180.7 684.6 182.4C684 184.1 685.1 184.8 684.4 186.8C683.7 188.8 679.7 192.7 680.6 194.4C681.5 196.1 687.8 196.4 689.9 197.1C692 197.8 691 198.9 693.4 198.8C695.8 198.7 701.8 197.1 704.4 196.5C707 195.9 706.6 197.1 709.1 195.4C711.6 193.7 716.2 188.3 719.1 186.1C722 183.9 724.3 183.5 726.5 182C728.7 180.5 730.4 178.7 732.2 177.3C734 175.9 734.5 177 737.1 173.8C739.8 170.6 746.9 161.8 748.1 157.9C749.3 154.1 743.7 152.5 744.4 150.7C745.1 148.8 748.7 147.5 752.4 146.8C756.1 146.1 762.9 147.1 766.8 146.7C770.7 146.3 773.3 145.8 775.9 144.4C778.5 143.1 780.9 140 782.7 138.6C784.5 137.2 786.5 137.6 786.9 135.9C787.3 134.2 786.2 130.4 785.4 128.5C784.6 126.6 781.6 126.7 782.2 124.7C782.8 122.7 787 119.7 789.1 116.5C791.2 113.3 792.4 108.1 794.6 105.4C796.8 102.7 797.4 102.1 802.1 100.4C806.8 98.7 814.8 97.2 822.8 95.2C830.8 93.2 844.9 90.7 850.2 88.3C855.5 85.9 853.1 81.9 854.5 80.7C855.9 79.5 857 83.6 858.5 80.9C860 78.3 862.8 70.4 863.5 64.8C864.2 59.2 861.6 53.1 862.5 47.1C863.4 41.1 866.7 31 868.8 28.5C870.9 26 872.9 32.6 875.2 32.3C877.5 32 880.1 26.9 882.8 26.6C885.5 26.3 888.9 25.9 891.6 30.3C894.3 34.8 897.3 48.5 898.8 53.3C900.3 58.1 898.5 56.7 900.7 58.9C903 61.1 909.5 64.5 912.3 66.6C915.1 68.7 916.7 69.6 917.3 71.4C917.9 73.2 916.8 75.8 915.7 77.6C914.6 79.4 913 80.9 910.8 82.5C908.6 84.1 905.5 86.2 902.6 87.3C899.7 88.4 895.3 87 893.4 88.9C891.5 90.8 892.6 96.1 891.4 98.5C890.2 100.9 888.4 101.5 886.3 103.4C884.1 105.3 880.5 107.3 878.5 110.1C876.5 112.9 875.1 117.7 874.1 120.3C873.1 122.9 872.6 124.1 872.3 125.8C871.9 127.5 871.2 129.2 872 130.6C872.8 132 877 132.6 877.1 134.2C877.3 135.8 873.7 138.4 872.9 139.9C872.1 141.4 871 141.9 872.2 143.4C873.4 144.9 878.3 147.7 880.2 149.2C882.1 150.7 881.7 152.2 883.4 152.4C885.1 152.6 889.7 151.5 890.6 150.3C891.5 149.1 889.3 145.9 888.6 145C887.9 144.1 886.4 144.8 886.6 144.7C886.8 144.6 889 144.1 889.9 144.7C890.8 145.3 891.3 147 891.8 148.2C892.3 149.4 893.5 150.9 892.8 152C892.1 153.1 889.3 153.6 887.6 154.6C885.9 155.6 884.4 157.4 882.7 157.9C881.1 158.4 878.9 157.3 877.7 157.7C876.5 158.1 876.6 159.8 875.6 160.6C874.6 161.4 873.2 161.7 871.5 162.8C869.8 163.9 867.5 166 865.2 167.3C862.9 168.6 860.4 169.5 857.7 170.4C855 171.3 852.2 171.2 849.2 173C846.2 174.8 841.5 179 839.5 181C837.5 183 834.5 185.5 837.1 184.9C839.7 184.3 850.4 179.5 855.3 177.5C860.2 175.5 866.1 172.3 866.5 172.7C866.9 173.1 861.2 177.2 857.6 179.9C854 182.6 848.3 186.8 844.7 188.7C841.1 190.6 837.5 190.4 836.1 191.4C834.7 192.4 835.9 192.5 836.1 194.6C836.3 196.7 837.3 200.4 837.4 203.9C837.5 207.4 837.5 212.1 836.7 215.3C835.9 218.5 833.9 220.6 832.5 223C831.1 225.4 829.3 229.7 828.1 230C826.9 230.3 827.3 226.4 825.2 224.6C823.1 222.8 816.5 219 815.5 219C814.5 219 817.5 222.4 819.3 224.8C821.1 227.2 824.7 230.8 826.3 233.4C827.9 236 828.4 237.7 828.8 240.6C829.2 243.5 829.3 247.3 828.5 250.8C827.7 254.3 825.4 258.2 824 261.8C822.6 265.4 821.3 272.2 820.1 272.3C819 272.4 817.5 265.6 817.1 262.2C816.7 258.8 819 255.5 817.5 252.1C816 248.7 809.8 244.8 808.4 241.7C807 238.6 810.3 236.3 809.3 233.7C808.3 231.1 803.5 225.8 802.6 226.2C801.7 226.6 803 232.4 803.8 236C804.5 239.6 806 244.5 807.1 247.6C808.2 250.7 809.6 252.1 810.3 254.7C811 257.3 810.6 260.2 811.3 263.4C812 266.6 812.9 271.8 814.4 274C815.9 276.2 818.7 275 820.2 276.7C821.7 278.4 821.5 280.6 823.6 284.3C825.7 288 830.8 294.6 833 299C835.2 303.4 837.6 307.7 836.9 310.5C836.1 313.3 831.1 312.8 828.5 315.6C825.9 318.4 824.7 324.2 821.1 327.2C817.5 330.2 810.5 329.7 807 333.4C803.5 337.1 803.2 346.3 800.1 349.2C797 352.1 791.8 348.3 788.6 350.9C785.5 353.5 784.3 360.2 781.2 364.9C778.1 369.6 773.1 375.5 769.9 379C766.7 382.5 764.3 382.9 761.9 385.9C759.5 388.9 757.1 393.1 755.4 396.9C753.7 400.7 752.8 403.4 751.7 408.5C750.6 413.6 749.1 423 749 427.6C748.9 432.2 750.2 432.9 751.3 436C752.4 439.1 753.9 442.8 755.7 446.3C757.5 449.9 759.5 453.4 762.2 457.3C764.9 461.3 769.9 465.8 772 470C774.1 474.2 772.9 477.9 775 482.6C777.1 487.4 782.1 493.8 784.5 498.5C786.9 503.2 788.4 505.8 789.5 510.7C790.6 515.6 791.6 522.9 791.4 527.8C791.2 532.7 790.4 537.6 788.5 540.3C786.6 543 782.5 543.8 780 543.8C777.5 543.8 775.8 542.6 773.5 540.5C771.2 538.4 768.7 533.2 766 530.9C763.3 528.6 759.9 528.7 757.4 526.7C754.9 524.7 753.1 521.4 751.3 519C749.4 516.6 748.5 515.1 746.3 512.1C744.1 509.2 740.3 504.6 737.9 501.3C735.5 498 732.5 496.1 731.8 492.4C731.1 488.7 733.8 482.7 733.8 479.1C733.8 475.5 733.3 472.9 731.7 470.6C730.1 468.3 726.8 467.7 724.2 465.1C721.6 462.6 719.1 458.2 716.2 455.3C713.3 452.4 709.8 448.9 706.7 447.8C703.6 446.8 700.5 447.5 697.4 449C694.3 450.5 691 455.1 688 456.7C685 458.3 681.8 459.4 679.7 458.7C677.6 458 677.2 454.3 675.3 452.7C673.4 451.1 671.4 450.2 668.3 449.1C665.2 448 660.9 446 656.7 445.9C652.5 445.8 646.7 447.8 642.9 448.7C639.1 449.6 636.2 452.4 633.8 451.3C631.4 450.3 629.7 442.6 628.4 442.4C627.1 442.1 627.8 448.5 626.2 449.8C624.6 451.1 622.4 450 618.7 450.4C615 450.8 607.3 451.1 603.9 451.9C600.5 452.7 599.6 453.5 598.5 455.1C597.4 456.7 596.2 459.6 597.1 461.7C598 463.8 602.2 465.8 604.1 467.8C606 469.9 607.4 471.9 608.3 474C609.2 476.1 610.3 479.3 609.7 480.4C609.2 481.5 606.8 481.7 605 480.7C603.2 479.7 601.1 475 598.9 474.6C596.6 474.2 593.8 477.3 591.5 478.3C589.2 479.3 587.4 480.2 585 480.5C582.6 480.8 580.1 480.9 577.4 480.2C574.7 479.5 571.9 477.9 568.7 476.4C565.5 474.9 561.3 472.2 558.1 471.4C554.9 470.6 553.9 472.5 549.6 471.8C545.4 471.1 537.5 467.8 532.6 467.4C527.7 467 524.8 468.1 520.4 469.4C516 470.7 509.3 473.6 506.4 475.1C503.4 476.6 504.9 476.6 502.7 478.4C500.5 480.2 497.1 483.6 493.3 486.1C489.5 488.7 484.3 491.4 480 493.7C475.7 496 471 497.6 467.6 500.1C464.2 502.6 461.9 505.5 459.8 508.7C457.7 511.9 456.1 515.5 454.9 519.4C453.7 523.3 452.4 527.1 452.8 532.3C453.2 537.5 457.8 547.1 457.4 550.4C457 553.7 453.9 552.6 450.5 552C447.1 551.4 440.9 548.8 436.9 547C432.8 545.2 429.1 543.1 426.2 541.4C423.3 539.7 421.8 541.1 419.5 536.9C417.2 532.7 414.9 520.8 412.5 516.2C410.1 511.6 407.5 512.4 405.1 509.4C402.7 506.4 400.1 503.1 397.9 498.3C395.7 493.5 394 484.8 392 480.7C390 476.6 388.7 476.4 385.7 473.9C382.7 471.4 377.9 467.7 374 465.7C370.1 463.7 365.3 462.1 362 462.1C358.7 462.1 356.6 462.7 354.2 465.5C351.8 468.3 349.9 476.9 347.5 479.1C345.1 481.3 343.1 479.8 340 478.5C336.9 477.2 332.6 473.9 329.2 471.1C325.8 468.3 322.2 465.3 319.7 461.6C317.2 457.9 316.6 453.5 314.2 449.1C311.8 444.7 308.3 439.5 305.3 435.2C302.3 430.9 299.2 426.9 296.3 423.4C293.4 419.9 294.6 416.4 288.1 414.2C281.6 412 262.6 409.4 257.2 410.4C251.8 411.4 260.5 419.1 255.9 420.1C251.3 421.1 238.4 417.9 229.7 416.6C221 415.4 213.3 416.3 203.6 412.6C193.9 408.9 182.3 400.6 171.8 394.4C161.3 388.2 145.3 379.5 140.6 375.6C135.8 371.7 150.1 372.7 143.3 371.1C136.5 369.5 107.2 368.9 99.9 366.1C92.6 363.3 100.7 358.6 99.3 354.3C97.9 350 93.8 343.4 91.5 340.2C89.2 337 86.7 337.2 85.3 335.4C83.9 333.6 84.6 330.6 83.1 329.2C81.6 327.8 78.3 327.9 76.3 326.9C74.3 325.8 72.9 324.8 70.9 322.9C68.9 321 67.7 317.6 64.5 315.6C61.3 313.7 53.8 313.8 51.6 311.2C49.4 308.6 51.3 302.8 51.3 299.8C51.3 296.8 52.5 295.9 51.3 293C50.1 290.1 46.4 286.7 44.2 282.1C42 277.5 38.9 269.4 38 265.6C37.1 261.8 38.1 261.3 38.9 259.1C39.7 256.9 43.2 254.6 42.6 252.2C42 249.8 36.1 247.7 35.1 244.4C34.1 241.1 37.5 235.6 36.7 232.3C35.9 229 32.2 229.7 30.1 224.7C28.1 219.7 25.1 208 24.4 202.5C23.7 197 26.3 196.8 26 191.6C25.7 186.4 22.1 176.3 22.7 171.2C23.3 166 27.4 164.8 29.4 160.7C31.4 156.5 33.5 150.5 34.6 146.3C35.7 142.1 36 140.3 36.2 135.4C36.5 130.5 34.5 121.9 36.1 117.1C37.7 112.3 43 112 45.9 106.5C48.8 101 50.9 91 53.6 83.9C56.3 76.8 60 69.6 62.1 63.8C64.3 58 65.6 53.2 66.5 49.3C67.4 45.4 67.2 43.5 67.6 40.6C68 37.7 68.4 35.5 68.7 31.9C69 28.3 69.7 22.5 69.6 18.7C69.5 14.9 68 12.1 68 9.2C68 6.3 67.7 1.2 69.4 1.1Z"/>
+        <path class="map__route" d="M713.8 324.9Q461.1 313.4 208.4 393.8M208.4 393.8Q373.2 199.2 538 96.6M538 96.6Q422.6 167.6 307.2 330.5M307.2 330.5Q529.1 317.7 751 396.9M751 396.9Q718.1 242.7 685.2 180.5" mask="url(#route-mask)"/>
+        <g class="map__stop map__stop--pilot" transform="translate(713.8 324.9)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P1</text></g><text class="map__label" paint-order="stroke" x="-10" y="-26" text-anchor="middle">Asheville</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(208.4 393.8)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P2</text></g><text class="map__label" paint-order="stroke" x="0" y="38" text-anchor="middle">Tucson</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(538 96.6)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P3</text></g><text class="map__label" paint-order="stroke" x="-18" y="-8" text-anchor="end">Duluth</text></g>
+        <g class="map__stop map__stop--pilot" transform="translate(307.2 330.5)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">P4</text></g><text class="map__label" paint-order="stroke" x="-14" y="-18" text-anchor="end">Santa Fe</text></g>
+        <g class="map__stop map__stop--season" transform="translate(751 396.9)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">01</text></g><text class="map__label" paint-order="stroke" x="-20" y="22" text-anchor="end">Savannah</text></g>
+        <g class="map__stop map__stop--season" transform="translate(685.2 180.5)"><circle class="map__hit" r="34"/><ellipse class="map__shadow" cy="16" rx="13" ry="4.5"/><g class="map__pin"><circle class="map__pulse" r="15"/><circle class="map__ring" r="15"/><circle class="map__dot" r="10"/><text class="map__no" y="4">02</text></g><text class="map__label" paint-order="stroke" x="20" y="24" text-anchor="start">Detroit</text></g>
+        <g class="map__courier" aria-hidden="true"><g class="map__courier-box"><ellipse class="map__courier-shadow" cx="0" cy="13" rx="13" ry="4"/><path d="M0-3 13-9V5L0 11Z" fill="#244536"/><path d="M0-3-13-9V5L0 11Z" fill="#163027"/><path d="M0-15 13-9 0-3-13-9Z" fill="#36614c"/><path d="M-6.5-12 6.5-6M0-15v12" stroke="#d9bc80" stroke-width="1.6"/><path d="M0-3V11" stroke="#b8975a" stroke-width="0.8"/></g></g>
+      </svg>
+      </div></div>
       </div>
     </section>
 
@@ -351,7 +513,7 @@
         </div>
 
         <div class="maker-cards" data-reveal>
-          <article class="maker-card" data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">WHITFIELD PANTRY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
@@ -362,7 +524,7 @@
             </div>
           </article>
 
-          <article class="maker-card" data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">FOGGY HOLLOW HONEY</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
@@ -373,7 +535,7 @@
             </div>
           </article>
 
-          <article class="maker-card" data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
             <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">LAKEWALK WILD RICE</text></svg></div>
             <div class="maker-card__body">
               <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
@@ -396,11 +558,26 @@
           <h2 class="mission__quote" id="mission-title" data-reveal-item>Every box sends a city's small businesses <em>new customers in all fifty states</em>.</h2>
         </div>
         <ul class="mission__list" data-reveal>
-          <li data-reveal-item><b>60%</b><span>of every box price is paid to the makers inside it, at full retail value.</span></li>
+          <li data-reveal-item><b>60%</b><span>of every box price is paid directly to the makers inside it.</span></li>
           <li data-reveal-item><b>100%</b><span>of products keep the maker's own name, label, and story. We never repackage.</span></li>
           <li data-reveal-item><b>1%</b><span>of every box funds a grant for a small business chosen by that month's city.</span></li>
         </ul>
         <p class="next-step" style="border-color: var(--line-dark)"><span>Why we started Marlowby, and how we choose each city.</span><a class="link-arrow" href="about.html">Read our story</a></p>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDING TESTERS (fictional) ============ -->
+    <section class="section band-linen" aria-labelledby="testers-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>From our founding testers</p>
+          <h2 class="title-m" id="testers-title" data-reveal-item>Notes from the first mailboxes</h2>
+        </div>
+        <div class="testers" data-reveal>
+          <figure class="tester" data-reveal-item><blockquote><p>“I opened the Tucson box on a gray Tuesday and had pink pancakes by noon. I have never been to Arizona. Now I am looking at flights.”</p></blockquote><figcaption><b>Renata K.</b><span>Ohio · Pilot P2</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“My dad grew up near Duluth. He put on the hat, smelled the cedar oil, and told us three stories we had never heard.”</p></blockquote><figcaption><b>Jonah and Elise P.</b><span>Oregon · Pilot P3</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“The postcard is the best part. I wrote to the potter in Asheville and she wrote back.”</p></blockquote><figcaption><b>Marguerite D.</b><span>Texas · Pilot P1</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -412,22 +589,44 @@
           <h2 class="title-m" id="plans-title" data-reveal-item>One box a month, three ways to subscribe</h2>
           <p class="lead" data-reveal-item>Every plan includes free shipping, the city postcard, and the maker stories. Prepay to save.</p>
         </div>
-        <div class="plan-teaser" data-reveal>
+<div class="plan-teaser" data-reveal>
           <div class="plan-teaser__card" data-reveal-item>
-            <p class="plan-teaser__name">Monthly</p>
-            <p class="plan-teaser__price"><sup>$</sup>39</p>
-            <p class="plan-teaser__per">per box, billed monthly</p>
+            <h3 class="plan-teaser__name">Monthly</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="39" data-total="39">39</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, billed monthly" data-total="due each month">per box, billed monthly</p>
+            <ul class="plan-teaser__list">
+              <li>5 to 7 local goods</li>
+              <li>One cultural experience</li>
+              <li>City postcard and maker stories</li>
+              <li>Free shipping</li>
+              <li>Skip, pause, or cancel anytime</li>
+            </ul>
+            <a class="btn btn--pine" href="subscribe.html?plan=monthly"><span class="btn__label">Choose Monthly</span></a>
           </div>
           <div class="plan-teaser__card" data-reveal-item>
-            <p class="plan-teaser__name">3-Month</p>
-            <p class="plan-teaser__price"><sup>$</sup>37</p>
-            <p class="plan-teaser__per">per box, $111 every 3 months</p>
+            <h3 class="plan-teaser__name">3-Month</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="37" data-total="111">37</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, $111 every 3 months" data-total="prepaid for 3 boxes, save $6">per box, $111 every 3 months</p>
+            <ul class="plan-teaser__list">
+              <li>Everything in Monthly</li>
+              <li>Three cities, one payment</li>
+              <li>Price locked for all 3 boxes</li>
+              <li>A great length for a gift</li>
+            </ul>
+            <a class="btn btn--pine" href="subscribe.html?plan=3"><span class="btn__label">Choose 3-Month</span></a>
           </div>
           <div class="plan-teaser__card plan-teaser__card--best" data-reveal-item>
             <p class="plan-teaser__flag">Best value · Save $60</p>
-            <p class="plan-teaser__name">12-Month</p>
-            <p class="plan-teaser__price"><sup>$</sup>34</p>
-            <p class="plan-teaser__per">per box, $408 prepaid once</p>
+            <h3 class="plan-teaser__name">12-Month</h3>
+            <p class="plan-teaser__price"><sup>$</sup><span data-price data-per="34" data-total="408">34</span></p>
+            <p class="plan-teaser__per" data-note data-per="per box, $408 prepaid once" data-total="prepaid for 12 boxes, save $60">per box, $408 prepaid once</p>
+            <ul class="plan-teaser__list">
+              <li>Everything in 3-Month</li>
+              <li>A full year of cities</li>
+              <li>Keepsake postcard album</li>
+              <li>First look at each new city</li>
+            </ul>
+            <a class="btn" href="subscribe.html?plan=12"><span class="btn__label">Choose 12-Month</span></a>
           </div>
         </div>
         <div class="plan-teaser-foot">
@@ -436,7 +635,7 @@
       </div>
     </section>
 
-    <!-- ============ 9. FINAL CALL TO ACTION ============ -->
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
     <section class="section band-dark final-cta" aria-labelledby="cta-title">
       <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
       <div class="container final-cta__inner" data-reveal>
@@ -486,6 +685,7 @@
             <li><a href="about.html">About &amp; Mission</a></li>
             <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
             <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+            <li><a href="ai-usage.html">AI Usage Log</a></li>
           </ul>
         </div>
       </div>
@@ -519,5 +719,10 @@
   <script src="vendor/lenis/lenis.min.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/fx/route-map.js" defer></script>
+  <script src="js/fx/flipboard.js" defer></script>
+  <script src="js/fx/postcards.js" defer></script>
+  <script src="js/fx/step-box.js" defer></script>
+  <script src="js/fx/storefronts.js" defer></script>
 </body>
 </html>

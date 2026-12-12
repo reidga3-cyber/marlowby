@@ -1,0 +1,307 @@
+---
+title: Marlowby | Explore Your City, One Box at a Time
+description: Marlowby is a monthly subscription box of local goods, small-business products, and cultural experiences from a different U.S. city. Launching spring 2027.
+storefronts: yes
+script: fx/route-map fx/flipboard fx/postcards fx/step-box fx/storefronts
+---
+
+    <!-- ============ 1. HERO: the 3D Marlowby box ============ -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero__track" data-hero-track>
+        <div class="hero__stage">
+          <!-- Decorative depth layers; each data-depth value moves at its own speed -->
+          <div class="hero__layers" aria-hidden="true">
+            <div class="hero__cone" data-depth="0.15"></div>
+            <div class="hero__numeral" data-depth="0.6">01</div>
+            <div class="hero__frame" data-depth="0.04"></div>
+            <div class="hero__coords" data-depth="0.25">32.0809° N · 81.0912° W · Savannah</div>
+          </div>
+
+          <div class="container hero__grid">
+            <div class="hero__copy">
+              <p class="eyebrow">Launching spring 2027</p>
+              <h1 class="hero__title" id="hero-title">Explore your city, <em>one box</em> at a time.</h1>
+              <p class="lead">Every month, Marlowby sends a hand-packed box of goods, flavors, and experiences from the small businesses of a different American city.</p>
+              <div class="hero__actions">
+                <a class="btn" href="plans.html" data-magnetic><span class="btn__label">Choose your plan</span></a>
+                <a class="btn btn--ghost" href="box.html" data-magnetic><span class="btn__label">Peek inside Box No. 01</span></a>
+              </div>
+              <p class="hero__meta"><span>Free shipping</span><span>Skip or pause anytime</span><span>21 local makers</span></p>
+            </div>
+
+            <!-- Hand-drawn SVG box: shown until the 3D box loads, and always shown
+                 if JavaScript or WebGL is unavailable or reduced motion is on -->
+            <div class="hero__visual">
+              <svg class="hero__fallback" viewBox="0 0 400 320" role="img" aria-labelledby="fallback-title">
+                <title id="fallback-title">A forest-green Marlowby box tied with a gold ribbon and a red wax seal, with city postcards floating above it</title>
+                <defs>
+                  <linearGradient id="fb-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36614c"/><stop offset="1" stop-color="#1f3a2e"/></linearGradient>
+                  <linearGradient id="fb-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3328"/><stop offset="1" stop-color="#11241b"/></linearGradient>
+                  <linearGradient id="fb-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244536"/><stop offset="1" stop-color="#183026"/></linearGradient>
+                  <radialGradient id="fb-shadow"><stop offset="0" stop-color="#000" stop-opacity="0.5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+                </defs>
+                <ellipse cx="200" cy="278" rx="175" ry="30" fill="url(#fb-shadow)"/>
+                <!-- floating postcards -->
+                <g transform="rotate(-10 70 40)"><rect x="22" y="12" width="92" height="62" fill="#fbf7ee"/><rect x="27" y="17" width="82" height="52" fill="#e9c39a"/><path d="M27 52q20-10 41-4t41-2v23H27Z" fill="#2f4a36"/><circle cx="92" cy="30" r="6" fill="#fff2d2"/></g>
+                <g transform="rotate(8 330 36)"><rect x="286" y="8" width="92" height="62" fill="#fbf7ee"/><rect x="291" y="13" width="82" height="52" fill="#b4d3d1"/><path d="M291 46q20-8 41-3t41-1v23h-82Z" fill="#24545b"/><path d="M302 44V26h4v18M354 44V26h4v18M300 24h60v3h-60Z" fill="#24545b"/></g>
+                <!-- body -->
+                <path d="M60 128 200 178v92L60 220Z" fill="url(#fb-left)" stroke="#b8975a" stroke-width="0.8"/>
+                <path d="M200 178 340 128v92l-140 50Z" fill="url(#fb-right)" stroke="#b8975a" stroke-width="0.8"/>
+                <!-- lid -->
+                <path d="M60 110 200 160v18L60 128Z" fill="#1c372b" stroke="#b8975a" stroke-width="0.8"/>
+                <path d="M200 160 340 110v18l-140 50Z" fill="#264a3a" stroke="#b8975a" stroke-width="0.8"/>
+                <path d="M200 60 340 110 200 160 60 110Z" fill="url(#fb-top)" stroke="#b8975a" stroke-width="0.8"/>
+                <path d="M200 72 316 112 200 152 84 112Z" fill="none" stroke="#b8975a" stroke-width="0.6" opacity="0.6"/>
+                <!-- ribbon -->
+                <path d="M277 87.5 291 92.5 151 142.5 137 137.5Z" fill="#c9a462"/>
+                <path d="M137 137.5 151 142.5v110l-14-5Z" fill="#a8873f"/>
+                <!-- kraft shipping label -->
+                <path d="M228 195.6 312 165.6V207l-84 30Z" fill="#e6d3ad"/>
+                <path d="M239 208 301 188.6M239 220 301 200.6M239 228 280 213.5" stroke="#234536" stroke-width="2"/>
+                <!-- wax seal -->
+                <ellipse cx="186" cy="127" rx="17" ry="10" fill="#7a2622"/>
+                <ellipse cx="186" cy="125" rx="13" ry="7.5" fill="#8e2f2a" stroke="#c46a5c" stroke-width="0.8"/>
+                <path d="M180 128v-6l6 3.5 6-3.5v6" fill="none" stroke="#f0c9bc" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- These appear only while the 3D scene is running -->
+          <div class="hero__callouts" aria-hidden="true"></div>
+          <p class="hero__reveal" aria-hidden="true"><small>Inside Box No. 01 · Savannah, Georgia</small>Six finds from six local makers, plus a postcard from the city.</p>
+          <div class="hero__hint" aria-hidden="true">Scroll to open the box</div>
+          <div class="hero__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. WHAT IS MARLOWBY ============ -->
+    <section class="section band-paper intro" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="intro__grid" data-reveal>
+          <div data-reveal-item>
+            <p class="eyebrow">What is Marlowby?</p>
+            <h2 class="title-l" id="intro-title">A different American city arrives at your door <em>every month</em>.</h2>
+          </div>
+          <div class="intro__body" data-reveal-item>
+            <p class="lead">Each Marlowby box is built around one city. We spend weeks there, meeting the bakers, roasters, potters, and storytellers who give the place its character, and we pack their best work into a single box.</p>
+            <p>Inside you'll find five to seven local goods, a cultural experience you can enjoy from home, and a postcard with the stories behind every maker. Explore a new city each month, or rediscover your own.</p>
+            <a class="link-arrow" href="how-it-works.html">See how Marlowby works</a>
+          </div>
+        </div>
+        <div class="intro__stats" data-reveal data-flipboard-group>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>21</b><span>local makers featured so far</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>4</b><span>pilot boxes shipped to 200 founding testers</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>6</b><span>cities on the route so far</span></p>
+          <p class="intro__stat" data-reveal-item><b data-flipboard>$34</b><span>per box with a 12-month plan</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. HOW IT WORKS (a real sequence, so numbers are meaningful) ============ -->
+    <section class="section band-linen" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>How it works</p>
+          <h2 class="title-m" id="steps-title" data-reveal-item>Three steps from your mailbox to Main Street</h2>
+        </div>
+        <div class="steps-wrap" data-step-box>
+        <!-- Dotted route that draws itself between the steps -->
+        <svg class="steps__route" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M40 30 C 200 -10, 330 70, 500 30 S 800 -10, 960 30"/></svg>
+        <ol class="steps" data-reveal>
+          <li class="steps__item" data-reveal-item>
+            <div class="steps__icon"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="2"/><path d="M10 24h44"/><path class="accent" d="M22 38l6 6 12-14"/><circle class="fill-gold" cx="46" cy="19" r="2"/></svg></div>
+            <h3>Pick a plan</h3>
+            <p>Go month to month, or prepay for three or twelve months and save up to 13%.</p>
+          </li>
+          <li class="steps__item" data-reveal-item>
+            <div class="steps__icon"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 54 20 32 30 10 20Z"/><path d="M10 20v24l22 10 22-10V20"/><path d="M32 30v24"/><path class="accent" d="M21 15l22 10v9"/></svg></div>
+            <h3>Get your city box</h3>
+            <p>Your box ships free in the first week of each month, packed with goods from one featured city.</p>
+          </li>
+          <li class="steps__item" data-reveal-item>
+            <div class="steps__icon"><svg class="line-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30v24h40V30"/><path class="accent" d="M8 30l6-12h36l6 12Z"/><path d="M8 30c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6"/><rect x="18" y="40" width="10" height="14"/><rect x="34" y="40" width="12" height="8"/></svg></div>
+            <h3>Discover the makers</h3>
+            <p>Read their stories, try their work, and reorder favorites straight from the small businesses that made them.</p>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. BOX No. 01 ============ -->
+    <section class="section band-dark box-band" aria-labelledby="box-title">
+      <div class="container box-band__grid">
+        <div class="box-band__intro" data-reveal>
+          <p class="eyebrow" data-reveal-item>Box No. 01 · Ships March 2027</p>
+          <h2 class="title-l" id="box-title" data-reveal-item>First stop: <em>Savannah, Georgia</em></h2>
+          <p class="lead" data-reveal-item>Live oaks, moss-draped squares, and a food scene built on Lowcountry tradition. Our first box brings you six Savannah makers, from a third-generation preserve kitchen to a historian who leads walking tours after dark.</p>
+          <a class="btn" href="box.html" data-magnetic data-reveal-item><span class="btn__label">Unbox it item by item</span></a>
+        </div>
+        <ul class="box-band__items" data-reveal>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="16" width="20" height="24" rx="4"/><rect class="accent" x="13" y="9" width="22" height="7" rx="1"/><path d="M14 25h20M14 33h20"/></svg>
+            <div><b>Peach &amp; Vanilla Bean Preserves</b><span>Whitfield Pantry</span></div><em>9 oz jar</em>
+          </li>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 13h20l3 28H11Z"/><path class="accent" d="M14 13l3-5h14l3 5"/><circle cx="24" cy="27" r="5"/></svg>
+            <div><b>Chicory Morning Blend Coffee</b><span>Forsyth Lane Roasters</span></div><em>12 oz bag</em>
+          </li>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="21" width="24" height="19" rx="2"/><path d="M12 27h24"/><path class="accent" d="M24 21v-5M24 7c-3 3-3 6 0 8 3-2 3-5 0-8Z"/></svg>
+            <div><b>Magnolia &amp; Cedar Candle</b><span>Lantern &amp; Lark</span></div><em>Hand-poured</em>
+          </li>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="18" rx="14" ry="5"/><path d="M10 18v12c0 3 6 5 14 5s14-2 14-5V18"/><path class="accent" d="M19 17h1M24 16h1M28 18h1"/></svg>
+            <div><b>Benne Wafer Cookies</b><span>Odalie's Sweet Shop</span></div><em>Tin of 24</em>
+          </li>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12l10-4 12 4 10-4v28l-10 4-12-4-10 4Z"/><path d="M18 8v28M30 12v28"/><path class="accent" d="M12 25c4-4 8 4 12 0s8-6 12-2"/></svg>
+            <div><b>Letterpress Squares Map</b><span>Tidewater Paper Co.</span></div><em>8 × 10 in</em>
+          </li>
+          <li class="box-band__item" data-reveal-item>
+            <svg class="line-art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32v6a3 3 0 0 0 0 6v6H8v-6a3 3 0 0 0 0-6Z"/><path class="accent" d="M18 22v6M22 20v10M26 23v4M30 21v8"/></svg>
+            <div><b>Squares After Dark Audio Walk</b><span>Hollis Walking Tours</span></div><em>Experience</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5. FEATURED CITIES: tilting postcards ============ -->
+    <section class="section band-paper cities-feature" aria-labelledby="cities-title">
+      <div class="container">
+        <div class="cities-feature__head" data-reveal>
+          <div class="section-head" data-reveal-item>
+            <p class="eyebrow">Featured cities</p>
+            <h2 class="title-m" id="cities-title">Postcards from every stop so far</h2>
+            <p class="lead">Four pilot cities tested the idea in 2026. Savannah and Detroit open our first official season.</p>
+          </div>
+          <a class="link-arrow" href="cities.html" data-reveal-item>See the full map</a>
+        </div>
+
+        <div class="postcard-grid" data-deal>
+          {{> postcard-savannah}}
+
+          {{> postcard-detroit}}
+
+          {{> postcard-asheville}}
+
+          {{> postcard-tucson}}
+
+          {{> postcard-duluth}}
+
+          {{> postcard-santa-fe}}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAP TEASER ============ -->
+    <section class="section band-dark map-teaser" aria-labelledby="map-teaser-title">
+      <div class="container map-teaser__grid" data-reveal>
+        <div class="gift__copy" data-reveal-item>
+          <p class="eyebrow">The route</p>
+          <h2 class="title-l" id="map-teaser-title">Six cities, <em>one</em> dotted line.</h2>
+          <p class="lead">Follow the route from the Blue Ridge to the Great Lakes, and see where the next box is headed.</p>
+          <a class="btn" href="cities.html#map" data-magnetic><span class="btn__label">Explore the map</span></a>
+        </div>
+        <div data-reveal-item>{{map teaser}}</div>
+      </div>
+    </section>
+
+    <!-- ============ 6. MEET THE MAKERS ============ -->
+    <section class="section band-linen" aria-labelledby="makers-title">
+      <div class="container">
+        <div class="cities-feature__head" data-reveal>
+          <div class="section-head" data-reveal-item>
+            <p class="eyebrow">Meet the makers</p>
+            <h2 class="title-m" id="makers-title">Every product has a person behind it</h2>
+            <p class="lead">We only work with independent, locally owned businesses. Their names and stories stay on everything they make.</p>
+          </div>
+          <a class="link-arrow" href="makers.html" data-reveal-item>Meet all 21 makers</a>
+        </div>
+
+        <div class="maker-cards" data-reveal>
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #ead9bb; --awning: #5e7a4f; --trim: #2f4a36; --maker-sky: #f2dcc0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">WHITFIELD PANTRY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Savannah, Georgia · Box No. 01</p>
+              <h3 class="maker-card__name">Whitfield Pantry</h3>
+              <p class="maker-card__quote">“My grandmother put up peaches every July. Now a jar of hers goes to every state.”</p>
+              <p class="maker-card__product">Mae Whitfield, Peach &amp; Vanilla Bean Preserves</p>
+              <a class="link-arrow" href="makers.html#whitfield-pantry">Read Mae's story</a>
+            </div>
+          </article>
+
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #dfe4e2; --awning: #c99a3c; --trim: #3f5a72; --maker-sky: #e3e8e0">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">FOGGY HOLLOW HONEY</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Asheville, North Carolina · Pilot P1</p>
+              <h3 class="maker-card__name">Foggy Hollow Honey</h3>
+              <p class="maker-card__quote">“Sourwood trees bloom for about six weeks a year. We bottle every drop by hand.”</p>
+              <p class="maker-card__product">Walt and Ellie Moss, Sourwood Honey</p>
+              <a class="link-arrow" href="makers.html#foggy-hollow-honey">Read their story</a>
+            </div>
+          </article>
+
+          <article class="maker-card" data-tilt data-reveal-item style="--wall: #e6ddcf; --awning: #2f6f78; --trim: #24545b; --maker-sky: #dcebea">
+            <div class="maker-card__art" aria-hidden="true"><svg viewBox="0 0 320 240"><use href="#storefront"/><text x="160" y="93" text-anchor="middle" fill="#f6efe1" font-family="Bodoni Moda, Georgia, serif" font-size="12" letter-spacing="2" textLength="172" lengthAdjust="spacingAndGlyphs">LAKEWALK WILD RICE</text></svg></div>
+            <div class="maker-card__body">
+              <p class="maker-card__where">Duluth, Minnesota · Pilot P3</p>
+              <h3 class="maker-card__name">Lakewalk Wild Rice Co.</h3>
+              <p class="maker-card__quote">“We harvest by canoe, the slow way. Marlowby lets us tell that story to the whole country.”</p>
+              <p class="maker-card__product">Anna Lindqvist, Hand-Harvested Wild Rice</p>
+              <a class="link-arrow" href="makers.html#lakewalk-wild-rice">Read Anna's story</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. MISSION ============ -->
+    <section class="section band-dark mission" aria-labelledby="mission-title">
+      <svg class="mission__seal" viewBox="0 0 40 40" aria-hidden="true" data-parallax="0.3"><circle cx="20" cy="20" r="19.5" fill="none" stroke="#d9bc80" stroke-width="0.3"/><circle cx="20" cy="20" r="17" fill="none" stroke="#d9bc80" stroke-width="0.3" stroke-dasharray="0.6 1.2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#d9bc80" stroke-width="0.3"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="0.5"/></svg>
+      <div class="container">
+        <div data-reveal>
+          <p class="eyebrow" data-reveal-item>Our mission</p>
+          <h2 class="mission__quote" id="mission-title" data-reveal-item>Every box sends a city's small businesses <em>new customers in all fifty states</em>.</h2>
+        </div>
+        <ul class="mission__list" data-reveal>
+          <li data-reveal-item><b>60%</b><span>of every box price is paid directly to the makers inside it.</span></li>
+          <li data-reveal-item><b>100%</b><span>of products keep the maker's own name, label, and story. We never repackage.</span></li>
+          <li data-reveal-item><b>1%</b><span>of every box funds a grant for a small business chosen by that month's city.</span></li>
+        </ul>
+        <p class="next-step" style="border-color: var(--line-dark)"><span>Why we started Marlowby, and how we choose each city.</span><a class="link-arrow" href="about.html">Read our story</a></p>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDING TESTERS (fictional) ============ -->
+    <section class="section band-linen" aria-labelledby="testers-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>From our founding testers</p>
+          <h2 class="title-m" id="testers-title" data-reveal-item>Notes from the first mailboxes</h2>
+        </div>
+        <div class="testers" data-reveal>
+          <figure class="tester" data-reveal-item><blockquote><p>“I opened the Tucson box on a gray Tuesday and had pink pancakes by noon. I have never been to Arizona. Now I am looking at flights.”</p></blockquote><figcaption><b>Renata K.</b><span>Ohio · Pilot P2</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“My dad grew up near Duluth. He put on the hat, smelled the cedar oil, and told us three stories we had never heard.”</p></blockquote><figcaption><b>Jonah and Elise P.</b><span>Oregon · Pilot P3</span></figcaption></figure>
+          <figure class="tester" data-reveal-item><blockquote><p>“The postcard is the best part. I wrote to the potter in Asheville and she wrote back.”</p></blockquote><figcaption><b>Marguerite D.</b><span>Texas · Pilot P1</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. PLANS TEASER ============ -->
+    <section class="section band-paper" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>Plans</p>
+          <h2 class="title-m" id="plans-title" data-reveal-item>One box a month, three ways to subscribe</h2>
+          <p class="lead" data-reveal-item>Every plan includes free shipping, the city postcard, and the maker stories. Prepay to save.</p>
+        </div>
+{{> plan-cards}}
+        <div class="plan-teaser-foot">
+          <a class="btn btn--pine" href="plans.html" data-magnetic><span class="btn__label">Compare plans</span></a>
+        </div>
+      </div>
+    </section>
+
+{{> cta}}

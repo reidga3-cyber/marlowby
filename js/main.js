@@ -11,6 +11,8 @@
      3. Smooth scrolling (Lenis) + GSAP scroll animations
      4. Magnetic buttons
      5. 3D tilt cards
+     6. Lazy-load the 3D hero
+     7. Shared helpers for the effects in js/fx/
    ============================================================= */
 (function () {
   'use strict';
@@ -27,22 +29,36 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
 
-  function setMenu(open) {
+  // animate is true only when the visitor opens or closes the menu themselves
+  function setMenu(open, animate) {
+    nav.classList.toggle('is-animated', !!animate);
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    var firstLink = nav.querySelector('a');
+    toggle.addEventListener('click', function (e) {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      setMenu(open, true);
+      // Opened with Enter or Space (detail is 0): step straight into the menu
+      if (open && e.detail === 0) firstLink.focus();
+    });
+    // While the menu is open, Tab loops through the header instead of
+    // wandering into the page hidden behind the menu
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey && nav.classList.contains('is-open')) { e.preventDefault(); firstLink.focus(); }
+    });
+    firstLink.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && e.shiftKey && nav.classList.contains('is-open')) { e.preventDefault(); toggle.focus(); }
     });
     // Escape closes the menu and returns focus to the button
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false, true); toggle.focus(); }
     });
-    // Close the menu if the screen grows to desktop width
-    window.matchMedia('(min-width: 64em)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
+    // Close the menu (with no fade) if the screen grows to desktop width
+    window.matchMedia('(min-width: 75em)').addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
   }
 
   /* -----------------------------------------------------------
@@ -110,6 +126,10 @@
 
     openBtn.addEventListener('click', openSearch);
     input.addEventListener('input', render);
+    // Some browsers use Escape to clear a search box first. Ours always closes.
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSearch(); }
+    });
     dialog.querySelector('.search__close').addEventListener('click', closeSearch);
     // Clicking the dark backdrop (outside the box) closes search
     dialog.addEventListener('click', function (e) { if (e.target === dialog) closeSearch(); });
@@ -134,6 +154,26 @@
   var hasGsap = window.gsap && window.ScrollTrigger;
   if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
 
+  /* -----------------------------------------------------------
+     7. Shared helpers for the effects in js/fx/ (set up early so
+     those files can use them). Every effect follows two rules:
+       - motionOK is false with reduced motion or if GSAP failed
+         to load; effects then leave the finished picture alone.
+       - playOnce() runs an animation the first time its section
+         scrolls into view, and never again on this page view.
+     ----------------------------------------------------------- */
+  window.Marlowby = {
+    motionOK: !!hasGsap && !reduceMotion,
+    finePointer: finePointer,
+    playOnce: function (el, play, start) {
+      var done = false;
+      var go = function () { if (!done) { done = true; play(); } };
+      // Fires on the way down, or on the way back up if the page
+      // was opened further down (for example from a #link).
+      window.ScrollTrigger.create({ trigger: el, start: start || 'top 80%', end: 'bottom top', once: true, onEnter: go, onEnterBack: go });
+    }
+  };
+
   if (!reduceMotion && window.Lenis) {
     var lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -80 } });
     window.marlowbyLenis = lenis;
@@ -156,17 +196,9 @@
       var items = el.querySelectorAll('[data-reveal-item]');
       gsap.from(items.length ? items : el, {
         y: 48, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12,
+        clearProps: 'transform,opacity', // hand control back to the CSS (hover lifts and tilts)
         scrollTrigger: { trigger: el, start: 'top 85%', once: true }
       });
-    });
-
-    // [data-deal]: postcards fly in from a fanned stack, tied to scroll
-    gsap.utils.toArray('[data-deal]').forEach(function (group) {
-      var cards = group.querySelectorAll('.postcard');
-      gsap.fromTo(cards,
-        { y: 160, rotation: function (i) { return (i % 2 ? 1 : -1) * (6 + (i % 3) * 4); }, x: function (i) { return window.innerWidth < 768 ? 0 : (i - (cards.length - 1) / 2) * -40; } },
-        { y: 0, rotation: 0, x: 0, ease: 'none', stagger: 0.05,
-          scrollTrigger: { trigger: group, start: 'top 95%', end: 'top 40%', scrub: 0.8 } });
     });
 
     // [data-draw]: SVG paths draw themselves as you scroll (the route lines)

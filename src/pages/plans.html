@@ -1,0 +1,87 @@
+---
+title: Plans and Pricing | Marlowby
+description: Compare Marlowby plans: Monthly at $39, 3-Month at $37 a box, or 12-Month at $34 a box. Free shipping on every plan.
+script: plans
+---
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Plans and pricing</p>
+          <h1 class="title-xl" id="page-title">One box a month, <em>three ways</em> to travel.</h1>
+          <p class="lead">Every plan brings you the same carefully packed city box with free shipping. Prepay and each box costs less.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><rect x="70" y="100" width="220" height="140" fill="#264a3a" stroke="#b8975a"/><rect x="58" y="76" width="244" height="40" fill="#2c5240" stroke="#b8975a"/><path d="M164 76h32v164h-32Z" fill="#c9a462"/><path d="M180 76C150 20 92 26 106 58c8 18 46 18 74 18ZM180 76c30-56 88-50 74-18-8 18-46 18-74 18Z" fill="#c9a462" stroke="#a8873f" stroke-width="2"/><circle cx="180" cy="76" r="13" fill="#8e2f2a"/><g transform="translate(70 50) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">FREE</text><text y="14" text-anchor="middle" class="art-mono">SHIPPING</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-reveal-item>Choose a plan</p>
+          <h2 class="title-m" id="plans-title" data-reveal-item>Pick the trip that suits you</h2>
+        </div>
+        <div class="toggle" role="group" aria-label="Show prices as">
+          <button type="button" data-price-mode="per" aria-pressed="true">Monthly cost</button>
+          <button type="button" data-price-mode="total" aria-pressed="false">Prepaid total</button>
+        </div>
+{{> plan-cards}}
+      </div>
+    </section>
+
+    <section class="section band-linen" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-reveal-item>What’s included</p>
+          <h2 class="title-m" id="compare-title" data-reveal-item>Compare every plan</h2>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+          <table class="compare">
+            <thead><tr><th scope="col">Feature</th><th scope="col">Monthly</th><th scope="col">3-Month</th><th scope="col">12-Month</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Price per box</th><td>$39</td><td>$37</td><td>$34</td></tr>
+              <tr><th scope="row">You pay</th><td>$39 a month</td><td>$111 every 3 months</td><td>$408 once</td></tr>
+              <tr><th scope="row">You save</th><td>Flexible</td><td>$6</td><td>$60</td></tr>
+              <tr><th scope="row">5 to 7 local goods</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">One cultural experience</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">City postcard and maker stories</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Free shipping to all 50 states</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Skip or pause a box</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Locked price</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Keepsake postcard album</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">First look at each new city</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark gift" id="gift" aria-labelledby="gift-title">
+      <div class="container gift__grid" data-reveal>
+        <div class="gift__copy" data-reveal-item>
+          <p class="eyebrow">Give a gift</p>
+          <h2 class="title-l" id="gift-title">Send someone <em>somewhere</em>.</h2>
+          <p class="lead">For the friend who always asks where you bought that. Choose a length, write a note, and we will copy it by hand onto a Savannah postcard.</p>
+          <p>Gift boxes never include a price or a receipt, and gift plans end on their own when the last box ships.</p>
+        </div>
+        <ul class="gift__list" data-reveal-item>
+          <li><b>One box</b><span>A single city, $39</span><a class="link-arrow" href="subscribe.html?plan=monthly&amp;gift=1">Give one box</a></li>
+          <li><b>Three boxes</b><span>A season of cities, $111</span><a class="link-arrow" href="subscribe.html?plan=3&amp;gift=1">Give three boxes</a></li>
+          <li><b>Twelve boxes</b><span>A whole year away, $408</span><a class="link-arrow" href="subscribe.html?plan=12&amp;gift=1">Give twelve boxes</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="plan-faq-title">
+      <div class="container container--narrow">
+        <div class="section-head"><p class="eyebrow">Plan questions</p><h2 class="title-m" id="plan-faq-title">Good to know before you go</h2></div>
+        <div class="faq" data-reveal>
+          <details class="faq__item" data-reveal-item><summary><h3>Can I switch plans later?</h3></summary><p>Yes. Change plans whenever you like, and the new price starts with your next box or your next prepaid term.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>What happens if I skip a month?</h3></summary><p>Monthly members are not charged for a skipped box. On a prepaid plan, the box you skip moves to the end of your term, so you never lose one.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>Do plans renew on their own?</h3></summary><p>Monthly and 3-Month plans renew until you cancel. The 12-Month plan and all gift plans end on their own, and we will write before your last box.</p></details>
+          <details class="faq__item" data-reveal-item><summary><h3>Is shipping really free?</h3></summary><p>Yes, to all 50 states, on every plan.</p></details>
+        </div>
+        <p class="next-step"><span>Questions about boxes, shipping, or makers?</span><a class="link-arrow" href="how-it-works.html#faq">Read the full FAQ</a></p>
+      </div>
+    </section>
+{{> cta}}

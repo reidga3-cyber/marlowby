@@ -1,0 +1,49 @@
+---
+title: Cities | Marlowby
+description: Explore the Marlowby map: six U.S. cities with fun facts, local makers, and original postcards.
+script: cities fx/route-map
+---
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">Cities</p>
+          <h1 class="title-xl" id="page-title">Six stops, and the road is <em>open</em>.</h1>
+          <p class="lead">Four pilot cities tested the idea in 2026. Savannah and Detroit open our first official season in 2027.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="translate(20 60) rotate(-12)"><rect width="150" height="100" fill="#fbf7ee"/><rect x="7" y="7" width="136" height="86" fill="#e9c39a"/><circle cx="110" cy="32" r="11" fill="#fff2d2"/><path d="M7 64q34-18 68-6t68-8V93H7Z" fill="#93a67c"/><path d="M7 76q40-12 70 0t66-6V93H7Z" fill="#2f4a36"/></g><g transform="translate(170 30) rotate(8)"><rect width="150" height="100" fill="#fbf7ee"/><rect x="7" y="7" width="136" height="86" fill="#b4d3d1"/><circle cx="110" cy="32" r="11" fill="#fff2d2"/><path d="M7 64q34-18 68-6t68-8V93H7Z" fill="#7faeb0"/><path d="M7 76q40-12 70 0t66-6V93H7Z" fill="#24545b"/></g><g transform="translate(96 140) rotate(-3)"><rect width="180" height="118" fill="#fbf7ee"/><rect x="7" y="7" width="166" height="104" fill="#e8b49a"/><circle cx="140" cy="32" r="11" fill="#fff2d2"/><path d="M7 82q34-18 68-6t68-8V111H7Z" fill="#b9798f"/><path d="M7 94q40-12 70 0t66-6V111H7Z" fill="#6a3f5d"/></g><g transform="translate(316 226) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">SIX</text><text y="14" text-anchor="middle" class="art-mono">CITIES</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-linen" id="map" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-reveal-item>The route so far</p>
+          <h2 class="title-m" id="map-title" data-reveal-item>Point at a pin, or pick one to visit</h2>
+        </div>
+        <div class="toggle toggle--left" role="group" aria-label="Show stops on the map">
+          <button type="button" data-map-filter="all" aria-pressed="true">All stops</button>
+          <button type="button" data-map-filter="pilot" aria-pressed="false">2026 pilots</button>
+          <button type="button" data-map-filter="season" aria-pressed="false">Season one</button>
+        </div>
+        <div class="map-layout">
+          <div class="map-frame">
+      {{map full}}
+          </div>
+          <div class="map-panel" data-map-panel aria-live="polite">
+            <p class="eyebrow" data-map-kicker>Box No. 01 · Ships March 2027</p>
+            <p class="title-s" data-map-name>Savannah, Georgia</p>
+            <p data-map-blurb>Live oaks, moss-draped squares, peach preserves, and a guided walk through the historic district.</p>
+            <a class="link-arrow" href="#savannah" data-map-link>Explore Savannah</a>
+          </div>
+        </div>
+        <nav class="chips" aria-label="Jump to a city"><ul><li><a href="#savannah">Savannah</a></li><li><a href="#detroit">Detroit</a></li><li><a href="#asheville">Asheville</a></li><li><a href="#tucson">Tucson</a></li><li><a href="#duluth">Duluth</a></li><li><a href="#santa-fe">Santa Fe</a></li></ul></nav>
+      </div>
+    </section>
+    {{city savannah}}
+    {{city detroit}}
+    {{city asheville}}
+    {{city tucson}}
+    {{city duluth}}
+    {{city santa-fe}}
+{{> cta}}

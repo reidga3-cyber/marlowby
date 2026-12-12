@@ -22,8 +22,8 @@
   &__stat {
     display: grid;
     gap: 0.35rem;
-    b { font-family: var(--font-display); font-size: var(--step-4); font-weight: 400; line-height: 1; color: var(--pine-800); font-variant-numeric: lining-nums; }
-    span { color: var(--ink-soft); font-size: var(--step--1); max-width: 20ch; }
+    b { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; line-height: 1; color: var(--pine-800); font-variant-numeric: lining-nums; }
+    > span { color: var(--ink-soft); font-size: var(--step--1); max-width: 20ch; }
   }
 }
 
@@ -130,7 +130,7 @@
     border-bottom: 1px solid var(--line-dark);
 
     svg { width: 2.6rem; height: 2.6rem; }
-    b { display: block; font-family: var(--font-display); font-size: var(--step-1); font-weight: 400; line-height: 1.2; }
+    b { display: block; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
     span { font-size: var(--step--1); color: var(--cream-soft); }
     em { @include label; font-style: normal; font-size: 0.68rem; color: var(--gold-light); text-align: right; }
   }
@@ -159,12 +159,19 @@
 }
 
 .maker-card {
+  --mx: 0;
+  --my: 0;
   display: grid;
   grid-template-rows: auto 1fr;
   background: var(--paper);
   border: 1px solid var(--line);
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
-  &:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+  // Lift, plus a gentle 3D lean toward the mouse (main.js writes --mx and --my)
+  &:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(calc(var(--my) * -4deg)) rotateY(calc(var(--mx) * 5deg));
+    box-shadow: var(--shadow-card);
+  }
+  &.is-tilting { transition-duration: 0.15s, 0.5s; }
 
   &__art {
     position: relative;
@@ -178,7 +185,7 @@
   &__body { display: grid; gap: var(--space-xs); padding: var(--space-m); align-content: start; }
   &__where { @include label; font-size: 0.7rem; color: var(--gold-ink); }
   &__name { font-size: var(--step-2); }
-  &__quote { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.35; color: var(--ink); margin-block: var(--space-xs); }
+  &__quote { font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: var(--step-1); line-height: 1.35; color: var(--ink); margin-block: var(--space-xs); }
   &__product { font-size: var(--step--1); color: var(--ink-soft); }
   &__body .link-arrow { margin-top: var(--space-xs); justify-self: start; font-size: var(--step--1); }
 }
@@ -190,7 +197,7 @@
   &__quote {
     max-width: 22ch;
     font-size: var(--step-4);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.08;
     em { font-style: italic; color: var(--gold-light); }
   }
@@ -202,7 +209,7 @@
     @include up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   &__list li { display: grid; gap: var(--space-xs); padding-top: var(--space-m); border-top: 1px solid var(--line-dark); }
-  &__list b { font-family: var(--font-display); font-size: var(--step-3); font-weight: 400; color: var(--gold-light); line-height: 1; }
+  &__list b { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; color: var(--gold-light); line-height: 1; }
   &__list span { color: var(--cream-soft); }
   &__seal {
     position: absolute;
@@ -253,7 +260,7 @@
     white-space: nowrap;
   }
   &__name { @include label; color: var(--gold-ink); }
-  &__price { font-family: var(--font-display); font-size: var(--step-5); line-height: 1; font-weight: 400; font-variant-numeric: lining-nums;
+  &__price { font-family: var(--font-display); font-size: var(--step-5); line-height: 1; font-weight: 600; font-variant-numeric: lining-nums;
     sup { font-size: 0.4em; vertical-align: 0.9em; margin-right: 0.08em; }
   }
   &__per { color: var(--ink-soft); font-size: var(--step--1); }

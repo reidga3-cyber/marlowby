@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About and Mission | Marlowby</title>
+  <meta name="description" content="Why Marlowby exists: to send small businesses new customers in all fifty states, one city box at a time.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="About and Mission | Marlowby">
+  <meta property="og:description" content="Why Marlowby exists: to send small businesses new customers in all fifty states, one city box at a time.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reusable storefront drawings for the maker cards. Colors come from CSS variables.
+       Two CSS variables drive the "opening up" animation (js/fx/storefronts.js):
+       "roll" (0 = awning rolled up, 1 = rolled down) and "lit" (0 = lights off, 1 = on).
+       Both default to 1, so without animation the shop is simply open. -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="storefront" viewBox="0 0 320 240">
+      <rect x="0" y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <rect x="40" y="24" width="240" height="192" style="fill: var(--wall)"/>
+      <rect x="32" y="16" width="256" height="12" style="fill: var(--trim)"/>
+      <rect x="76" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="200" y="38" width="44" height="26" style="fill: var(--glass, #c7d6d2)"/>
+      <path d="M78 40h40v22H78ZM202 40h40v22h-40Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <rect x="72" y="64" width="52" height="4" style="fill: var(--trim)"/>
+      <rect x="196" y="64" width="52" height="4" style="fill: var(--trim)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a; stroke-width: 1"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M52 110H268L284 142H36Z" style="fill: var(--awning)"/>
+        <path d="M52 110H79L67 142H36Z M106 110H133L129 142H98Z M160 110H187L191 142H160Z M214 110H241L253 142H222Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M36 142a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0a15.5 9 0 0 0 31 0Z" style="fill: var(--awning)"/>
+      </g>
+      <rect x="52" y="106" width="216" height="5" style="fill: var(--trim)"/>
+      <rect x="62" y="158" width="116" height="56" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <rect x="64" y="160" width="112" height="52" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <rect x="78" y="190" width="16" height="22" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="100" y="182" width="18" height="30" rx="3" style="fill: var(--trim)"/>
+      <rect x="124" y="192" width="14" height="20" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="144" y="186" width="20" height="26" rx="3" style="fill: var(--trim); opacity: 0.7"/>
+      <rect x="196" y="152" width="54" height="64" style="fill: var(--trim)"/>
+      <rect x="204" y="160" width="38" height="28" style="fill: var(--glass, #c7d6d2)"/>
+      <rect x="206" y="162" width="34" height="24" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <circle cx="242" cy="194" r="2.5" style="fill: #d9bc80"/>
+    </symbol>
+    <!-- Workshop: a gabled barn-style studio -->
+    <symbol id="workshop" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M44 216V84L160 14 276 84V216Z" style="fill: var(--wall)"/>
+      <path d="M28 92 160 10 292 92 284 102 160 26 36 102Z" style="fill: var(--trim)"/>
+      <circle cx="160" cy="54" r="13" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <circle cx="160" cy="54" r="11" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="116" y="122" width="88" height="94" style="fill: var(--awning)"/>
+      <path d="M160 122V216M116 122l44 94M204 122l-44 94" style="fill: none; stroke: var(--awning2, #f6efe1); stroke-width: 3"/>
+      <path d="M60 126h40v42H60ZM220 126h40v42h-40Z" style="fill: var(--glass, #c7d6d2); stroke: var(--trim); stroke-width: 4"/>
+      <path d="M62 128h36v38H62ZM222 128h36v38h-36Z" style="fill: #f6dc9a; opacity: calc(var(--lit, 1) * 0.9)"/>
+      <path d="M80 126v42M60 147h40M240 126v42M220 147h40" style="stroke: var(--trim); stroke-width: 2"/>
+      <path d="M56 178h48l-5 12H61ZM216 178h48l-5 12h-38Z" style="fill: var(--trim)"/>
+      <!-- small striped awning over the workshop door -->
+      <rect x="104" y="108" width="112" height="4" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 110px">
+        <path d="M106 110H214L224 128H96Z" style="fill: var(--trim)"/>
+        <path d="M120 110H134L130 128H114ZM148 110H162L162 128H146ZM176 110H190L194 128H178ZM204 110H214L224 128H210Z" style="fill: var(--awning2, #f6efe1)"/>
+        <path d="M96 128a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0a8 5 0 0 0 16 0Z" style="fill: var(--trim)"/>
+      </g>
+      <path d="M62 178q6-14 12 0q6-14 12 0q6-14 12 0ZM222 178q6-14 12 0q6-14 12 0q6-14 12 0Z" style="fill: #6f8a5c"/>
+    </symbol>
+    <!-- Market stall: a canopy, crates, and string lights -->
+    <symbol id="stall" viewBox="0 0 320 240">
+      <rect y="216" width="320" height="24" style="fill: var(--walk, #dccfb6)"/>
+      <path d="M50 110v106M270 110v106" style="stroke: var(--trim); stroke-width: 8"/>
+      <rect x="54" y="112" width="212" height="62" style="fill: var(--wall)"/>
+      <rect x="60" y="74" width="200" height="28" style="fill: var(--trim)"/>
+      <rect x="65" y="79" width="190" height="18" style="fill: none; stroke: #b8975a"/>
+      <rect x="48" y="30" width="224" height="5" style="fill: var(--trim)"/>
+      <g style="transform: scaleY(var(--roll, 1)); transform-origin: 160px 34px">
+        <path d="M52 34H268L288 70H32Z" style="fill: var(--awning)"/>
+        <path d="M95 34h43l-3 36H83ZM182 34h43l12 36h-52Z" style="fill: var(--awning2, #f6efe1)"/>
+      </g>
+      <path d="M54 112q35 18 70 4t72 2 70-6" style="fill: none; stroke: var(--trim); stroke-width: 1.5"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #8a7448"/>
+      <path d="M80 121a7 7 0 1 0 .1 0ZM120 117a7 7 0 1 0 .1 0ZM160 115a7 7 0 1 0 .1 0ZM200 118a7 7 0 1 0 .1 0ZM240 116a7 7 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: calc(var(--lit, 1) * 0.55)"/>
+      <path d="M80 124a4 4 0 1 0 .1 0ZM120 120a4 4 0 1 0 .1 0ZM160 118a4 4 0 1 0 .1 0ZM200 121a4 4 0 1 0 .1 0ZM240 119a4 4 0 1 0 .1 0Z" style="fill: #ffe9a8; opacity: var(--lit, 1)"/>
+      <rect x="40" y="172" width="240" height="44" style="fill: var(--trim)"/>
+      <path d="M52 182h64v26H52ZM128 182h64v26h-64ZM204 182h64v26h-64Z" style="fill: var(--awning)"/>
+      <rect x="70" y="148" width="16" height="24" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="92" y="140" width="18" height="32" rx="3" style="fill: var(--trim)"/>
+      <path d="M140 172a20 18 0 0 1 40 0Z" style="fill: var(--awning)"/>
+      <rect x="208" y="146" width="18" height="26" rx="3" style="fill: var(--goods, #b8975a)"/>
+      <rect x="232" y="152" width="22" height="20" rx="3" style="fill: var(--trim)"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="makers.html">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">About Marlowby</p>
+          <h1 class="title-xl" id="page-title">We believe every city has a <em>Main Street</em> worth meeting.</h1>
+          <p class="lead">Marlowby began with a jar of jam, a long drive, and one question: why can’t this shop have customers everywhere?</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g style="--wall:#ead9bb;--awning:#8e2f2a;--trim:#163027;--walk:#2c5240"><svg x="0" y="70" width="180" height="180" viewBox="0 0 320 240"><use href="#storefront"/></svg></g><g style="--wall:#c7d6d2;--awning:#b3862f;--trim:#24545b;--walk:#2c5240"><svg x="172" y="70" width="188" height="180" viewBox="0 0 320 240"><use href="#workshop"/></svg></g><g transform="translate(180 48) rotate(-12)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="44"/><circle r="34" stroke-dasharray="2 4"/><path d="M44-14q12-8 24 0t24 0M46 0q12-8 24 0t24 0M44 14q12-8 24 0t24 0"/><text y="-2" text-anchor="middle" class="art-mono">SMALL</text><text y="14" text-anchor="middle" class="art-mono">BUSINESS</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="story-title">
+      <div class="container intro__grid intro__grid--top" data-reveal>
+        <div data-reveal-item><p class="eyebrow">Our story</p><h2 class="title-l" id="story-title">It started in the <em>passenger seat</em>.</h2></div>
+        <div class="intro__body" data-reveal-item>
+          <p class="lead">Nora Marlow and Theo Byrd spent years on the road for work, and they always came home with a trunk full of things from tiny shops.</p>
+          <p>Friends kept asking where they had found the honey, the mugs, the little printed maps. The answer was always a person: a beekeeper with forty hives, a potter in an old warehouse, a teacher who printed totes on Sundays.</p>
+          <p>Those shops had wonderful work and very few ways to reach someone two states over. So Nora and Theo packed one city into one box and mailed it to their friends. They called it Marlowby, and the friends asked for the next one before they had finished the first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark mission" aria-labelledby="mission-title">
+      <div class="container" data-reveal>
+        <p class="eyebrow" data-reveal-item>Our mission</p>
+        <h2 class="mission__quote" id="mission-title" data-reveal-item>Help local communities thrive by giving their small businesses <em>a national front door</em>.</h2>
+        <ul class="mission__list">
+          <li data-reveal-item><b>Local</b><span>When a maker grows, a neighborhood grows with them: more jobs, more suppliers, more lights on at night.</span></li>
+          <li data-reveal-item><b>Curious</b><span>We go and listen first. Each city tells us what belongs in its box.</span></li>
+          <li data-reveal-item><b>Fair</b><span>We pay promptly, keep names on products, and never ask for exclusives.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band-linen" id="makers-promise" aria-labelledby="promise-title">
+      <div class="container">
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>Our maker promise</p><h2 class="title-m" id="promise-title" data-reveal-item>Four things every maker can count on</h2></div>
+        <ol class="promise" data-reveal>
+          <li data-reveal-item><h3>Most of the money goes to makers</h3><p>We pay 60% of every box price directly to the makers inside it.</p></li>
+          <li data-reveal-item><h3>Your name stays on it</h3><p>We never repackage or relabel. The maker’s name, label, and story travel with every product.</p></li>
+          <li data-reveal-item><h3>Paid before we ship</h3><p>Half when the order is placed and half when it is ready, so no small shop has to lend us money.</p></li>
+          <li data-reveal-item><h3>A grant for every city</h3><p>One percent of every box funds a grant for a small business chosen by that month’s city.</p></li>
+        </ol>
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>How we choose</p><h2 class="title-m" data-reveal-item>What earns a place in the box</h2></div>
+        <ul class="facts about-facts" data-reveal>
+          <li data-reveal-item><b>Independent.</b> Owned by the people who work there.</li>
+          <li data-reveal-item><b>Made nearby.</b> Grown, cooked, printed, or performed in or around the city.</li>
+          <li data-reveal-item><b>Rooted.</b> It could only come from that place.</li>
+          <li data-reveal-item><b>Ready.</b> The maker wants to grow, at a pace that suits them.</li>
+        </ul>
+        <p class="next-step"><span>Meet the people this promise is for.</span><a class="link-arrow" href="makers.html">Meet all 21 makers</a></p>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-labelledby="when-title">
+      <div class="container">
+        <div class="section-head" data-reveal><p class="eyebrow" data-reveal-item>The road so far</p><h2 class="title-m" id="when-title" data-reveal-item>Launching spring 2027</h2></div>
+        <ol class="timeline timeline--paper" data-reveal>
+          <li data-reveal-item><b>Spring 2026</b><h3>First visits</h3><p>Nora and Theo meet makers in four pilot cities.</p></li>
+          <li data-reveal-item><b>Aug–Nov 2026</b><h3>Pilot season</h3><p>Four boxes go to 200 founding testers.</p></li>
+          <li data-reveal-item><b>March 2027</b><h3>Savannah</h3><p>Box No. 01 opens the first official season.</p></li>
+          <li data-reveal-item><b>April 2027</b><h3>Detroit</h3><p>Box No. 02 heads north.</p></li>
+        </ol>
+      </div>
+    </section>
+<!-- ============ CLOSING CALL TO ACTION (shared) ============ -->
+    <section class="section band-dark final-cta" aria-labelledby="cta-title">
+      <svg class="final-cta__route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M-20 330 C 200 290, 360 400, 600 350 S 950 280, 1240 330"/></svg>
+      <div class="container final-cta__inner" data-reveal>
+        <p class="eyebrow" data-reveal-item>Your first stop</p>
+        <h2 class="title-l" id="cta-title" data-reveal-item>Savannah is <em>waiting</em>.</h2>
+        <p class="lead" data-reveal-item>Subscribe by February 15, 2027 to get Box No. 01 in the first shipment.</p>
+        <div class="final-cta__actions" data-reveal-item>
+          <a class="btn" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe now</span></a>
+          <a class="btn btn--ghost" href="plans.html" data-magnetic><span class="btn__label">See the plans</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+            <li><a href="ai-usage.html">AI Usage Log</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

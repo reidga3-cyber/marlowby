@@ -10,6 +10,7 @@ $breakpoints: (
   sm: 36em,   // 576px  large phones
   md: 48em,   // 768px  tablets
   lg: 64em,   // 1024px small laptops
+  nav: 75em,  // 1200px full menu fits on one line from here up
   xl: 80em,   // 1280px desktops
 );
 
@@ -34,6 +35,11 @@ $breakpoints: (
   overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap; border: 0;
 }
+
+// Bodoni Moda thins its hairlines as text gets bigger (its "optical size").
+// Holding every size at the 14px cut keeps those fine strokes readable.
+// Set once on <body>; fonts without this axis simply ignore it.
+@mixin sturdy-hairlines { font-variation-settings: 'opsz' 14; }
 
 // Small uppercase "postal" label used for eyebrows, dates, and stamps
 @mixin label {

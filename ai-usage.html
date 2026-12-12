@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Usage Log | Marlowby</title>
+  <meta name="description" content="Every time our team used AI on the Marlowby site, dated, with what the AI did and what our team did.">
+  <meta name="theme-color" content="#163027">
+  <meta property="og:title" content="AI Usage Log | Marlowby">
+  <meta property="og:description" content="Every time our team used AI on the Marlowby site, dated, with what the AI did and what our team did.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Load the headline font early so the big title appears in Bodoni right away -->
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Tiny feature check before anything draws: swaps "no-js" for "js" and notes
+       reduced-motion and WebGL support, so the CSS can choose the right hero. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement; c.classList.remove('no-js'); c.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) c.classList.add('reduced');
+        // Only asks whether WebGL exists. If it fails to start, hero-box.js removes this class.
+        if (window.WebGL2RenderingContext) c.classList.add('webgl');
+      } catch (e) {}
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Marlowby home">
+        <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="brand__word">Marlowby</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">This Month</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="makers.html">Makers</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="site-nav__cta"><a class="btn" href="subscribe.html"><span class="btn__label">Subscribe</span></a></div>
+      </nav>
+      <div class="site-header__actions">
+        <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="sr-only">Search the site</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <a class="btn btn--small" href="subscribe.html" data-magnetic><span class="btn__label">Subscribe</span></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="page-hero band-dark" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">AI usage log</p>
+          <h1 class="title-xl" id="page-title">Every stop, <em>logged</em>.</h1>
+          <p class="lead">A dated record of every time AI helped build this site, and what our team did with it. It is built straight from our AI-USAGE-LOG.md file, so the two always match.</p>
+        </div>
+        <div class="page-hero__art" aria-hidden="true"><svg class="hero-art" viewBox="0 0 360 280"><g transform="rotate(3 180 140)"><rect x="56" y="40" width="200" height="210" rx="6" fill="#fbf7ee" stroke="#b8975a" stroke-width="2"/><path d="M56 76h200" stroke="#b8975a" stroke-width="2"/><path d="M82 104h148M82 132h148M82 160h148M82 188h110M82 216h130" stroke="#4a564f" stroke-width="2"/><circle cx="74" cy="104" r="3" fill="#745a22"/><circle cx="74" cy="132" r="3" fill="#745a22"/><circle cx="74" cy="160" r="3" fill="#745a22"/><circle cx="74" cy="188" r="3" fill="#745a22"/><circle cx="74" cy="216" r="3" fill="#745a22"/><text x="156" y="64" text-anchor="middle" class="art-mono" style="fill:#745a22">SHIP'S LOG</text></g><g transform="translate(312 58) rotate(-14)" fill="none" stroke="#d9bc80" stroke-width="2"><circle r="40"/><circle r="31" stroke-dasharray="2 4"/><text y="-2" text-anchor="middle" class="art-mono">DATED</text><text y="13" text-anchor="middle" class="art-mono">2026</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="section band-paper" aria-label="Log entries">
+      <div class="container container--narrow ai-log">
+        <p class="ai-log__summary"><b>29</b> entries over <b>4</b> working days. Tool used: Claude Code (Anthropic, Claude Opus 5.5).</p>
+        <section class="ai-log__day" aria-labelledby="day-2026-11-25">
+          <h2 class="ai-log__date" id="day-2026-11-25"><time datetime="2026-11-25">November 25, 2026</time></h2>
+          <ol class="ai-log__entries">
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Visual direction exploration</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Produced three mockup directions (palette, fonts, mood, homepage layout) as a review page, plus a comparison and recommendation</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews the three directions and picks one</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">3D visual direction prototypes (round 2)</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote an interactive preview page with three code-built 3D Marlowby boxes (Three.js), scroll-driven opening (GSAP ScrollTrigger), parallax layers, tilt postcards, and magnetic buttons, one per direction</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews and picks a direction</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Hybrid direction and site map proposal</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Merged the team's chosen directions (A Estate + B Postmark) into one style spec and proposed the site map, page contents, file structure, and build schedule</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews and approves or edits the plan</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Build setup and shared components</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Set up the npm build (Sass, esbuild), local copies of fonts and libraries, design tokens in SCSS, and the shared header, footer, mobile menu, site search, and button styles</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews the code and the explanations</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Homepage and 3D hero</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote index.html, homepage styles, original SVG illustrations (box, step icons, six city postcards, storefronts), the code-built Three.js box scene, and the scroll and tilt animations. Validated the HTML and CSS with the W3C validators (0 errors)</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews in the browser and requests changes</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Project setup</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Created this AI usage log</dd></div>
+                <div><dt>What our team did</dt><dd>Nothing extra needed</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Homepage testing and GitHub Pages preparation</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Fixed layout and readability problems found in Chrome, raised the stamp contrast, added compression to the local test server, and added .nojekyll for GitHub Pages</dd></div>
+                <div><dt>What our team did</dt><dd>Team published the site and reviews the result</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </section>
+        <section class="ai-log__day" aria-labelledby="day-2026-12-03">
+          <h2 class="ai-log__date" id="day-2026-12-03"><time datetime="2026-12-03">December 3, 2026</time></h2>
+          <ol class="ai-log__entries">
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Thicker, more readable text</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Raised text one weight step (Instrument Sans body 400 to 500, navigation 500 to 600; Bodoni Moda 400 to 500 and 500 to 600, including the 3D box lettering), used Bodoni's sturdier optical size for large text, and fixed low-contrast text on the postcards, search placeholder, and mobile menu button. Measured layout and contrast in Chrome. No new fonts were added</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the change and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Page builder and shared pieces</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote a small Node script that assembles pages from shared partials, plus shared styles for page headers, toggles, FAQ, timelines, and the map</dd></div>
+                <div><dt>What our team did</dt><dd>Team set the requirements and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Subscribe, Plans, Box, Cities, Makers, How It Works, About, Credits, and 404 pages</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote the HTML, styles, scripts, fictional copy (21 maker stories, FAQ, gift section), and original SVG illustrations in code. Wrote the form validation, price toggle, map, and filters</dd></div>
+                <div><dt>What our team did</dt><dd>Team set the requirements and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">City fun facts</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Searched the web for sources, kept only facts the sources supported, and listed them in Works Cited. The search tool summarized the pages, so the team should read each source before submitting</dd></div>
+                <div><dt>What our team did</dt><dd>Team set the requirements and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Homepage fixes</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Shortened the 3D scroll, printed "Welcome to Savannah" inside the lid, added plan features and buttons, fictional tester quotes, and a map teaser, and reduced the 60% stat to two places</dd></div>
+                <div><dt>What our team did</dt><dd>Team set the requirements and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Testing</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Ran link checks, form and filter tests, W3C validators, and Lighthouse on all ten pages, and fixed what they found</dd></div>
+                <div><dt>What our team did</dt><dd>Team set the requirements and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Heading readability options</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Built a test page (tests/heading-options.html) comparing Bodoni Moda optical sizes 11, 14, and 18 at weight 600 with the current headings, and measured how each changes line breaks. Nothing applied to the site yet</dd></div>
+                <div><dt>What our team did</dt><dd>Team picks an option</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Thicker heading strokes</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Set all Bodoni Moda text to optical size 14 and weight 600, then removed the test page. Same font files; nothing new to cite</dd></div>
+                <div><dt>What our team did</dt><dd>Team compared three options and chose B</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </section>
+        <section class="ai-log__day" aria-labelledby="day-2026-12-04">
+          <h2 class="ai-log__date" id="day-2026-12-04"><time datetime="2026-12-04">December 4, 2026</time></h2>
+          <ol class="ai-log__entries">
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Header fix</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Found the header wrapping to two rows between 1024 and 1180px. Moved the menu-button switch to 1200px (75em) and tightened link spacing so the header stays one line; tested at 900, 1024, 1180, 1200, 1280, and 1440px</dd></div>
+                <div><dt>What our team did</dt><dd>Team found the bug and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">AI usage log page</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Built ai-usage.html, which the page builder fills from this Markdown file so the two always match, styled it as a dated logbook, and linked it from Credits and the footer</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the page and reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Route map redraw and animation</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Hand-traced a more detailed U.S. outline (about 250 points), smoothed it with a Catmull-Rom curve in the build script, and wrote js/fx/route-map.js: the map rises from a tilted 3D table view, pins drop in route order with a bounce and shadow, each leg of the dotted route draws itself while a tiny box rides along it, and each pin pulses as the box arrives. Uses CSS 3D, SVG masks, and GSAP; plays once; reduced motion shows the finished map</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Split-flap stats</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote js/fx/flipboard.js and its styles: the homepage numbers (21, 4, 6, $34) become departure-board tiles whose hinged leaves flip in 3D (CSS rotateX with GSAP) until each number settles, left to right. The real number stays in the page for screen readers; reduced motion shows the finished tiles</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Dealt and flipping postcards</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Gave the six homepage postcards a postmarked back with one sourced fun fact and a "Visit" link, built as a two-faced CSS 3D card that flips on hover, keyboard focus, or a first tap on phones (second tap opens the city). Wrote js/fx/postcards.js to deal the cards one by one from a single deck when the grid scrolls into view. Shortened three facts so they fit on the smallest cards</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Hopping box on the three steps</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote js/fx/step-box.js and a six-faced CSS 3D cube (green box, gold ribbon, kraft label). As the visitor scrolls, the box hops in an arc from step 1 to step 3, spinning a half turn and landing on each icon; it only moves forward and never stops in mid-air. Used on the homepage and How It Works; reduced motion shows it resting on step 3</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Storefronts open up</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Added two CSS variables to the shared storefront drawings (--roll for the awning, --lit for window lights) and wrote js/fx/storefronts.js so, as each maker card scrolls in, its awning rolls down with a bounce and its lights flicker on. Added a small awning to the workshop design and a gentle 3D lean toward the mouse on hover. Finished state (open, lit) is the default for reduced motion</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Welcome stamp on Subscribe</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Added a rough-ink "WELCOME ABOARD" mark to the success postcard (an SVG with a noise filter) and wrote js/fx/stamp.js: a rubber stamp built from CSS 3D blocks (wooden block, red rubber pad, neck, knob) drops onto the tilted card, the card thumps, the ink appears, the stamp lifts away, and the card stands up to face the reader. Found and avoided two things that flatten CSS 3D in Chrome (blend modes and fading)</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the effect and reviews it in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Effect credits and a hover fix</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Added a "Motion and 3D effects" note to Credits (no new libraries or assets were needed) and fixed the scroll reveal leaving an inline transform behind, which had been blocking the maker cards' hover lift</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews the result</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Site guide</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Wrote SITE-GUIDE.md: the pages, file structure, commands, design system, a plain-English explanation of how each 3D and motion effect works, accessibility, speed, and testing</dd></div>
+                <div><dt>What our team did</dt><dd>Team uses it to explain the site to judges</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Final checks</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Ran the W3C HTML validator (11 pages, 0 errors, 0 warnings), the W3C CSS validator (0 errors), Lighthouse on every page for mobile and desktop, and a check of all 512 internal links. Fixed a layout shift on the phone 404 page (performance 95 to 99) and reworded a comment the validator flagged</dd></div>
+                <div><dt>What our team did</dt><dd>Team reviews the results</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </section>
+        <section class="ai-log__day" aria-labelledby="day-2026-12-11">
+          <h2 class="ai-log__date" id="day-2026-12-11"><time datetime="2026-12-11">December 11, 2026</time></h2>
+          <ol class="ai-log__entries">
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Stamp and hero fixes</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Welcome stamp: lifted the ink 2px in 3D so it draws above the tree and sun (inside a 3D scene the browser layers by depth, not z-index), gave it a cream label and solid ink so it reads clearly, moved it clear of the postage stamp, and flattened a nested 3D view that drew the "01" mirrored mid-drop. Hero: moved the coordinates line to the empty top-right corner and let the headline shrink on short laptop screens, so nothing overlaps or clips at 900, 1024, 1180 and 1440 px wide</dd></div>
+                <div><dt>What our team did</dt><dd>Team reported both issues and reviews the fixes in the browser</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Pre-regionals testing</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Tested every page in Chrome, Firefox, and WebKit (Safari's engine) at 7 screen sizes, operated every feature by keyboard only, and measured animation smoothness with the CPU slowed 4 times (no animation needed simplifying). Fixed: stronger focus outlines, Space and Escape on postcards, keyboard focus in the phone menu, Escape in search, a Firefox bug that garbled flipped postcards, a Safari bug that hid the postcard under the welcome stamp, Safari's State dropdown, and plan buttons cut off on tablets</dd></div>
+                <div><dt>What our team did</dt><dd>Team asked for the tests and reviews the results</dd></div>
+              </dl>
+            </li>
+            <li class="ai-entry">
+              <h3 class="ai-entry__topic">Menu resize fix</h3>
+              <dl class="ai-entry__split">
+                <div><dt>What AI did</dt><dd>Stopped the phone menu from flashing see-through over the page when the window is resized from desktop to phone width. It now fades only when someone opens or closes it</dd></div>
+                <div><dt>What our team did</dt><dd>Team found the problem and reviews the fix</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </section>
+        <p class="next-step"><span>Want the sources and licenses too?</span><a class="link-arrow" href="credits.html">See Credits and Works Cited</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html" aria-label="Marlowby home">
+            <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#d9bc80"/><circle cx="20" cy="20" r="17" fill="none" stroke="#163027" stroke-width="1" stroke-dasharray="1 2"/><circle cx="20" cy="20" r="14.5" fill="#163027"/><path d="M13 26.5V13.5l7 8.5 7-8.5v13" fill="none" stroke="#d9bc80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="brand__word">Marlowby</span>
+          </a>
+          <p>Explore your city, one box at a time. A monthly box of local goods and experiences from a different American city.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="box.html">This Month's Box</a></li>
+            <li><a href="cities.html">Cities</a></li>
+            <li><a href="makers.html">Makers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Subscribe</h2>
+          <ul class="site-footer__links">
+            <li><a href="plans.html">Plans &amp; Pricing</a></li>
+            <li><a href="subscribe.html">Start a Subscription</a></li>
+            <li><a href="plans.html#gift">Give a Gift</a></li>
+            <li><a href="how-it-works.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Company</h2>
+          <ul class="site-footer__links">
+            <li><a href="about.html">About &amp; Mission</a></li>
+            <li><a href="about.html#makers-promise">Our Maker Promise</a></li>
+            <li><a href="credits.html">Credits &amp; Works Cited</a></li>
+            <li><a href="ai-usage.html">AI Usage Log</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>Marlowby and every business and product on this site are fictional, created for the Business Professionals of America Website Design Team event, 2026–27. City names are real. All illustrations and 3D graphics are original.</p>
+        <p class="site-footer__stamp">© 2026 Marlowby · Postmarked USA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH (same on every page) ============ -->
+  <dialog class="search" id="search" aria-label="Search Marlowby">
+    <div class="search__bar">
+      <label class="search__label" for="search-input">Search cities, makers, and products</label>
+      <input class="search__input" id="search-input" type="search" placeholder="Search cities, makers, products" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button">Esc</button>
+    </div>
+    <p class="search__status" aria-live="polite"></p>
+    <ul class="search__results"></ul>
+    <div class="search__hints">
+      <button type="button" data-query="honey">honey</button>
+      <button type="button" data-query="Savannah">Savannah</button>
+      <button type="button" data-query="candle">candle</button>
+      <button type="button" data-query="coffee">coffee</button>
+    </div>
+  </dialog>
+
+  <!-- Libraries (served locally) then our scripts. "defer" runs them after the HTML is parsed. -->
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -4,6 +4,10 @@
 // near). When you move the mouse over it, main.js writes --mx and
 // --my (-1 to 1); the card tilts in 3D and the layers shift at
 // different speeds, which reads as real depth.
+//
+// Homepage postcards also have a BACK: hover (or tap on a phone)
+// turns .postcard__inner 180 degrees in 3D. Each face hides its
+// own back side (backface-visibility), so only one shows at a time.
 // =============================================================
 @use 'sass:map';
 @use '../abstracts/mixins' as *;
@@ -49,6 +53,7 @@ $city-scenes: (
     padding: 0.7rem;                      // the white postcard border
     background: var(--linen);
     color: #fff;
+    transform-style: preserve-3d;
     text-decoration: none;
     box-shadow: calc(var(--mx) * -14px) calc(20px + var(--my) * -8px) 40px -20px rgb(15 31 24 / 0.55),
                 0 1px 2px rgb(15 31 24 / 0.12);
@@ -87,7 +92,7 @@ $city-scenes: (
     content: '';
     position: absolute;
     inset: 40% 0 0;
-    background: linear-gradient(transparent, rgb(10 20 15 / 0.55));
+    background: linear-gradient(transparent, rgb(10 20 15 / 0.6) 36%, rgb(10 20 15 / 0.66));
   }
 
   &__text {
@@ -99,9 +104,9 @@ $city-scenes: (
     transform: translate(calc(var(--mx) * 8px), calc(var(--my) * 5px));
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
   }
-  &__kicker { @include label; font-size: 0.68rem; opacity: 0.92; }
-  &__city { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 400; font-style: italic; line-height: 1.05; }
-  &__state { font-size: 0.85rem; opacity: 0.92; }
+  &__kicker { @include label; font-size: 0.68rem; }
+  &__city { font-family: var(--font-display); letter-spacing: -0.01em; font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 600; font-style: italic; line-height: 1.05; }
+  &__state { font-size: 0.85rem; }
 
   // Postage stamp with perforated edge (radial-gradient mask)
   &__stamp {
@@ -118,6 +123,7 @@ $city-scenes: (
     background: radial-gradient(circle at 4px 4px, transparent 2.4px, var(--linen) 2.8px) -4px -4px / 8px 8px;
     color: var(--accent);
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1.1rem;
     transform: rotate(4deg) translate(calc(var(--mx) * 10px), calc(var(--my) * 6px));
     filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.2));
@@ -137,12 +143,88 @@ $city-scenes: (
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(circle at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%), rgb(255 255 255 / 0.4), transparent 55%);
-    mix-blend-mode: soft-light;
+    background: radial-gradient(circle at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%), rgb(255 255 255 / 0.2), transparent 55%);
+    // (a plain see-through highlight: blend modes break the 3D flip in Firefox)
     opacity: 0;
     transition: opacity 0.4s;
   }
   &:hover &__glare { opacity: 1; }
 
-  &__link:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  &__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+
+  // ---------- Two-sided postcards (homepage) ----------
+  &--flip &__link { background: none; padding: 0; }
+  &__inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    @include motion-ok { transition: transform 0.8s var(--ease-out); }
+  }
+  &__face {
+    position: absolute;
+    inset: 0;
+    background: var(--linen);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  &__back {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    color: var(--ink);
+    transform: rotateY(180deg);
+    // a faint gold frame, like the printed border on the front
+    outline: 1px solid rgb(184 151 90 / 0.5);
+    outline-offset: -0.45rem;
+  }
+  &__note {
+    display: grid;
+    align-content: space-between;
+    gap: 0.5rem;
+    padding-right: 0.8rem;
+    border-right: 1px solid var(--line);
+  }
+  &__fact {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    @include up(sm) { font-size: 0.78rem; }
+    @include up(lg) { font-size: 0.86rem; }
+  }
+  &__visit {
+    @include label;
+    font-size: 0.64rem;
+    white-space: nowrap;
+    color: var(--gold-ink);
+    &::after { content: ' →'; }
+  }
+  &__address { position: relative; display: grid; align-content: end; }
+  &__back &__stamp { top: 0; right: 0; transform: rotate(4deg); }
+  &__postmark {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.4rem;
+    width: 78%;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    opacity: 0.8;
+    transform: rotate(-8deg);
+    text { fill: var(--accent); stroke: none; font: 500 7.5px var(--font-mono); text-anchor: middle; }
+  }
+  &__lines {
+    display: grid;
+    gap: 0.75rem;
+    span { display: block; height: 1px; background: var(--line); }
+  }
+
+  // Turn the card over: on hover (mouse), keyboard focus, or a tap (postcards.js)
+  &.is-flipped &__inner,
+  &__link:focus-visible &__inner { transform: rotateY(180deg); }
+  @media (hover: hover) { &:hover &__inner { transform: rotateY(180deg); } }
+  // Space or Escape turns a focused card face up again (postcards.js)
+  &.is-face-up &__inner { transform: none !important; }
 }

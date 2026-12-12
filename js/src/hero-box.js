@@ -28,7 +28,12 @@ import {
 } from 'three';
 
 const hero = document.querySelector('[data-hero]');
-if (hero) start().catch(() => document.documentElement.classList.add('no-3d'));
+if (hero) start().catch(() => {
+  // No working WebGL: go back to the normal-height hero with the hand-drawn box
+  document.documentElement.classList.remove('webgl');
+  document.documentElement.classList.add('no-3d');
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+});
 
 async function start() {
   const track = hero.querySelector('[data-hero-track]');
@@ -50,7 +55,7 @@ async function start() {
   // Wait for the site fonts so the canvas labels use Bodoni, not a fallback
   if (document.fonts && document.fonts.load) {
     await Promise.race([
-      Promise.all(['500 60px "Bodoni Moda"', 'italic 400 60px "Bodoni Moda"', '500 20px "DM Mono"', '600 20px "Instrument Sans"'].map((f) => document.fonts.load(f))),
+      Promise.all(['600 60px "Bodoni Moda"', 'italic 600 60px "Bodoni Moda"', '500 20px "DM Mono"', '600 20px "Instrument Sans"'].map((f) => document.fonts.load(f))),
       new Promise((r) => setTimeout(r, 2000)),
     ]);
   }
@@ -109,7 +114,7 @@ async function start() {
     x.lineWidth = 1; x.strokeRect(48, 48, w - 96, h - 96);
     x.fillStyle = GOLD_LIGHT;
     x.font = '500 24px "DM Mono"'; spaced(x, 'BOX NO. 01', w * 0.36, h * 0.37, 8);
-    x.font = '500 96px "Bodoni Moda"'; spaced(x, 'MARLOWBY', w * 0.36, h * 0.54, 10);
+    x.font = '600 96px "Bodoni Moda"'; spaced(x, 'MARLOWBY', w * 0.36, h * 0.54, 10);
     x.font = '500 22px "DM Mono"'; spaced(x, 'EXPLORE YOUR CITY', w * 0.36, h * 0.65, 7);
     // Postmark in the corner
     x.strokeStyle = GOLD_LIGHT; ring(x, w * 0.86, h * 0.24, 66, 4); ring(x, w * 0.86, h * 0.24, 52, 1.5);
@@ -124,13 +129,13 @@ async function start() {
     x.fillStyle = '#e6d3ad'; x.fillRect(lx, ly, lw, lh);
     x.strokeStyle = PINE; x.lineWidth = 3; x.strokeRect(lx + 10, ly + 10, lw - 20, lh - 20);
     x.fillStyle = PINE; x.textAlign = 'left';
-    x.font = '500 40px "Bodoni Moda"'; x.fillText('Marlowby Post', lx + 30, ly + 62);
+    x.font = '600 40px "Bodoni Moda"'; x.fillText('Marlowby Post', lx + 30, ly + 62);
     x.font = '500 20px "DM Mono"'; x.fillText('BOX NO. 01 · SAVANNAH, GA', lx + 30, ly + 100);
     for (let i = 0; i < 30; i++) x.fillRect(lx + 30 + i * 9, ly + 122, i % 3 ? 3 : 6, 52);   // barcode
     // Gold postmark on the right, clear of the ribbon (which sits near 76% across)
     x.strokeStyle = GOLD_LIGHT; ring(x, w * 0.9, h * 0.62, 58, 3); ring(x, w * 0.9, h * 0.62, 46, 1.2);
     x.fillStyle = GOLD_LIGHT; x.textAlign = 'center';
-    x.font = '500 30px "Bodoni Moda"'; x.fillText('No. 01', w * 0.9, h * 0.64);
+    x.font = '600 30px "Bodoni Moda"'; x.fillText('No. 01', w * 0.9, h * 0.64);
     x.font = '500 13px "DM Mono"'; x.fillText('SAVANNAH', w * 0.9, h * 0.705);
   });
 
@@ -143,13 +148,29 @@ async function start() {
     x.beginPath(); x.moveTo(84, 172); x.lineTo(84, 86); x.lineTo(128, 140); x.lineTo(172, 86); x.lineTo(172, 172); x.stroke();
   });
 
+  // Printed inside the lid: revealed when the box opens
+  const lidInsideTex = texture(1024, 736, (x, w, h) => {
+    x.fillStyle = '#efe6d2'; x.fillRect(0, 0, w, h);
+    const s = SCENES.savannah;
+    x.save(); x.beginPath(); x.rect(48, h * 0.42, w - 96, h * 0.58 - 48); x.clip();
+    x.translate(0, h * 0.3); x.scale(w / 300, w / 300);
+    x.fillStyle = s.far; s.farD.forEach((d) => x.fill(new Path2D(d)));
+    x.fillStyle = s.near; s.nearD.forEach((d) => x.fill(new Path2D(d)));
+    x.restore();
+    x.strokeStyle = GOLD; x.lineWidth = 5; x.strokeRect(34, 34, w - 68, h - 68);
+    x.lineWidth = 2; x.strokeRect(48, 48, w - 96, h - 96);
+    x.fillStyle = PINE;
+    x.font = '500 34px "DM Mono"'; spaced(x, 'WELCOME TO', w / 2, h * 0.2, 12);
+    x.font = 'italic 600 150px "Bodoni Moda"'; x.textAlign = 'center'; x.fillText('Savannah', w / 2, h * 0.4);
+  });
+
   const cardBackTex = texture(512, 340, (x, w, h) => {
     x.fillStyle = LINEN; x.fillRect(0, 0, w, h);
     x.strokeStyle = GOLD; x.lineWidth = 2; x.strokeRect(14, 14, w - 28, h - 28);
     x.strokeStyle = 'rgba(31,58,46,0.4)'; x.beginPath(); x.moveTo(w / 2, 44); x.lineTo(w / 2, h - 44); x.stroke();
     for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(w / 2 + 28, 150 + i * 38); x.lineTo(w - 44, 150 + i * 38); x.stroke(); }
     x.fillStyle = PINE; x.textAlign = 'left';
-    x.font = 'italic 500 30px "Bodoni Moda"'; x.fillText('Wish you were here.', 40, 130);
+    x.font = 'italic 600 30px "Bodoni Moda"'; x.fillText('Wish you were here.', 40, 130);
     x.font = '500 15px "DM Mono"'; x.fillText('MARLOWBY POST', 40, h - 48);
   });
 
@@ -163,10 +184,10 @@ async function start() {
       x.strokeStyle = 'rgba(184,151,90,0.8)'; x.lineWidth = 1.5; x.strokeRect(22, 22, w - 44, h - 44);
       x.fillStyle = '#fff'; x.textAlign = 'left';
       x.font = '500 15px "DM Mono"'; x.fillText('GREETINGS FROM', 40, h - 92);
-      x.font = 'italic 500 62px "Bodoni Moda"'; x.fillText(s.name, 36, h - 40);
+      x.font = 'italic 600 62px "Bodoni Moda"'; x.fillText(s.name, 36, h - 40);
       x.fillStyle = LINEN; x.fillRect(w - 100, 34, 62, 74);                    // stamp
       x.strokeStyle = GOLD; x.lineWidth = 2; x.strokeRect(w - 94, 40, 50, 62);
-      x.fillStyle = PINE; x.font = '500 26px "Bodoni Moda"'; x.textAlign = 'center'; x.fillText(s.no, w - 69, 80);
+      x.fillStyle = PINE; x.font = '600 26px "Bodoni Moda"'; x.textAlign = 'center'; x.fillText(s.no, w - 69, 80);
     });
   }
 
@@ -208,7 +229,8 @@ async function start() {
 
     const lidOuter = mat(PINE, 0.5);
     const lidTop = new MeshStandardMaterial({ map: lidTex, roughness: 0.45 });
-    lid.add(mesh(new BoxGeometry(lw, lt, ld), [lidOuter, lidOuter, lidTop, inner, lidOuter, lidOuter]));
+    const lidInside = new MeshStandardMaterial({ map: lidInsideTex, roughness: 0.9 });
+    lid.add(mesh(new BoxGeometry(lw, lt, ld), [lidOuter, lidOuter, lidTop, lidInside, lidOuter, lidOuter]));
     const sy = lt / 2 - skirt / 2;
     [[lw, skirt, T, 0, sy, ld / 2 - T / 2], [lw, skirt, T, 0, sy, -ld / 2 + T / 2],
      [T, skirt, ld - 2 * T, lw / 2 - T / 2, sy, 0], [T, skirt, ld - 2 * T, -lw / 2 + T / 2, sy, 0]]
@@ -217,7 +239,8 @@ async function start() {
     // Gold ribbon: over the lid, down its front and back, and down the box
     const ribbon = mat(GOLD, 0.3, 0.75);
     const rx = 0.62, rw = 0.2;
-    const r1 = mesh(new BoxGeometry(rw, lt + 0.012, ld + 0.012), ribbon); r1.position.x = rx; lid.add(r1);
+    // The lid ribbon sits on top only, so it never covers the print inside
+    const r1 = mesh(new BoxGeometry(rw, 0.012, ld + 0.012), ribbon); r1.position.set(rx, lt / 2, 0); lid.add(r1);
     [ld / 2 + 0.006, -ld / 2 - 0.006].forEach((z) => { const m = mesh(new BoxGeometry(rw, skirt, 0.012), ribbon); m.position.set(rx, sy, z); lid.add(m); });
     [D / 2 + 0.006, -D / 2 - 0.006].forEach((z) => { const m = mesh(new BoxGeometry(rw, H - skirt + 0.02, 0.012), ribbon); m.position.set(rx, (H - skirt) / 2, z); g.add(m); });
 
@@ -256,7 +279,7 @@ async function start() {
     // start = packed inside the box; end = floating above it; rot = final tilt
     return [
       { obj: jar(),    start: V(-0.62, 0.22, -0.28), end: V(-1.2, 1.6, 0.35),  rot: V(0.2, 0.8, -0.15), label: ['Peach & Vanilla Bean Preserves', 'Whitfield Pantry'] },
-      { obj: coffee(), start: V(0.12, 0.3, -0.32),   end: V(-0.05, 2.0, -0.2),  rot: V(0.1, -0.5, 0.12), label: ['Chicory Morning Blend', 'Forsyth Lane Roasters'] },
+      { obj: coffee(), start: V(0.12, 0.3, -0.32),   end: V(0.02, 1.42, -0.1),  rot: V(0.1, -0.5, 0.12), label: ['Chicory Morning Blend', 'Forsyth Lane Roasters'] },
       { obj: candle(), start: V(0.72, 0.15, 0.3),    end: V(1.15, 1.55, 0.4),    rot: V(0.35, 0.3, 0.18), label: ['Magnolia & Cedar Candle', 'Lantern & Lark'] },
       { obj: tin(),    start: V(-0.35, 0.11, 0.38),  end: V(-0.6, 1.3, 0.95),   rot: V(0.5, 0.9, 0.3) },
       { obj: print(),  start: V(0.3, 0.07, 0.15),    end: V(0.62, 1.3, 1.0),    rot: V(1.1, 0.2, -0.25) },
