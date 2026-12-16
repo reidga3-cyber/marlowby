@@ -53,6 +53,12 @@
   }
 }
 
+// The smallest phones (under 368px) get a slightly smaller wordmark so it still fits
+@media (max-width: 22.99em) {
+  .brand { gap: 0.5rem; }
+  .brand__word { font-size: 1.1rem; letter-spacing: 0.14em; }
+}
+
 // ---- Main navigation ----
 .site-nav {
   &__list {
@@ -121,7 +127,9 @@
 }
 
 @include down(nav) {
-  .js .nav-toggle { display: block; order: 2; }
+  // One row on every phone: the menu button never drops below the logo
+  .js .site-header__inner { flex-wrap: nowrap; column-gap: 0.75rem; }
+  .js .nav-toggle { display: block; flex: none; order: 2; }
   .js .site-header__actions { order: 1; }
 
   // The collapsible panel

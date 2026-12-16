@@ -1,7 +1,7 @@
 # Marlowby Site Guide
 
 A plain-English tour of how the Marlowby site is built, for our team and for the judges.
-BPA Website Design Team (Event 365), 2026–27. Live site: https://reidga3-cyber.github.io/marlowby/
+BPA Website Design and Development Team (Event 365), 2026–27. Live site: https://getmarlowby.com/
 
 Marlowby is a **fictional** monthly subscription box. Each box features the small businesses of one real U.S. city. Every business, person, product, and testimonial on the site is made up. The city facts are real, and their sources are listed on the Credits page.
 
@@ -63,7 +63,7 @@ fonts/, vendor/ every font and library, stored locally so the site works with no
 
 All of these share the same rules:
 
-- **Built in code:** they use CSS 3D transforms, SVG, and GSAP. No downloaded models or images, and nothing AI-generated.
+- **Built in code:** they use CSS 3D transforms, SVG, and GSAP. No downloaded models or images. Claude Code helped write the code (see section 8).
 - **Play once:** each effect plays the first time its section scrolls into view, then stays still.
 - **Reduced motion:** visitors who ask for reduced motion see the finished picture, with no movement.
 - **Without JavaScript:** the content is all still there and still makes sense.
@@ -78,7 +78,7 @@ The shared helpers are `Marlowby.motionOK` and `Marlowby.playOnce()` in `main.js
 - **Pauses off screen:** it stops drawing when you scroll away from it.
 
 ### The route map (homepage and Cities), `js/fx/route-map.js`
-- **Our own outline:** we traced about 250 longitude/latitude points by hand. The build script flattens them with the Albers projection (the one most U.S. maps use) and draws a smooth curve through them (a Catmull-Rom spline).
+- **The outline:** about 250 longitude/latitude points, plotted with Claude Code. The build script flattens them with the Albers projection (the one most U.S. maps use) and draws a smooth curve through them (a Catmull-Rom spline).
 - **Rising from the table:** the map starts tilted back with CSS `rotateX`, seen through `perspective`, like a map lying flat. GSAP stands it up.
 - **Pins drop:** each pin falls with a bounce in route order, and its shadow on the "ground" grows as it falls.
 - **The line draws itself:** the dotted route shows through a mask made of one path per leg. Drawing a leg means shrinking its `stroke-dashoffset` to zero.

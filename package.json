@@ -1,7 +1,7 @@
 {
   "name": "marlowby",
   "version": "1.0.0",
-  "description": "Marlowby: Explore Your City, One Box at a Time. BPA 365 Website Design Team, 2026-27.",
+  "description": "Marlowby: Explore Your City, One Box at a Time. BPA 365 Website Design and Development Team, 2026-27.",
   "scripts": {
     "vendor": "node scripts/copy-vendor.mjs",
     "css": "sass scss/main.scss css/main.css --style=compressed --no-source-map",

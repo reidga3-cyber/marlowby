@@ -1,10 +1,10 @@
 // map.mjs — draws the U.S. map from code.
-// OUTLINE is our own hand-traced list of [longitude, latitude] points around
+// OUTLINE is a list of [longitude, latitude] points, plotted with Claude Code, around
 // the lower 48 states. project() flattens the globe using the Albers equal-
 // area formula, the projection most printed U.S. maps use. City pins go
 // through the same formula, so they always land in the right place.
 
-// Traced by hand, clockwise from Cape Flattery, Washington. More points
+// Plotted clockwise from Cape Flattery, Washington. More points
 // sit where the coast is busy (Florida, the Great Lakes, the Northeast).
 const OUTLINE = [
   // Pacific Northwest and the 49th parallel
